@@ -25,3 +25,23 @@ _Avoid_ : Mascotte, avatar, guide (pour un dessin)
 **Face-à-face** :
 La mise en regard de deux choses pour faire réfléchir, sans dire laquelle est la bonne.
 _Avoid_ : Avant/après, comparatif, opposition
+
+**Registre** :
+La manière dont un Support, ou une partie de Support, s'adresse aux gens : Montrer ou Se repérer.
+_Avoid_ : Direction, style, thème, famille
+
+**Montrer** :
+Le Registre qui arrête le regard, avec une idée par image et une mise en page libre.
+_Avoid_ : Marketing, présentation, communication
+
+**Se repérer** :
+Le Registre qui aide à trouver et à faire, avec une structure prévisible.
+_Avoid_ : Utilitaire, interface, partie site
+
+**Scène** :
+Un Personnage et le vivant réunis dans une image, là où le regard arrive.
+_Avoid_ : Illustration, visuel, bannière
+
+**Loupe** :
+La composition rare où un Personnage porte une loupe géante qui montre une photo.
+_Avoid_ : Zoom, médaillon
