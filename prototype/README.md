@@ -4,6 +4,7 @@ Question : [Direction visuelle, de l'app à l'affiche](https://github.com/Feldri
 
 Lancer : `python3 -m http.server 8765 -d prototype`, puis http://localhost:8765 (← → pour changer de direction).
 
+- Tour 1 : A, B, C. Tour 2, après les retours de Victor (moins de lignes, vert en fond de page, plus de liberté) : D, E, F, G.
 - Contenus réels de l'app, dates décalées à 2027, réservations inventées.
 - `img/croquis-*.svg` : croquis provisoires de l'Agent, à remplacer par des dessins de l'illustratrice.
 - Animaux et champignons : photos de couverture des balades, détourées.

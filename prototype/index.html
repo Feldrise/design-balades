@@ -8,11 +8,11 @@ body{margin:0;background:#777;height:100vh;display:flex;flex-direction:column;fo
 #b button{font:inherit;background:#333;color:#fff;border:0;padding:7px 11px;border-radius:4px;cursor:pointer}#b button.on{background:#fff;color:#111}#b span{display:flex;gap:3px}
 </style><div id="v"><iframe id="f"></iframe></div><div id="b"></div>
 <script>
-const D={actuelle:'0 · App actuelle',planche:'A · La planche',guichet:'B · Le guichet',face:'C · Le face-à-face'},E={accueil:'Accueil',balade:'Balade',reserver:'Réservation',guide:'Espace guide',affiche:'Affiche'};
-const q=new URLSearchParams(location.search),s={d:q.get('d')||'planche',e:q.get('e')||'accueil',w:q.get('w')||'plein',logo:q.get('logo')||'1'};
+const D={actuelle:'0 · Actuelle',planche:'A · Planche',guichet:'B',face:'C',vert:'D · Tout vert',bords:'E · Cernés',loupe:'F · La loupe',mur:'G · Le mur'},E={accueil:'Accueil',balade:'Balade',reserver:'Réservation',guide:'Espace guide',affiche:'Affiche'};
+const q=new URLSearchParams(location.search),s={d:q.get('d')||'vert',e:q.get('e')||'accueil',w:q.get('w')||'plein',logo:q.get('logo')||'1'};
 function go(k,v){if(k)s[k]=v;history.replaceState(0,'','?'+new URLSearchParams(s));f.src='ecran.html?'+new URLSearchParams(s);f.style.width=s.w=='390'?'390px':'100%';
 const g=(k,o)=>'<span>'+Object.entries(o).map(([a,t])=>`<button class="${s[k]==a?'on':''}" onclick="go('${k}','${a}')">${t}</button>`).join('')+'</span>';
 b.innerHTML='<button onclick="n(-1)">←</button>'+g('d',D)+'<button onclick="n(1)">→</button>'+g('e',E)+g('w',{plein:'Grand écran',390:'390 px'})+g('logo',{1:'Logo',0:'Logo caché'})}
-function n(i){const k=Object.keys(D);go('d',k[(k.indexOf(s.d)+i+4)%4])}
+function n(i){const k=Object.keys(D);go('d',k[(k.indexOf(s.d)+i+k.length)%k.length])}
 addEventListener('keydown',e=>{if(e.key=='ArrowRight')n(1);if(e.key=='ArrowLeft')n(-1)});go()
 </script></html>
