@@ -153,11 +153,15 @@ Détail, essais, prix et sources : [annexe](annexe-contraintes.md).
 
 ## 5. Ce qui manque
 
-**Chez Victor ou les guides**
-- L'auteur du logo, ses droits, son fichier source et ses polices ; l'origine du papillon et de la fleur.
-- Les droits et les fichiers sources des trois personnages.
-- Un numéro complet de la newsletter, des publications Instagram de 2025 et 2026, le flyer du BioBlitz de mai 2026.
-- L'offre Canva et l'offre MailPoet, l'imprimeur habituel, l'existence d'une association déclarée (condition de l'offre Canva gratuite pour associations).
+**Réponses de Victor, le 28/12/2026**
+- **Logo** : fait par Vera, seule.
+- **Personnages** : dessinés par Mathilde, qui a donné tous les droits au collectif. Victor n'a pas les fichiers d'origine.
+- **Visuels plus récents** : on travaille avec ceux relevés ici.
+- **Canva, MailPoet, imprimeur** : le collectif a ce qu'il faut. Les offres précises ne sont pas notées ici.
+
+**Reste à demander, sans bloquer la suite**
+- À Vera : l'outil employé, un éventuel fichier source, les polices, et si le papillon et la fleur viennent d'une banque d'images.
+- À Mathilde : les fichiers d'origine des personnages, en grand ou en vectoriel, et un mot écrit sur les droits.
 
 **Limites**
 - Instagram n'a pas été relevé en ligne : les publications viennent du Drive et datent de 2024.
