@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Essai A3</title>
+<style>
+@font-face{font-family:Z;src:url(polices/ZillaSlab-Bold.ttf)}
+@font-face{font-family:L;src:url(polices/Lato-Regular.ttf)}
+@font-face{font-family:Lo;src:url(polices/Lora-Regular.ttf)}
+/* 303 x 426 = A3 + 3 mm ; page 323 x 446 = marge de 10 mm pour les traits de coupe */
+@page{size:323mm 446mm;margin:0}
+*{box-sizing:border-box;margin:0}
+body{width:323mm;height:446mm;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fond{position:absolute;left:10mm;top:10mm;width:303mm;height:426mm;background:#0B6D14;overflow:hidden}
+.net{position:absolute;left:18mm;top:18mm;width:267mm;color:#fff}
+h1{font:120pt/1 Z}p{font:28pt/1.35 Lo;margin-top:8mm}.i{font:18pt L}
+img{position:absolute;left:0;top:190mm;width:303mm;height:120mm;object-fit:cover}
+.ech{position:absolute;top:330mm;left:18mm;display:flex;gap:4mm}.ech i{width:40mm;height:30mm;display:block}
+.noir{position:absolute;left:0;bottom:0;width:100%;height:50mm;background:#fff;color:#000;padding:8mm 18mm;font:20pt L}
+.t{position:absolute;background:#000}
+</style>
+<div class="fond"><div class="net"><h1>Balade fictive</h1><p>Texte d’essai : œuf, été, 12 €, « forêt ».</p><p class="i">Lato 18 pt</p></div>
+<img src="photo-fictive.jpg">
+<div class="ech"><i style="background:#0B6D14;outline:1px solid #fff"></i><i style="background:#12B515"></i><i style="background:#1ED45A"></i><i style="background:#FFCB00"></i><i style="background:#FF1515"></i><i style="background:linear-gradient(#12B515,#1ED45A)"></i></div>
+<div class="noir">Texte noir #000 en Lato 20 pt</div></div>
+<script>
+// traits de coupe : 5 mm, a 13 mm du bord de page (coupe), hors du fond perdu
+const c=[13,310],r=[13,433];const a=(x,y,w,h)=>{const d=document.createElement('div');d.className='t';d.style.cssText=`left:${x}mm;top:${y}mm;width:${w}mm;height:${h}mm`;document.body.append(d)};
+for(const x of c)for(const y of [3,438])a(x-.05,y,.1,5);for(const y of r)for(const x of [3,315])a(x,y-.05,5,.1);
+</script></html>

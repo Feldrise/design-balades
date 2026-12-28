@@ -1,0 +1,52 @@
+
+# FOGRA39L_coated.icc | FOGRA39L Coated
+  -- colorimetrique relatif
+    #0B6D14 CMJN  77   0 100  46 (encre 223 %) Lab 40,-41,38 -> 43,-34,30 ~#2D732F dE00 4.3  HORS GAMUT
+    #0E8C19 CMJN  77   0 100  22 (encre 199 %) Lab 51,-49,47 -> 53,-42,38 ~#359138 dE00 4.0  HORS GAMUT
+    #12B515 CMJN  74   0  99   0 (encre 173 %) Lab 64,-60,60 -> 63,-46,46 ~#49AC3E dE00 4.6  HORS GAMUT
+    #1ED45A CMJN  68   0  81   0 (encre 149 %) Lab 75,-63,47 -> 66,-41,35 ~#5BB35E dE00 9.5  HORS GAMUT
+    #FFCB00 CMJN   3  20  94   1 (encre 118 %) Lab 85,9,85 -> 83,7,80 ~#F8C91D dE00 1.6  dedans
+    #FF1515 CMJN   0  96 100   0 (encre 196 %) Lab 55,79,64 -> 51,69,52 ~#E52B25 dE00 5.2  HORS GAMUT
+    #1C2A1E CMJN  70  34  78  92 (encre 275 %) Lab 15,-9,6 -> 17,-7,5 ~#212D22 dE00 1.8  dedans
+  -- relatif + point noir
+    #0B6D14 CMJN  77   0 100  46 (encre 223 %) Lab 40,-41,38 -> 43,-34,30 ~#2D732F dE00 4.3
+    #0E8C19 CMJN  77   1  99  21 (encre 198 %) Lab 51,-49,47 -> 53,-42,37 ~#35913A dE00 4.2
+    #12B515 CMJN  74   0  99   0 (encre 172 %) Lab 64,-60,60 -> 63,-46,46 ~#4AAC3F dE00 4.7
+    #1ED45A CMJN  67   0  79   0 (encre 145 %) Lab 75,-63,47 -> 67,-40,34 ~#5FB462 dE00 9.4
+    #FFCB00 CMJN   4  20  92   1 (encre 117 %) Lab 85,9,85 -> 83,7,78 ~#F8C926 dE00 1.8
+    #FF1515 CMJN   0  95  95   0 (encre 190 %) Lab 55,79,64 -> 51,69,50 ~#E52D2A dE00 5.5
+    #1C2A1E CMJN  73  48  75  79 (encre 274 %) Lab 15,-9,6 -> 21,-6,5 ~#2D362B dE00 5.0
+  -- perceptuel
+    #0B6D14 CMJN  77   0 100  46 (encre 223 %) Lab 40,-41,38 -> 43,-34,30 ~#2D732F dE00 4.3
+    #0E8C19 CMJN  77   0 100  22 (encre 199 %) Lab 51,-49,47 -> 53,-42,38 ~#359138 dE00 4.0
+    #12B515 CMJN  74   0  99   0 (encre 173 %) Lab 64,-60,60 -> 63,-46,46 ~#49AC3E dE00 4.6
+    #1ED45A CMJN  68   0  81   0 (encre 149 %) Lab 75,-63,47 -> 66,-41,35 ~#5BB35E dE00 9.5
+    #FFCB00 CMJN   3  20  94   1 (encre 118 %) Lab 85,9,85 -> 83,7,80 ~#F8C91D dE00 1.6
+    #FF1515 CMJN   0  96 100   0 (encre 196 %) Lab 55,79,64 -> 51,69,52 ~#E52B25 dE00 5.2
+    #1C2A1E CMJN  70  34  78  92 (encre 275 %) Lab 15,-9,6 -> 17,-7,5 ~#212D22 dE00 1.8
+
+# FOGRA47L_uncoated.icc | FOGRA47L Uncoated
+  -- colorimetrique relatif
+    #0B6D14 CMJN  70   0 100  44 (encre 214 %) Lab 40,-41,38 -> 49,-21,16 ~#577E58 dE00 13.7  HORS GAMUT
+    #0E8C19 CMJN  71   0 100  19 (encre 191 %) Lab 51,-49,47 -> 58,-29,24 ~#5D995F dE00 11.3  HORS GAMUT
+    #12B515 CMJN  67   0 100   0 (encre 167 %) Lab 64,-60,60 -> 67,-35,33 ~#6CB263 dE00 9.3  HORS GAMUT
+    #1ED45A CMJN  69   0  97   0 (encre 165 %) Lab 75,-63,47 -> 66,-35,31 ~#69B166 dE00 10.9  HORS GAMUT
+    #FFCB00 CMJN   0  12 100   4 (encre 116 %) Lab 85,9,85 -> 85,4,71 ~#F8D144 dE00 3.8  HORS GAMUT
+    #FF1515 CMJN   0  90 100   0 (encre 190 %) Lab 55,79,64 -> 59,53,32 ~#E75F58 dE00 10.7  HORS GAMUT
+    #1C2A1E CMJN  67  62  60  98 (encre 287 %) Lab 15,-9,6 -> 30,-0,1 ~#474644 dE00 14.5  HORS GAMUT
+  -- relatif + point noir
+    #0B6D14 CMJN  72   0  99  42 (encre 212 %) Lab 40,-41,38 -> 50,-22,17 ~#568059 dE00 13.9
+    #0E8C19 CMJN  72   0 100  18 (encre 190 %) Lab 51,-49,47 -> 58,-30,25 ~#5D9A5F dE00 11.4
+    #12B515 CMJN  68   0 100   0 (encre 167 %) Lab 64,-60,60 -> 66,-35,33 ~#6BB263 dE00 9.4
+    #1ED45A CMJN  61   0  79   0 (encre 140 %) Lab 75,-63,47 -> 70,-31,28 ~#7AB975 dE00 10.8
+    #FFCB00 CMJN   0  13  93   4 (encre 110 %) Lab 85,9,85 -> 85,5,67 ~#F8CF4E dE00 4.3
+    #FF1515 CMJN   0  94  95   0 (encre 189 %) Lab 55,79,64 -> 57,57,29 ~#E7575B dE00 12.0
+    #1C2A1E CMJN  64  30  54  93 (encre 241 %) Lab 15,-9,6 -> 33,-2,1 ~#4A4E4C dE00 15.0
+  -- perceptuel
+    #0B6D14 CMJN  70   0 100  44 (encre 214 %) Lab 40,-41,38 -> 49,-21,16 ~#577E58 dE00 13.7
+    #0E8C19 CMJN  71   0 100  19 (encre 191 %) Lab 51,-49,47 -> 58,-29,24 ~#5D995F dE00 11.3
+    #12B515 CMJN  67   0 100   0 (encre 167 %) Lab 64,-60,60 -> 67,-35,33 ~#6CB263 dE00 9.3
+    #1ED45A CMJN  69   0  97   0 (encre 165 %) Lab 75,-63,47 -> 66,-35,31 ~#69B166 dE00 10.9
+    #FFCB00 CMJN   0  12 100   4 (encre 116 %) Lab 85,9,85 -> 85,4,71 ~#F8D144 dE00 3.8
+    #FF1515 CMJN   0  90 100   0 (encre 190 %) Lab 55,79,64 -> 59,53,32 ~#E75F58 dE00 10.7
+    #1C2A1E CMJN  67  62  60  98 (encre 287 %) Lab 15,-9,6 -> 30,-0,1 ~#474644 dE00 14.5
