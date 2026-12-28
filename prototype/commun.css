@@ -1,0 +1,23 @@
+@font-face{font-family:Zilla;src:url(fonts/ZillaSlab-Bold.ttf);font-weight:700}@font-face{font-family:Zilla;src:url(fonts/ZillaSlab-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Alfa;src:url(fonts/AlfaSlabOne.ttf)}@font-face{font-family:Rokkitt;src:url(fonts/Rokkitt-ExtraBold.ttf)}
+@font-face{font-family:Lato;src:url(fonts/Lato-Regular.ttf)}@font-face{font-family:Lato;src:url(fonts/Lato-Bold.ttf);font-weight:700}@font-face{font-family:Lato;src:url(fonts/Lato-Black.ttf);font-weight:900}
+@font-face{font-family:Nunito;src:url(fonts/Nunito-Medium.ttf)}@font-face{font-family:Nunito;src:url(fonts/Nunito-ExtraBold.ttf);font-weight:800}
+:root{--encre:#1c2a1e;--vert:#0b6d14;--jaune:#ffcb00;--rose:#ffbab6;--bleu:#8fe3f7;--gris:#4c5a4f}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:none}body{color:var(--encre);line-height:1.5;font-size:17px;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3{text-wrap:balance;line-height:1.05}p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+.cache-logo .logo{visibility:hidden}.croq{color:inherit}
+.sr{position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden}
+/* souche : perforation et deux encoches */
+.souche{position:relative}.souche::before,.souche::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:var(--fond,#fff);border:var(--trait,2px) solid var(--encre);z-index:2}
+.ticket-h>.souche{border-left:var(--trait,2px) dashed var(--encre)}
+.ticket-h>.souche::before,.ticket-h>.souche::after{left:calc(-13px - var(--trait,2px)/2)}
+.ticket-h>.souche::before{top:calc(-13px - var(--trait,2px));clip-path:inset(50% 0 0 0)}.ticket-h>.souche::after{bottom:calc(-13px - var(--trait,2px));clip-path:inset(0 0 50% 0)}
+.ticket-v>.souche{border-top:var(--trait,2px) dashed var(--encre)}
+.ticket-v>.souche::before,.ticket-v>.souche::after{top:calc(-13px - var(--trait,2px)/2)}
+.ticket-v>.souche::before{left:calc(-13px - var(--trait,2px));clip-path:inset(0 0 0 50%)}.ticket-v>.souche::after{right:calc(-13px - var(--trait,2px));clip-path:inset(0 50% 0 0)}
+/* affiche A3 : tout en cqw */
+.a3{container-type:inline-size;width:min(100vw,calc(100vh*297/420));aspect-ratio:297/420;margin:auto;position:relative;overflow:hidden;background:#fff}
+.a3 *{position:static}.a3 .abs{position:absolute}.a3 .rel{position:relative}
+.scene-a3{background:#6b6f6b;min-height:100vh;display:grid;place-items:center}

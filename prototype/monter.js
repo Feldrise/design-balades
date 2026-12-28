@@ -1,0 +1,5 @@
+const q=new URLSearchParams(location.search),d=q.get('d')||'planche',e=q.get('e')||'accueil';
+if(q.get('logo')=='0')document.documentElement.classList.add('cache-logo');
+if(d=='actuelle'){const w=innerWidth<700?390:1440;document.body.innerHTML=`<img src="img/actuelle/${e}-${w}.webp" style="width:${e=='affiche'?'auto':'100%'};${e=='affiche'?'height:100vh;margin:auto':''}" alt="Capture de l'existant">`}
+else{const x=document.createElement('style');x.textContent=DIR[d].css;document.head.append(x);document.body.className='d-'+d+' e-'+e;document.body.innerHTML=DIR[d][e]()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-pas]');if(!b)return;const o=document.getElementById(b.dataset.c);o.textContent=Math.max(b.dataset.c=='ad'?1:0,Math.min(3,+o.textContent+ +b.dataset.pas));const a=+ad.textContent,k=+en.textContent;document.querySelectorAll('.total').forEach(t=>t.textContent=(a*30+k*20)+' €');document.querySelectorAll('.nb').forEach(t=>t.textContent=(a+k)+(a+k>1?' personnes':' personne'))});
