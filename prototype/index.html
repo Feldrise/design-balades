@@ -1,18 +1,8 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PROTOTYPE · Direction visuelle</title>
-<!-- PROTOTYPE JETABLE. Trois directions + l'app actuelle, sur cinq vues. ?d=planche|guichet|face|actuelle & e=accueil|balade|reserver|guide|affiche & w=plein|390 & logo=0 -->
-<style>
-body{margin:0;background:#777;height:100vh;display:flex;flex-direction:column;font:14px system-ui}
-#v{flex:1;display:flex;justify-content:center;min-height:0}iframe{border:0;background:#fff;height:100%;width:100%}
-#b{background:#111;color:#fff;display:flex;gap:6px 14px;align-items:center;justify-content:center;padding:8px;flex-wrap:wrap}
-#b button{font:inherit;background:#333;color:#fff;border:0;padding:7px 11px;border-radius:4px;cursor:pointer}#b button.on{background:#fff;color:#111}#b span{display:flex;gap:3px}
-</style><div id="v"><iframe id="f"></iframe></div><div id="b"></div>
-<script>
-const D={actuelle:'0 · Actuelle',planche:'A · Planche',guichet:'B',face:'C',vert:'D · Tout vert',bords:'E · Cernés',loupe:'F · La loupe',mur:'G · Le mur'},E={accueil:'Accueil',balade:'Balade',reserver:'Réservation',guide:'Espace guide',affiche:'Affiche'};
-const q=new URLSearchParams(location.search),s={d:q.get('d')||'vert',e:q.get('e')||'accueil',w:q.get('w')||'plein',logo:q.get('logo')||'1'};
-function go(k,v){if(k)s[k]=v;history.replaceState(0,'','?'+new URLSearchParams(s));f.src='ecran.html?'+new URLSearchParams(s);f.style.width=s.w=='390'?'390px':'100%';
-const g=(k,o)=>'<span>'+Object.entries(o).map(([a,t])=>`<button class="${s[k]==a?'on':''}" onclick="go('${k}','${a}')">${t}</button>`).join('')+'</span>';
-b.innerHTML='<button onclick="n(-1)">←</button>'+g('d',D)+'<button onclick="n(1)">→</button>'+g('e',E)+g('w',{plein:'Grand écran',390:'390 px'})+g('logo',{1:'Logo',0:'Logo caché'})}
-function n(i){const k=Object.keys(D);go('d',k[(k.indexOf(s.d)+i+k.length)%k.length])}
-addEventListener('keydown',e=>{if(e.key=='ArrowRight')n(1);if(e.key=='ArrowLeft')n(-1)});go()
-</script></html>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROTOTYPE · Deux registres</title>
+<!-- PROTOTYPE JETABLE, tour 3 : une marque, deux registres. Tours 1 et 2 : tours-1-2.html -->
+<style>body{margin:0;background:#777;height:100vh;display:flex;flex-direction:column;font:14px system-ui}#v{flex:1;display:flex;justify-content:center;min-height:0}iframe{border:0;background:#fff;height:100%;width:100%}#b{background:#111;color:#fff;display:flex;gap:6px 16px;align-items:center;justify-content:center;padding:8px;flex-wrap:wrap}#b button,#b a{font:inherit;background:#333;color:#fff;border:0;padding:7px 10px;border-radius:4px;cursor:pointer;text-decoration:none}#b button.on{background:#fff;color:#111}#b span{display:flex;gap:3px;align-items:center;flex-wrap:wrap}</style>
+<div id="v"><iframe id="f"></iframe></div><div id="b"></div><script>
+const V={'Se repérer':[['site','accueil','Accueil'],['site','programme','Programme'],['site','balade','Balade'],['site','reserver','Réservation'],['site','confirmation','Confirmation'],['site','guide','Espace guide']],'Montrer':[['montrer','affiche-champignons','Affiche E1'],['montrer','affiche-oiseaux','E2'],['montrer','affiche-programme','E programme'],['montrer','affiche-loupe','F loupe'],['montrer','post','Post'],['montrer','post-loupe','Post loupe'],['montrer','story','Story']],'Les deux':[['montrer','email','E-mail'],['montrer','newsletter','Newsletter'],['montrer','bon','Bon cadeau'],['montrer','vitrine','Vitrine']]};
+const L=Object.values(V).flat(),q=new URLSearchParams(location.search);let i=Math.max(0,L.findIndex(x=>x[1]==q.get('e'))),w=q.get('w')||'plein',lo=q.get('logo')||'1';
+function go(){const[d,e]=L[i];history.replaceState(0,'',`?e=${e}&w=${w}&logo=${lo}`);f.src=`ecran.html?d=${d}&e=${e}&logo=${lo}`;f.style.width=w=='390'?'390px':'100%';let k=0;b.innerHTML=Object.entries(V).map(([t,a])=>`<span><b>${t}</b>&nbsp;`+a.map(x=>{const n=k++;return`<button class="${n==i?'on':''}" onclick="i=${n};go()">${x[2]}</button>`}).join('')+'</span>').join('')+`<span><button onclick="w=w=='390'?'plein':'390';go()">${w=='390'?'Grand écran':'390 px'}</button><button onclick="lo=1-lo;go()">${lo=='1'?'Cacher le logo':'Montrer le logo'}</button><a href="tours-1-2.html">Tours 1 et 2</a></span>`}
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'){i=(i+1)%L.length;go()}if(e.key=='ArrowLeft'){i=(i-1+L.length)%L.length;go()}});go()</script></html>

@@ -9,3 +9,8 @@ Lancer : `python3 -m http.server 8765 -d prototype`, puis http://localhost:8765 
 - `img/croquis-*.svg` : croquis provisoires de l'Agent, à remplacer par des dessins de l'illustratrice.
 - Animaux et champignons : photos de couverture des balades, détourées.
 - `img/actuelle/accueil-*` montre des participants : usage interne.
+
+## Tour 3 : une marque, deux registres
+
+`index.html` montre le tour 3 ; `tours-1-2.html`, les pistes précédentes. « Montrer » : affiches, publications, story (`montrer.js`). « Se repérer » : l'app et l'espace guide (`site.js`).
+Impression : `node imprimer.js` donne les PDF A3 (301 x 424 mm, 2 mm de fond perdu), puis Ghostscript les passe en CMJN FOGRA39.
