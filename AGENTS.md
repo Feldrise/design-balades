@@ -29,6 +29,8 @@ Node 24 et pnpm. `pnpm install`, et une fois par machine `pnpm exec playwright i
 | `pnpm bel newsletter` | Refait les images de la newsletter, avant `pnpm generer` |
 | `pnpm bel icone <nom>` | Ajoute une icône Lucide à `assets/icones/` |
 
+Avec l'API en mode complet, donner `TEST_DATABASE_URL` : sans elle, ses tests Postgres sont sautés et la vérification échoue. En mode rapide, elle le signale par un ⚠.
+
 `pnpm verifier --aide` donne ses options. Les plus utiles : `--base origin/<branche>` (d'où partent les changements), `--tests <nom>`, `--controles site --pages montrer/story` (une page dans un navigateur, sans le reste).
 
 ## Où va chaque chose
