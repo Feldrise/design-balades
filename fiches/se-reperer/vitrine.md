@@ -26,7 +26,9 @@ Elle présente le collectif et raconte le vivant, puis envoie vers l'app pour r�
 | **Scène d'ouverture** | Le haut d'une page |
 | **Bouton jaune** | L'action de la page, une seule fois |
 | **Ticket** | Une balade à annoncer, avec sa date |
-| **Cartes** | Trois sujets côte à côte |
+| **Trois cartes** | Trois sujets côte à côte |
+
+La Scène d'ouverture existe avec trois animaux ou champignons. Elle porte le titre de la page : celui de WordPress s'efface alors de la page publiée, et la colonne de côté aussi. Si la page a déjà un bouton jaune en haut, celui d'un Ticket se passe en « Blanc à contour vert ».
 
 L'éditeur ne propose que nos couleurs, nos polices et nos tailles. Ce qu'on voit en écrivant ressemble à la page publiée.
 
@@ -34,7 +36,7 @@ L'éditeur ne propose que nos couleurs, nos polices et nos tailles. Ce qu'on voi
 
 <!-- modele: vitrine-article -->
 
-**Un ancien article** garde ses mots et ses images. Il prend nos polices et reste lisible, sans être repris.
+**Un ancien article** garde ses mots et ses images. Il prend nos polices et reste lisible, sans être repris. Une couleur ou une taille choisie à la main reste la sienne.
 
 ## Accessibilité
 

@@ -5,3 +5,5 @@ node_modules/
 /site/public/
 /site/next-env.d.ts
 *.tsbuildinfo
+/wordpress/construit/
+/wordpress/essai/captures/

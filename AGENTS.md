@@ -23,6 +23,7 @@ Node 24 et pnpm. `pnpm install`, et une fois par machine `pnpm exec playwright i
 | `pnpm verifier [<chemin>…]` | Mode rapide : contrôles statiques et tests touchés. **Un ticket est fini quand elle est verte** |
 | `pnpm verifier --complet` | Toutes les suites, le site construit, l'accessibilité dans un navigateur, et plus aucune Fiche « à venir » |
 | `pnpm site` | Le site en écriture, sur http://localhost:4330. La recherche n'existe qu'avec `pnpm site servir` |
+| `pnpm bel extension` | Construit l'extension WordPress et son archive, dans `wordpress/construit/` |
 | `pnpm bel icone <nom>` | Ajoute une icône Lucide à `assets/icones/` |
 
 `pnpm verifier --aide` donne ses options. Les plus utiles : `--base origin/<branche>` (d'où partent les changements), `--tests <nom>`, `--controles site --pages montrer/story` (une page dans un navigateur, sans le reste).
@@ -39,6 +40,7 @@ Node 24 et pnpm. `pnpm install`, et une fois par machine `pnpm exec playwright i
 | `modeles/<nom>/` | Un Modèle : `index.html` et `modele.json` |
 | `morceaux/` | Ce que plusieurs Modèles partagent : un en-tête, un pied. Écrit une fois, recopié par `pnpm generer` |
 | `assets/` | Logo, Personnages, photos, icônes, polices, profil d'impression |
+| `wordpress/` | L'extension de la vitrine et son WordPress d'essai : voir [`wordpress/README.md`](wordpress/README.md) |
 | `outils/` | Les commandes. Chaque dossier est lu tel quel : aucune liste à tenir |
 | `site/` | Le site. Il ne porte ni texte de Fiche, ni valeur |
 | `tests/` | Ils passent tous par la ligne de commande, sur des copies jetables |
