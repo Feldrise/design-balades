@@ -52,3 +52,34 @@ test('un test du Support qui échoue fait échouer la vérification', () => {
     delete process.env.ECHEC
   }
 })
+
+test('sans base de données, les tests Postgres sautés sont dits ; en complet, la vérification échoue', () => {
+  tools()
+  const design = new Repository()
+  const go = api()
+  go.write('pkg/bons/bons_test.go', 'package bons\n\nfunc TestBon(t *testing.T) { testharness.New(t) }\n')
+  go.write('pkg/texte/texte_test.go', 'package texte\n')
+  design.run('copier', go.path)
+  go.commit()
+  const verify = (...args: string[]) => design.run('verifier', go.path, '--controles', 'tests-du-support', ...args)
+  const given = process.env.TEST_DATABASE_URL
+  delete process.env.TEST_DATABASE_URL
+  try {
+    const quick = verify('--tests', 'pkg/bons')
+    assert.equal(quick.code, 0, quick.output)
+    assert.match(quick.output, /⚠ tests Postgres sautés, TEST_DATABASE_URL n’est pas donnée : pkg\/bons\n/)
+    assert.doesNotMatch(quick.output, /Tout est bon/)
+    // A package without a database has nothing to say.
+    assert.match(verify('--tests', 'pkg/texte').output, /Tout est bon/)
+
+    const full = verify('--complet')
+    assert.equal(full.code, 1, full.output)
+    assert.match(full.output, /✖ tests Postgres sautés/)
+
+    process.env.TEST_DATABASE_URL = 'postgres://essai'
+    assert.match(verify('--complet').output, /Tout est bon/)
+  } finally {
+    if (given === undefined) delete process.env.TEST_DATABASE_URL
+    else process.env.TEST_DATABASE_URL = given
+  }
+})

@@ -3,6 +3,9 @@ import { dirname, join } from 'node:path'
 import { filesIn } from '../lib/repo.ts'
 import type { Support } from '../lib/supports.ts'
 
+/** Without it, the tests on a real Postgres are skipped, and `go test` says « ok ». */
+const DATABASE = 'TEST_DATABASE_URL'
+
 const run = (packages: string[]) => [['go', 'test', ...packages]]
 
 export const support: Support = {
@@ -31,6 +34,13 @@ export const support: Support = {
     named(names) {
       const packages = names.map((name) => name.replace(/^\.\//, '')).filter((name) => /^(pkg|database|config|helper)\//.test(name))
       return packages.length > 0 ? run(packages.map((name) => `./${name}`)) : []
+    },
+    skipped(path, commands) {
+      if (process.env[DATABASE]) return undefined
+      const launched = commands.filter((command) => command[1] === 'test').flatMap((command) => command.slice(2))
+      const tests = filesIn('.', path).filter((file) => file.endsWith('_test.go') && readFileSync(join(path, file), 'utf8').includes('testharness.New('))
+      const folders = [...new Set(tests.map((file) => dirname(file)))].filter((folder) => launched.some((name) => name === './...' || name === `./${folder}` || (name.endsWith('/...') && `./${folder}/`.startsWith(name.slice(0, -3)))))
+      return folders.length > 0 ? `tests Postgres sautés, ${DATABASE} n’est pas donnée : ${folders.join(', ')}` : undefined
     },
   },
   weights: (path) =>

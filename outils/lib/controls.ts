@@ -17,6 +17,8 @@ export interface Context {
 export interface Report {
   /** Each one makes the verification fail. */
   errors: string[]
+  /** What could not be checked here: the verification does not fail, but it no longer says that all is well. */
+  unchecked?: string[]
   /** Shown, never blocking: a weight, what is still to come. */
   notes?: string[]
 }

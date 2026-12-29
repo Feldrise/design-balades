@@ -18,6 +18,8 @@ export const control: Control = {
       if (code === 0) notes.push(command.join(' '))
       else errors.push(`${command.join(' ')}\n${output}`)
     }
-    return { errors, notes }
+    const skipped = support.tests.skipped?.(path, commands)
+    if (skipped && full) errors.push(skipped)
+    return { errors, notes, unchecked: skipped && !full ? [skipped] : [] }
   },
 }

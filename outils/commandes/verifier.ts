@@ -23,7 +23,7 @@ interface Task {
   run(): Report | Promise<Report>
 }
 
-async function perform(task: Task): Promise<boolean> {
+async function perform(task: Task): Promise<{ fine: boolean; whole: boolean }> {
   const start = performance.now()
   let report: Report
   try {
@@ -33,11 +33,13 @@ async function perform(task: Task): Promise<boolean> {
     report = { errors: [error.message] }
   }
   const failed = report.errors.length > 0
-  const lines = [`${failed ? '✖' : '✔'} ${task.title} (${((performance.now() - start) / 1000).toFixed(1)} s)`]
+  const unchecked = report.unchecked ?? []
+  const lines = [`${failed ? '✖' : unchecked.length > 0 ? '⚠' : '✔'} ${task.title} (${((performance.now() - start) / 1000).toFixed(1)} s)`]
   for (const error of report.errors) lines.push(`    ✖ ${error.replaceAll('\n', '\n      ')}`)
+  for (const reason of unchecked) lines.push(`    ⚠ ${reason.replaceAll('\n', '\n      ')}`)
   for (const note of report.notes ?? []) lines.push(`    · ${note.replaceAll('\n', '\n      ')}`)
   console.log(lines.join('\n'))
-  return !failed
+  return { fine: !failed, whole: unchecked.length === 0 }
 }
 
 export const command: CommandLine = {
@@ -79,8 +81,10 @@ export const command: CommandLine = {
     console.log(`Mode ${context.full ? 'complet' : 'rapide'}${checkouts.length === 0 ? ', ce dépôt seul' : `, avec ${checkouts.map((checkout) => checkout.support.label).join(' et ')}`}.`)
     const results = await Promise.all(tasks.filter((task) => !task.heavy).map(perform))
     for (const task of tasks.filter((candidate) => candidate.heavy)) results.push(await perform(task))
-    const failures = results.filter((fine) => !fine).length
-    console.log(failures === 0 ? '\nTout est bon.' : `\n${failures} contrôle${failures > 1 ? 's' : ''} en échec sur ${results.length}.`)
+    const failures = results.filter(({ fine }) => !fine).length
+    const partial = results.filter(({ whole }) => !whole).length
+    const fine = partial === 0 ? 'Tout est bon.' : `Rien n’échoue, mais ${partial} contrôle${partial > 1 ? 's sont incomplets' : ' est incomplet'} : voir ⚠.`
+    console.log(failures === 0 ? `\n${fine}` : `\n${failures} contrôle${failures > 1 ? 's' : ''} en échec sur ${results.length}.`)
     return failures === 0
   },
 }

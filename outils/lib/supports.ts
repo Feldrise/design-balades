@@ -31,6 +31,8 @@ export interface Support {
     touched(path: string, files: string[]): Command[]
     /** The tests named by the person: files of the app, packages of the API. */
     named(names: string[]): Command[]
+    /** Why these commands would skip some of their tests on this machine, if so: a test tool says nothing of it. */
+    skipped?(path: string, commands: Command[]): string | undefined
   }
   /** What to weigh, compared to a `seuil` of the values. Shown, never blocking. */
   weights?(path: string): { label: string; bytes: number; limit: string }[]
