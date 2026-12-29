@@ -100,6 +100,74 @@ const measured = (page: Page) =>
     return errors
   })
 
+/** With a larger text: a page wider than the screen, and words that leave their box or are cut by it. */
+const cut = (page: Page) =>
+  page.evaluate((wrong) => {
+    const errors: string[] = []
+    const root = document.documentElement
+    if (root.scrollWidth > root.clientWidth) errors.push(`déborde de ${root.scrollWidth - root.clientWidth} px`)
+    const nodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+    while (nodes.nextNode()) {
+      const text = nodes.currentNode
+      const parent = text.parentElement
+      if (!parent || !text.nodeValue?.trim() || !parent.checkVisibility() || parent.closest(`[inert], script, style, ${wrong}`)) continue
+      const range = document.createRange()
+      range.selectNodeContents(text)
+      const words = range.getBoundingClientRect()
+      const said = text.nodeValue.trim().slice(0, 40)
+      let box: HTMLElement | null = parent
+      while (box && /^(inline|contents)$/.test(getComputedStyle(box).display)) box = box.parentElement
+      let nearest = true
+      for (; box && box !== document.body; box = box.parentElement) {
+        const place = box.getBoundingClientRect()
+        // Text for a screen reader only, in a box of one pixel.
+        if (place.width <= 1 || place.height <= 1) break
+        const { overflowX, overflowY } = getComputedStyle(box)
+        // What scrolls can be read to its end.
+        if (/auto|scroll/.test(overflowX + overflowY)) break
+        const outside = Math.max(place.left - words.left, words.right - place.right)
+        if (nearest && outside > 1) {
+          errors.push(`« ${said} » sort de sa place de ${Math.round(outside)} px`)
+          break
+        }
+        // The line of a large title is taller than its letters: only a real cut counts.
+        const under = Math.max(place.top - words.top, words.bottom - place.bottom)
+        if ((overflowX !== 'visible' && outside > 1) || (overflowY !== 'visible' && under > words.height / 4)) {
+          errors.push(`« ${said} » est coupé`)
+          break
+        }
+        nearest = false
+      }
+    }
+    return errors
+  }, WRONG)
+
+/** In the header, the keyboard goes as the eye reads: line by line, from left to right. */
+const readingOrder = (page: Page) =>
+  page.evaluate(() => {
+    const stops = [...document.querySelectorAll<HTMLElement>('header :is(a[href], button, input, summary)')].filter((element) => element.checkVisibility() && !element.closest('[inert]'))
+    return stops.slice(1).flatMap((element, index) => {
+      const [before, here] = [stops[index]!.getBoundingClientRect(), element.getBoundingClientRect()]
+      const back = here.bottom <= before.top || (here.top < before.bottom && here.right <= before.left)
+      return back ? [`au clavier, l’en-tête ne suit pas l’ordre de lecture : ${element.textContent?.trim() || element.getAttribute('aria-label') || element.tagName}`] : []
+    })
+  })
+
+/** The menu of a phone opens, and Escape closes it. */
+async function menuCloses(page: Page): Promise<string[]> {
+  const menu = page.locator('header details:has(nav)')
+  if ((await menu.count()) === 0 || !(await menu.first().isVisible())) return []
+  const isOpen = () => menu.first().evaluate((details: HTMLDetailsElement) => details.open)
+  await menu.first().locator('summary').focus()
+  await page.keyboard.press('Enter')
+  if (!(await isOpen())) return ['au clavier, le menu ne s’ouvre pas']
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Escape')
+  if (await isOpen()) return ['au clavier, Échap ne ferme pas le menu']
+  const back = await page.evaluate(() => document.activeElement?.tagName === 'SUMMARY')
+  return back ? [] : ['au clavier, Échap ferme le menu sans revenir à son bouton']
+}
+
 interface Visit {
   address: string
   screens: { name: string; width: number; height: number }[]
@@ -128,14 +196,18 @@ async function judge(context: BrowserContext, origin: string, { address, screens
       await page.addScriptTag({ content: read('node_modules/axe-core/axe.min.js') })
     }
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
-    for (const error of new Set([...(await violations(page)), ...(await measured(page))])) onScreens.set(error, [...(onScreens.get(error) ?? []), name])
+    // At the end of the page, where a bar that sticks to the bottom hides nothing: axe takes what it covers for a small target.
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
+    for (const error of new Set([...(await violations(page)), ...(await measured(page)), ...(await readingOrder(page)), ...(await menuCloses(page))])) onScreens.set(error, [...(onScreens.get(error) ?? []), name])
+  }
+  // Text twice as large, as a browser setting gives it, on every screen: a phone is where the room runs out.
+  await page.addStyleTag({ content: 'html { font-size: 200% !important }' })
+  for (const { name, ...size } of screens) {
+    await page.setViewportSize(size)
+    for (const error of new Set(await cut(page))) onScreens.set(`texte à 200 %, ${error}`, [...(onScreens.get(`texte à 200 %, ${error}`) ?? []), name])
   }
   // The screen is only told when it matters.
   for (const [error, names] of onScreens) errors.push(names.length === screens.length ? error : `${error} (${names.join(', ')})`)
-  // Text twice as large, as a browser setting gives it, on the last and largest screen.
-  await page.addStyleTag({ content: 'html { font-size: 200% !important }' })
-  const wider = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
-  if (wider > 0) errors.push(`déborde de ${wider} px avec le texte à 200 %`)
   await page.close()
   return { errors, bytes }
 }

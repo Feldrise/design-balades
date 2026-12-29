@@ -46,7 +46,7 @@ const written = (value: Shown) => (value.unite === 'Ko' && Number(value.valeur) 
 /** The value itself, drawn: a space as wide as it is, a text at its size. */
 function Drawn({ value }: { value: Shown }) {
   if (value.famille === 'espace') return <span className="mesure__espace" style={{ width: Number(value.valeur) }} />
-  if (value.famille === 'texte') return <span style={{ fontSize: `var(--${value.nom})`, lineHeight: 1.2, whiteSpace: 'nowrap' }}>La mésange</span>
+  if (value.famille === 'texte') return <span style={{ fontSize: `var(--${value.nom})`, lineHeight: 1.2 }}>La mésange</span>
   if (value.famille === 'coin') return <span className="mesure__coin" style={{ borderTopLeftRadius: `var(--${value.nom})` }} />
   if (value.famille === 'police') return <span style={{ fontFamily: `var(--${value.nom})`, fontWeight: 700, fontSize: 'var(--texte-26)', lineHeight: 1.2 }}>Qui vit ici ?</span>
   return null

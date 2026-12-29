@@ -175,7 +175,7 @@
     z-index: 1;
     bottom: 0;
     order: 1;
-    flex-direction: row;
+    flex-flow: row wrap;
     width: auto;
     padding: var(--espace-4);
   }
@@ -188,7 +188,6 @@
     flex-direction: column;
     gap: 0;
     justify-content: center;
-    min-width: 0;
     padding: var(--espace-8) var(--espace-4);
     font-size: var(--texte-14);
     line-height: 1.2;
@@ -234,6 +233,10 @@
   }
   .bel-table tbody th {
     flex: 1 1 calc(100% - 4rem);
+  }
+  /* Ce dont la longueur change prend sa ligne : le statut et le paiement restent à leur place d'une rangée à l'autre. */
+  .bel-table .bel-table__seul {
+    flex: 1 1 100%;
   }
   .bel-table td[data-titre]::before {
     color: var(--couleur-texte-second);

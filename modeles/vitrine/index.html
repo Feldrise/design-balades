@@ -22,7 +22,7 @@
     <a class="bel-entete__logo" href="../../modeles/vitrine/index.html"><img src="../../assets/logo/logo.webp" alt="Balade EcoLogique, accueil" width="164" height="48"></a>
     <nav class="bel-entete__liens" aria-label="Menu principal"><a href="../../modeles/programme/index.html">Programme</a><a href="#">Qui sommes-nous&nbsp;?</a><a href="../../modeles/vitrine-article/index.html">Blog nature</a><a href="#">Contact</a></nav>
     <a class="bel-bouton bel-bouton--second" href="../../modeles/programme/index.html">Réserver</a>
-    <details class="bel-entete__menu">
+    <details class="bel-entete__menu" onkeydown="if (event.key === 'Escape') { this.open = false; this.querySelector('summary').focus() }">
       <summary aria-label="Menu"><span class="bel-icone bel-icone--ouvrir" style="--icone: url(../../assets/icones/menu.svg)"></span><span class="bel-icone bel-icone--fermer" style="--icone: url(../../assets/icones/x.svg)"></span></summary>
       <nav class="bel-entete__panneau" aria-label="Menu"><a href="../../modeles/programme/index.html">Programme</a><a href="#">Qui sommes-nous&nbsp;?</a><a href="../../modeles/vitrine-article/index.html">Blog nature</a><a href="#">Contact</a><a class="bel-bouton bel-bouton--second" href="../../modeles/programme/index.html">Réserver</a></nav>
     </details>

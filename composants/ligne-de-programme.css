@@ -117,3 +117,17 @@
     text-align: left;
   }
 }
+
+/* Encore moins de place, avec un texte agrandi : la date passe au-dessus, sur une ligne. */
+@container (max-width: 16rem) {
+  .bel-programme > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bel-programme__date {
+    grid-row: auto;
+    text-align: left;
+  }
+  .bel-programme__date b {
+    display: inline;
+  }
+}

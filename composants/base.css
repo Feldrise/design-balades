@@ -29,6 +29,8 @@
   font-family: var(--police-texte);
   font-size: var(--texte-17);
   line-height: 1.5;
+  /* Un mot plus long que sa ligne se coupe, il ne pousse pas la page. */
+  overflow-wrap: break-word;
 }
 .bel *,
 .bel *::before,
@@ -42,6 +44,12 @@
   font-weight: 700;
   line-height: 1.1;
   text-wrap: balance;
+}
+/* Peu de place pour des lettres très grandes, donc un texte agrandi : un titre se coupe avec un tiret, là où la langue le permet. */
+@container (max-width: 16rem) {
+  .bel-titre {
+    hyphens: auto;
+  }
 }
 .bel-bloc {
   padding: var(--espace-24);

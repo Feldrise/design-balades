@@ -8,6 +8,7 @@
   background: var(--couleur-fond);
 }
 .bel-page > main {
+  container-type: inline-size;
   flex: 1;
   padding-bottom: var(--espace-64);
 }
@@ -88,6 +89,10 @@
   flex-wrap: wrap;
   gap: var(--espace-16) var(--espace-48);
   align-items: flex-end;
+}
+/* Un titre qui suit la Scène garde de l'air sous ses pieds ; un bloc blanc peut la porter. */
+.bel-ouverture + section {
+  margin-top: var(--espace-32);
 }
 .bel-ouverture__texte {
   flex: 1 1 28rem;

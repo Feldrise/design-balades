@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { at } from '../lib/address.ts'
 import { PAGES } from '../lib/content.ts'
+import { Menu } from './menu.tsx'
 import { Search } from './search.tsx'
 import { Icon } from './ui.tsx'
 
@@ -33,16 +34,10 @@ export function Shell({ current, children }: { current?: string; children: React
           <a className="entete__logo" href={at('/')}>
             <img src={at('/assets/logo/logo.webp')} alt="Balade EcoLogique, accueil du design system" width="150" height="44" />
           </a>
+          <Menu icon={<Icon name="menu" />}>
+            <Links current={current} />
+          </Menu>
           <Search base={at('')} icon={<Icon name="search" />} />
-          <details className="entete__menu">
-            <summary>
-              <Icon name="menu" />
-              Menu
-            </summary>
-            <nav aria-label="Menu">
-              <Links current={current} />
-            </nav>
-          </details>
         </div>
         <nav className="largeur entete__nav" aria-label="Principal">
           <Links current={current} />

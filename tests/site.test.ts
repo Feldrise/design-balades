@@ -59,3 +59,28 @@ test('une zone à toucher trop petite est refusée, un lien dans sa phrase et un
   assert.equal(output.match(/: INPUT/g)?.length, 2, output)
   assert.doesNotMatch(output, /px : (notre adresse|Case haute|Lien étendu)/)
 })
+
+test('sur un téléphone, un texte à 200 % coupé, un menu qu’Échap ne ferme pas et un ordre du clavier inversé sont refusés', () => {
+  const design = new Repository({ forSite: true })
+  addPoster(design)
+  design.replace('modeles/essai/modele.json', '"hauteur": 420', '"hauteur": 420, "telephone": 844')
+  design.replace(
+    'modeles/essai/index.html',
+    '<h1>Les oiseaux</h1>',
+    `<header style="display: flex; flex-direction: row-reverse; justify-content: space-between"><details><summary style="min-width: 48px; min-height: 48px">Menu</summary><nav><a href="#s" style="display: block; padding: 20px">Balades</a></nav></details><a href="#s" style="padding: 20px">Accueil</a></header>
+    <h1 id="s">Les oiseaux</h1>
+    <p style="width: 130px">Réservations</p>
+    <p style="height: 24px; overflow: hidden">Deux mots</p>
+    <p style="width: 150px">Balades</p>
+    <p style="width: 40px; overflow-x: auto" tabindex="0">Défilement</p>`,
+  )
+  assert.equal(design.run('generer').code, 0)
+
+  const { code, output } = design.run('verifier', '--controles', 'site', '--pages', 'modeles/essai')
+  assert.equal(code, 1, output)
+  assert.match(output, /texte à 200 %, « Réservations » sort de sa place/)
+  assert.match(output, /texte à 200 %, « Deux mots » est coupé/)
+  assert.match(output, /Échap ne ferme pas le menu/)
+  assert.match(output, /l’en-tête ne suit pas l’ordre de lecture : Accueil/)
+  assert.doesNotMatch(output, /« (Balades|Défilement) »/)
+})

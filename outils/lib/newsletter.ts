@@ -255,7 +255,7 @@ ${rules.join('\n')}
 p { margin: 0 }
 p + p { margin-top: 1em }
 a { color: ${globalStyles.link.fontColor} }
-.pied a { color: inherit }
+.pied a { color: inherit; word-break: break-word }
 .image, img { display: block }
 img { max-width: 100%; height: auto }
 .bouton { display: inline-block; box-sizing: border-box; max-width: 100%; text-align: center; text-decoration: none }

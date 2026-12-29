@@ -37,11 +37,16 @@
 .bel-ticket .bel-ticket__date {
   margin: 0 0 var(--espace-8);
   font: 700 var(--texte-26) / 1.15 var(--police-titre);
+  /* Trop grande pour tenir à côté de l'ovale, la date passe dessous plutôt que de se couper. */
+  overflow-wrap: normal;
 }
 .bel-ticket__ligne {
   display: flex;
   justify-content: space-between;
   gap: var(--espace-16);
+}
+.bel-ticket__ligne > b {
+  white-space: nowrap;
 }
 .bel-ticket__ligne + .bel-ticket__ligne {
   margin-top: var(--espace-4);
