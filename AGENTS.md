@@ -37,6 +37,7 @@ Node 24 et pnpm. `pnpm install`, et une fois par machine `pnpm exec playwright i
 | `exemples/<partie>/<fiche>/<nom>.html` | Les morceaux de HTML que montre une Fiche |
 | `composants/<nom>.css` | Le CSS d'un élément, classes `bel-…`, partagé par le site, les exemples et les Modèles |
 | `modeles/<nom>/` | Un Modèle : `index.html` et `modele.json` |
+| `morceaux/` | Ce que plusieurs Modèles partagent : un en-tête, un pied. Écrit une fois, recopié par `pnpm generer` |
 | `assets/` | Logo, Personnages, photos, icônes, polices, profil d'impression |
 | `outils/` | Les commandes. Chaque dossier est lu tel quel : aucune liste à tenir |
 | `site/` | Le site. Il ne porte ni texte de Fiche, ni valeur |
@@ -54,6 +55,10 @@ Tout se découvre en lisant les dossiers. Un ajout est un nouveau fichier, puis 
 - **Lever sa marque** dans `fiches/a-venir/<ticket>.json`. Ces marques disent ce qu'un ticket doit encore écrire ; le mode complet n'en accepte plus aucune.
 
 **Un Modèle** : `modeles/<nom>/index.html`, une page entière qui charge `../../sorties/css/valeurs.css`, `../../composants/base.css`, puis les éléments utiles. À côté, `modele.json` : `titre`, `resume`, `support` (clé de l'inventaire), `largeur` et `hauteur` de la fenêtre en px, et `telephone` (une hauteur) s'il se lit aussi à 390 px. Personnes et réservations inventées : le site l'écrit sous chaque Modèle.
+
+**Un en-tête ou un pied partagé** : `morceaux/<nom>.html`, avec des adresses écrites depuis la racine (`assets/…`). Un Modèle l'appelle entre `<!-- morceau: app-entete, ici: Balades -->` et `<!-- /morceau -->` ; `ici` nomme le lien de la page où l'on est. Ce qui est entre les deux ne se modifie pas à la main.
+
+**Un e-mail** : un Modèle `modeles/email-<nom>/`, avec des styles sur chaque élément et nos variables CSS. `pnpm generer` en fait `sorties/email/<nom>.html`, valeurs en dur, point de départ d'un gabarit de l'API. `pnpm bel images-email` refait les images d'`assets/email/`.
 
 **Une photo ou une pose** : l'image et sa petite fiche `.json` du même nom. Reprendre une fiche voisine.
 

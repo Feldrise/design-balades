@@ -1,0 +1,48 @@
+/* Fiche : fiches/se-reperer/etapes.md */
+.bel-etapes {
+  display: grid;
+  gap: var(--espace-24);
+  margin: 0;
+  padding: 0;
+  counter-reset: etape;
+  list-style: none;
+}
+.bel-etapes li {
+  position: relative;
+  min-height: 2.25rem;
+  padding-left: calc(2.25rem + var(--espace-16));
+  counter-increment: etape;
+}
+.bel-etapes p {
+  margin: 0;
+}
+.bel-etapes li > :first-child {
+  font-weight: 700;
+}
+.bel-etapes li::before {
+  position: absolute;
+  top: -0.25rem;
+  left: 0;
+  display: grid;
+  box-sizing: border-box;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--couleur-vert);
+  border-radius: 50%;
+  background: var(--couleur-surface);
+  color: var(--couleur-vert);
+  font-weight: 900;
+  content: counter(etape) / "";
+}
+.bel-etapes .bel-etapes__faite::before {
+  background: var(--couleur-vert);
+  color: var(--couleur-surface);
+  content: "✓" / "";
+}
+/* Seulement si la personne a quelque chose à faire maintenant. */
+.bel-etapes .bel-etapes__a-vous::before {
+  border-color: var(--couleur-encre);
+  background: var(--couleur-jaune);
+  color: var(--couleur-encre);
+}

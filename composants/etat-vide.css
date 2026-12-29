@@ -1,0 +1,15 @@
+/* Fiche : fiches/se-reperer/etat-vide.md */
+.bel-vide {
+  display: grid;
+  gap: var(--espace-16);
+  justify-items: start;
+  max-width: 38rem;
+}
+.bel-vide p {
+  margin: 0;
+}
+.bel-vide .bel-scene {
+  --vivant: 176px;
+  width: 100%;
+  justify-content: flex-start;
+}

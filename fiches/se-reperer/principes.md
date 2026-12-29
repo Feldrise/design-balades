@@ -26,3 +26,31 @@ La date reste à gauche de chaque balade. Les photos des listes disparaissent. L
 - Le jaune ne montre que ce qui attend une action.
 - Un statut se lit toujours en mots.
 - Ni Scène, ni Ticket, ni photo en bandeau.
+
+## Les écrans de l'app
+
+L'accueil fait envie, puis montre tout de suite le programme.
+
+<!-- modele: accueil -->
+
+Le programme se cherche par lieu, date ou guide.
+
+<!-- modele: programme -->
+
+La page d'une balade porte son Ticket : à droite, ou juste après le titre sur un téléphone.
+
+<!-- modele: balade -->
+
+La réservation est un formulaire, avec son récapitulatif dans un Ticket. Sur un téléphone, l'action reste en bas de l'écran.
+
+<!-- modele: reservation -->
+
+La confirmation est un moment de joie : une Scène, le Ticket, la suite. Rien n'est jaune, car rien n'est attendu.
+
+<!-- modele: confirmation -->
+
+Une fois connecté, ce qui attend un geste passe en premier.
+
+<!-- modele: mes-reservations -->
+
+Les autres écrans sont dans leurs Fiches : [l'état vide](etat-vide.md), [le bon cadeau](bon-cadeau.md), [l'espace guide](table-et-menu.md) et [la vitrine](vitrine.md).

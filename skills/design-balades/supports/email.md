@@ -10,6 +10,8 @@
 - [Le Ticket](../../../fiches/commun/ticket.md) : La date, le lieu et le prix de ce qui se réserve, avec une souche à détacher.
 - [Le Bouton](../../../fiches/commun/bouton.md) : Le jaune cerné d'encre dit « à vous ». Un seul par écran.
 - [Les photos](../../../fiches/commun/photos.md) : Elles montrent le vivant tel qu'il est. De vraies photos, avec leur origine et l'accord des personnes.
+- [L'en-tête et le pied de page](../../../fiches/se-reperer/en-tete-et-pied.md) : Le haut dit où l'on est, le bas ferme la page. L'app et la vitrine ont les mêmes.
+- [Les e-mails](../../../fiches/se-reperer/email.md) : Le logo, une phrase, le Ticket, la suite, un seul bouton jaune. Complet sans images.
 
 ## Son Registre
 

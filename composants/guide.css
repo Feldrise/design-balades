@@ -1,0 +1,52 @@
+/* Fiche : fiches/se-reperer/guide.md */
+.bel-guide {
+  overflow: hidden;
+  border-radius: var(--coin-bloc);
+  background: var(--couleur-surface);
+}
+.bel-guide > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+.bel-guide__texte {
+  display: grid;
+  gap: var(--espace-8);
+  padding: var(--espace-24);
+}
+.bel-guide p {
+  margin: 0;
+}
+/* Sur la page de sa balade : le portrait à côté du texte. */
+.bel-guide--large {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-24);
+  align-items: center;
+  padding: var(--espace-24);
+}
+.bel-guide--large > img {
+  width: 8rem;
+  border-radius: var(--coin-vignette);
+  aspect-ratio: 3 / 4;
+}
+.bel-guide--large .bel-guide__texte {
+  flex: 1 1 14rem;
+  padding: 0;
+}
+/* « Avec Vera Lorenzetti », sous un titre. */
+.bel-avec {
+  display: flex;
+  gap: var(--espace-12);
+  align-items: center;
+}
+.bel-avec img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 15%;
+}

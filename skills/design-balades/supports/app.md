@@ -12,6 +12,17 @@
 - [L'ovale du prix](../../../fiches/commun/ovale-du-prix.md) : Le rappel de l'ovale du logo, réservé au prix, une fois par page.
 - [Les icônes](../../../fiches/commun/icones.md) : Lucide, au trait arrondi, peu nombreuses et presque toujours avec un mot.
 - [Les photos](../../../fiches/commun/photos.md) : Elles montrent le vivant tel qu'il est. De vraies photos, avec leur origine et l'accord des personnes.
+- [L'en-tête et le pied de page](../../../fiches/se-reperer/en-tete-et-pied.md) : Le haut dit où l'on est, le bas ferme la page. L'app et la vitrine ont les mêmes.
+- [La ligne de programme](../../../fiches/se-reperer/ligne-de-programme.md) : Une balade par rangée : la date à gauche, le prix à droite. Toute la rangée se touche.
+- [Les filtres](../../../fiches/se-reperer/filtres.md) : Trois questions : où, quand, avec qui. On touche, la liste change tout de suite.
+- [Le champ](../../../fiches/se-reperer/champ.md) : Son nom au-dessus, une aide dessous. L'erreur prend la place de l'aide.
+- [Le compteur](../../../fiches/se-reperer/compteur.md) : Moins, un nombre, plus. Une ligne par tarif.
+- [Les étapes](../../../fiches/se-reperer/etapes.md) : Ce qui se passe, et quand. Une étape faite porte une coche ; le jaune n'arrive que si c'est à vous.
+- [Le message](../../../fiches/se-reperer/message.md) : Ce qui vient de se passer, puis quoi faire. Un cadre, une icône, des mots.
+- [L'état vide](../../../fiches/se-reperer/etat-vide.md) : Rien à montrer, mais toujours quelque chose à faire. Une petite Scène, une phrase, une suite.
+- [Le statut](../../../fiches/se-reperer/statut.md) : Un mot, toujours. La couleur aide, et le jaune ne marque que ce qui attend un geste.
+- [La fiche d'un guide](../../../fiches/se-reperer/guide.md) : Un portrait, un nom entier, ce qu'il ou elle fait découvrir.
+- [Les avis](../../../fiches/se-reperer/avis.md) : De vrais mots, un prénom, une source. Rien d'autre.
 
 ## Son Registre
 

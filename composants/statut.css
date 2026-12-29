@@ -1,0 +1,21 @@
+/* Fiche : fiches/se-reperer/statut.md. Un mot, toujours. Le jaune seulement pour ce qui attend un geste. */
+.bel-statut {
+  display: inline-block;
+  color: var(--couleur-encre);
+  font-weight: 700;
+}
+.bel-statut--bon {
+  color: var(--couleur-vert);
+}
+.bel-statut--bientot {
+  color: var(--couleur-avertissement);
+}
+.bel-statut--fini {
+  color: var(--couleur-erreur);
+}
+.bel-statut--a-vous {
+  padding: 0 var(--espace-8);
+  border: 2px solid var(--couleur-encre);
+  border-radius: var(--coin-vignette);
+  background: var(--couleur-jaune);
+}

@@ -1,0 +1,33 @@
+/* Fiche : fiches/se-reperer/message.md */
+.bel-message {
+  --ton: var(--couleur-vert);
+  display: flex;
+  gap: var(--espace-12);
+  align-items: flex-start;
+  padding: var(--espace-16);
+  border: 2px solid var(--ton);
+  border-radius: var(--coin-bloc);
+  background: var(--couleur-surface);
+  color: var(--couleur-encre);
+}
+.bel-message > .bel-icone {
+  margin-top: 0.1em;
+  color: var(--ton);
+}
+.bel-message p {
+  margin: 0;
+}
+.bel-message b {
+  color: var(--ton);
+}
+.bel-message--avertissement {
+  --ton: var(--couleur-avertissement);
+}
+.bel-message--erreur {
+  --ton: var(--couleur-erreur);
+}
+.bel-message .bel-lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--page-cible);
+}
