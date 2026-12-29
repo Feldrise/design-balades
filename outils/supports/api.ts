@@ -1,10 +1,33 @@
+import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { filesIn } from '../lib/repo.ts'
+import { filesIn, Refusal } from '../lib/repo.ts'
 import type { Support } from '../lib/supports.ts'
 
 /** Without it, the tests on a real Postgres are skipped, and `go test` says « ok ». */
 const DATABASE = 'TEST_DATABASE_URL'
+
+const MODULE = 'feldrise.com/balade'
+
+/** The packages that have tests, each with every package of the API that its tests depend on, through any number of others. */
+function testedPackages(path: string): Map<string, Set<string>> {
+  let list: string
+  try {
+    // `-test` adds a line « x.test » for the tests of x; `-e` goes on when a package does not compile.
+    list = execFileSync('go', ['list', '-e', '-test', '-f', '{{.ImportPath}} {{join .Deps ","}}', './...'], { cwd: path, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 })
+  } catch (error) {
+    throw new Refusal(`« go list » ne dit pas quels tests sont touchés : ${(error as { stderr?: string }).stderr || (error as Error).message}`)
+  }
+  const packages = new Map<string, Set<string>>()
+  for (const [, name = '', dependencies = ''] of list.matchAll(/^(\S+)\.test (.*)$/gm)) {
+    const folder = folderOf(name)
+    // « x [y.test] » is x as built for the tests of y.
+    const own = dependencies.split(',').map((dependency) => dependency.replace(/ \[.*$/, '')).filter((dependency) => dependency === MODULE || dependency.startsWith(`${MODULE}/`))
+    packages.set(folder, new Set([folder, ...own.map(folderOf)]))
+  }
+  return packages
+}
+const folderOf = (name: string) => name.slice(MODULE.length + 1) || '.'
 
 const run = (packages: string[]) => [['go', 'test', ...packages]]
 
@@ -22,14 +45,24 @@ export const support: Support = {
   tests: {
     all: [['go', 'vet', './...'], ...run(['./...'])],
     touched(path, files) {
-      const tests = filesIn('.', path).filter((file) => file.endsWith('_test.go'))
-      // An e-mail template is read by the package that sends it.
-      const sources = files.map((file) => (/^emails\//.test(file) ? 'pkg/notifications/email/service.go' : file)).filter((file) => file.endsWith('.go') || /\/(fonts|images)\//.test(file))
-      const changed = new Set(sources.map((file) => dirname(file).replace(/\/(fonts|images)$/, '')))
-      const packages = tests
-        .filter((test) => changed.has(dirname(test)) || [...changed].some((folder) => readFileSync(join(path, test), 'utf8').includes(`"feldrise.com/balade/${folder}"`)))
-        .map((test) => `./${dirname(test)}`)
-      return packages.length > 0 ? run([...new Set(packages)]) : []
+      const packages = testedPackages(path)
+      const folders = new Set([...packages.values()].flatMap((dependencies) => [...dependencies]))
+      const own = new Set<string>()
+      const changed = new Set<string>()
+      for (const file of files) {
+        if (file.endsWith('_test.go')) own.add(dirname(file))
+        else if (file.endsWith('.go')) changed.add(dirname(file))
+        // An e-mail template is read by the package that sends it.
+        else if (file.startsWith('emails/')) changed.add('pkg/notifications/email')
+        else if (!file.endsWith('.md')) {
+          // A font or an image belongs to the package above it.
+          let folder = dirname(file)
+          while (folder !== '.' && !folders.has(folder)) folder = dirname(folder)
+          if (folder !== '.') changed.add(folder)
+        }
+      }
+      const touched = [...packages].filter(([folder, dependencies]) => own.has(folder) || [...changed].some((name) => dependencies.has(name)))
+      return touched.length > 0 ? run(touched.map(([folder]) => `./${folder}`)) : []
     },
     named(names) {
       const packages = names.map((name) => name.replace(/^\.\//, '')).filter((name) => /^(pkg|database|config|helper)\//.test(name))

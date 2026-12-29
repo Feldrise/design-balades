@@ -1,11 +1,32 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join, normalize } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { filesIn } from '../lib/repo.ts'
 import type { Support } from '../lib/supports.ts'
 
 const TEST = /^test\/.*_test\.dart$/
 const run = (files: string[]) => [['flutter', 'test', '--no-pub', ...files]]
+
+/** The files of the app that a Dart file imports, exports or is made of, whatever the platform. */
+function usedBy(file: string, content: string): string[] {
+  const lines = [...content.matchAll(/^\s*(?:import|export|part(?!\s+of\b))\s([^;]+);/gm)].map((match) => match[1] ?? '')
+  const addresses = lines.flatMap((line) => [...line.matchAll(/['"]([^'"]+\.dart)['"]/g)].map((match) => match[1] ?? ''))
+  return addresses.flatMap((address) => {
+    if (address.startsWith('package:balade/')) return [`lib/${address.slice('package:balade/'.length)}`]
+    return /^\w+:/.test(address) ? [] : [normalize(join(dirname(file), address))]
+  })
+}
+
+/** These files, and every Dart file that depends on one of them, through any number of others. */
+function dependents(path: string, files: string[]): Set<string> {
+  const users = new Map<string, string[]>()
+  for (const file of [...filesIn('lib', path), ...filesIn('test', path)].filter((name) => name.endsWith('.dart')))
+    for (const used of usedBy(file, readFileSync(join(path, file), 'utf8'))) users.set(used, [...(users.get(used) ?? []), file])
+  const reached = new Set(files)
+  // A set also gives what is added to it on the way.
+  for (const file of reached) for (const user of users.get(file) ?? []) reached.add(user)
+  return reached
+}
 
 /** What a first visit downloads from a web build: the code, compressed as the host should send it, and the fonts. */
 function firstVisit(path: string) {
@@ -31,13 +52,8 @@ export const support: Support = {
   tests: {
     all: [['flutter', 'analyze', '--no-pub'], ...run([])],
     touched(path, files) {
-      const libraries = files.filter((file) => file.startsWith('lib/')).map((file) => `package:balade/${file.slice('lib/'.length)}`)
-      const tests = filesIn('test', path).filter((file) => {
-        if (!TEST.test(file)) return false
-        if (files.includes(file)) return true
-        const content = readFileSync(join(path, file), 'utf8')
-        return libraries.some((library) => content.includes(`'${library}'`))
-      })
+      const reached = dependents(path, files)
+      const tests = filesIn('test', path).filter((file) => TEST.test(file) && reached.has(file))
       return tests.length > 0 ? run(tests) : []
     },
     named(names) {
