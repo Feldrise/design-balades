@@ -1,0 +1,10 @@
+{
+  "nom": "Réglage de départ",
+  "source": "Relevé dans design-balades#2 : 2 mm de fond perdu chez Printoclock et Onlineprinters. Le reste est à vérifier chez l'imprimeur choisi.",
+  "fondPerdu": 2,
+  "profil": "assets/impression/FOGRA39L_coated.icc",
+  "condition": "FOGRA39",
+  "polices": "incorporees",
+  "traitsDeCoupe": false,
+  "resolution": { "minimum": 150, "visee": 300 }
+}

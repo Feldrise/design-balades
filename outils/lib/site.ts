@@ -30,6 +30,7 @@ async function prepare() {
   const all = ['sorties/css/valeurs.css', 'composants/base.css', ...elements].map(read).join('\n')
   writeFileSync(join(PUBLIC, 'composants/tout.css'), `@layer composants {\n${all}\n}\n`)
   writeFileSync(join(PUBLIC, 'telecharger/couleurs-balade-ecologique.txt'), colorsAsText())
+  cpSync(join(ROOT, 'sorties/mailpoet/newsletter.json'), join(PUBLIC, 'telecharger/newsletter-mailpoet.json'))
   await Promise.all(
     filesIn('assets/personnages')
       .filter((path) => path.endsWith('.svg'))

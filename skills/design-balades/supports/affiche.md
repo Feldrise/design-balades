@@ -9,6 +9,8 @@
 - [La Scène](../../../fiches/commun/scene.md) : Un petit Personnage face au vivant, grand et en couleur. Notre Signature principale.
 - [Le Bouton](../../../fiches/commun/bouton.md) : Le jaune cerné d'encre dit « à vous ». Un seul par écran.
 - [Les photos](../../../fiches/commun/photos.md) : Elles montrent le vivant tel qu'il est. De vraies photos, avec leur origine et l'accord des personnes.
+- [L'affiche d'une balade](../../../fiches/montrer/affiche-balade.md) : Une photo, une date et trois lignes : on s'arrête, on comprend, on réserve.
+- [L'affiche du mois](../../../fiches/montrer/affiche-mois.md) : Plusieurs balades, une seule image et un seul QR code. Elle remplace les affiches de saison.
 
 ## Son Registre
 

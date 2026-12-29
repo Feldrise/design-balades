@@ -23,6 +23,9 @@ Node 24 et pnpm. `pnpm install`, et une fois par machine `pnpm exec playwright i
 | `pnpm verifier [<chemin>…]` | Mode rapide : contrôles statiques et tests touchés. **Un ticket est fini quand elle est verte** |
 | `pnpm verifier --complet` | Toutes les suites, le site construit, l'accessibilité dans un navigateur, et plus aucune Fiche « à venir » |
 | `pnpm site` | Le site en écriture, sur http://localhost:4330. La recherche n'existe qu'avec `pnpm site servir` |
+| `pnpm bel exporter <Modèle>` | Sort une affiche en PDF CMJN (Ghostscript requis), une publication en PNG, dans `productions/` |
+| `pnpm bel qr <adresse> <fichier>` | Écrit le QR code d'une affiche |
+| `pnpm bel newsletter` | Refait les images de la newsletter, avant `pnpm generer` |
 | `pnpm bel icone <nom>` | Ajoute une icône Lucide à `assets/icones/` |
 
 `pnpm verifier --aide` donne ses options. Les plus utiles : `--base origin/<branche>` (d'où partent les changements), `--tests <nom>`, `--controles site --pages montrer/story` (une page dans un navigateur, sans le reste).
@@ -37,6 +40,8 @@ Node 24 et pnpm. `pnpm install`, et une fois par machine `pnpm exec playwright i
 | `exemples/<partie>/<fiche>/<nom>.html` | Les morceaux de HTML que montre une Fiche |
 | `composants/<nom>.css` | Le CSS d'un élément, classes `bel-…`, partagé par le site, les exemples et les Modèles |
 | `modeles/<nom>/` | Un Modèle : `index.html` et `modele.json` |
+| `imprimeurs/<nom>.json` | Les réglages d'un imprimeur : fond perdu, profil, polices, traits de coupe |
+| `productions/` | Les visuels réels, copiés d'un Modèle, et les fichiers exportés. Jamais commité |
 | `assets/` | Logo, Personnages, photos, icônes, polices, profil d'impression |
 | `outils/` | Les commandes. Chaque dossier est lu tel quel : aucune liste à tenir |
 | `site/` | Le site. Il ne porte ni texte de Fiche, ni valeur |
@@ -53,7 +58,7 @@ Tout se découvre en lisant les dossiers. Un ajout est un nouveau fichier, puis 
 - Une couleur s'y nomme, sa valeur ne s'y recopie pas.
 - **Lever sa marque** dans `fiches/a-venir/<ticket>.json`. Ces marques disent ce qu'un ticket doit encore écrire ; le mode complet n'en accepte plus aucune.
 
-**Un Modèle** : `modeles/<nom>/index.html`, une page entière qui charge `../../sorties/css/valeurs.css`, `../../composants/base.css`, puis les éléments utiles. À côté, `modele.json` : `titre`, `resume`, `support` (clé de l'inventaire), `largeur` et `hauteur` de la fenêtre en px, et `telephone` (une hauteur) s'il se lit aussi à 390 px. Personnes et réservations inventées : le site l'écrit sous chaque Modèle.
+**Un Modèle** : `modeles/<nom>/index.html`, une page entière qui charge `../../sorties/css/valeurs.css`, `../../composants/base.css`, puis les éléments utiles. À côté, `modele.json` : `titre`, `resume`, `support` (clé de l'inventaire), `largeur` et `hauteur` de la fenêtre en px, et `telephone` (une hauteur) s'il se lit aussi à 390 px. Un visuel ajoute sa taille d'export, `papier` en mm ou `pixels`. Personnes et réservations inventées : le site l'écrit sous chaque Modèle.
 
 **Une photo ou une pose** : l'image et sa petite fiche `.json` du même nom. Reprendre une fiche voisine.
 

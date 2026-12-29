@@ -9,6 +9,8 @@
 - [La Scène](../../../fiches/commun/scene.md) : Un petit Personnage face au vivant, grand et en couleur. Notre Signature principale.
 - [Le Bouton](../../../fiches/commun/bouton.md) : Le jaune cerné d'encre dit « à vous ». Un seul par écran.
 - [Les photos](../../../fiches/commun/photos.md) : Elles montrent le vivant tel qu'il est. De vraies photos, avec leur origine et l'accord des personnes.
+- [La publication](../../../fiches/montrer/publication.md) : Une phrase, une image, une date. Le reste va dans la légende.
+- [La story](../../../fiches/montrer/story.md) : Une phrase en grand, visible quelques secondes, et un lien à toucher.
 
 ## Son Registre
 
