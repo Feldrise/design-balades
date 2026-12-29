@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Ce dépôt porte le design system de Balade EcoLogique. Les décisions sont prises (carte `wayfinder:map` fermée, `docs/adr/`) ; les Fiches, les valeurs et le site restent à construire, d'après la spec.
+Ce dépôt porte le design system de Balade EcoLogique. Les décisions sont prises (carte `wayfinder:map` fermée, `docs/adr/`) ; les Fiches, les valeurs et le site restent à construire, d'après la [spec](https://github.com/Feldrise/design-balades/issues/14).
 
 **Ce dépôt est public** : rien de `gestion-balades` ni aucune donnée de participant n'y entre, issues comprises.
 
