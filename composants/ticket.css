@@ -34,7 +34,7 @@
 .bel-ticket p {
   margin: 0;
 }
-.bel-ticket__date {
+.bel-ticket .bel-ticket__date {
   margin: 0 0 var(--espace-8);
   font: 700 var(--texte-26) / 1.15 var(--police-titre);
 }

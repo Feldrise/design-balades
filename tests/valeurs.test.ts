@@ -10,7 +10,7 @@ test('une valeur qui casse un contraste est refusée, et rien n’est écrit', (
 
   const verified = design.run('verifier', '--controles', 'contrastes')
   assert.equal(verified.code, 1)
-  assert.match(verified.output, /couleur-texte-second \(#8A968D\) sur couleur-surface \(#FFFFFF\) : contraste de 3,0, il en faut 4,5/)
+  assert.match(verified.output, /couleur-texte-second \(#8A968D\) sur couleur-surface \(#FFFFFF\) : contraste de 3,0\d, il en faut 4,5/)
   assert.equal(design.run('generer').code, 1)
   assert.equal(design.read('sorties/css/valeurs.css'), before)
 })

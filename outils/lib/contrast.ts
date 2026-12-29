@@ -29,5 +29,5 @@ export function contrast(a: string, b: string): number {
   return (high + 0.05) / (low + 0.05)
 }
 
-/** 6.496 → « 6,4 »: rounded down, so that a ratio never looks better than it is. */
-export const ratioText = (ratio: number) => (Math.floor(ratio * 10) / 10).toFixed(1).replace('.', ',')
+/** 3.498 → « 3,49 »: rounded down, so that a ratio never looks better than it is. */
+export const ratioText = (ratio: number) => (Math.floor(ratio * 100) / 100).toFixed(2).replace('.', ',')

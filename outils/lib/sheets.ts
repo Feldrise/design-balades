@@ -125,9 +125,11 @@ export interface Model {
   titre: string
   resume: string
   support: string
-  /** Its size in CSS pixels, or only its proportions for a poster. */
+  /** The window it is drawn in, in CSS pixels. */
   largeur: number
   hauteur: number
+  /** The height of a second window, 390 px wide, for a page also read on a phone. */
+  telephone?: number
 }
 
 export function readModels(): { models: Model[]; errors: string[] } {
