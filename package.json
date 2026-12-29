@@ -1,0 +1,35 @@
+{
+  "name": "design-balades",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "bel": "node outils/bel.ts",
+    "generer": "node outils/bel.ts generer",
+    "copier": "node outils/bel.ts copier",
+    "comparer": "node outils/bel.ts comparer",
+    "verifier": "node outils/bel.ts verifier",
+    "site": "node outils/bel.ts site"
+  },
+  "dependencies": {
+    "lcms-wasm": "1.0.5",
+    "lucide-static": "1.96.0",
+    "marked": "18.4.2",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "pagefind": "1.6.0",
+    "playwright": "1.66.0",
+    "typescript": "6.0.3"
+  }
+}

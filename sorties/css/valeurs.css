@@ -1,0 +1,82 @@
+/*
+ * Généré par le design system de Balade EcoLogique : ne pas modifier à la main.
+ * Pour changer une valeur : valeurs/balade.tokens.json dans github.com/Feldrise/design-balades, puis « pnpm generer » et « pnpm copier ».
+ * Commit d’origine : inscrit à la copie.
+ */
+
+:root {
+  /* Vert */
+  --couleur-vert: #0B6D14;
+  /* Encre */
+  --couleur-encre: #1C2A1E;
+  /* Texte second */
+  --couleur-texte-second: #4C5A4F;
+  /* Jaune, « à vous » */
+  --couleur-jaune: #FFCB00;
+  /* Ovale du prix, en aplat */
+  --couleur-ovale: #0C7D16;
+  /* Ticket */
+  --couleur-ticket: #FFF3C4;
+  /* Fond de page */
+  --couleur-fond: #EFF4EC;
+  /* Surface */
+  --couleur-surface: #FFFFFF;
+  /* Filet */
+  --couleur-filet: #D9E2D7;
+  /* Rose, petites surfaces */
+  --couleur-rose: #FFBAB6;
+  /* Bleu, petites surfaces */
+  --couleur-bleu: #37DBFF;
+  /* Erreur, complet */
+  --couleur-erreur: #B3000C;
+  /* Avertissement */
+  --couleur-avertissement: #6B5200;
+  /* Entre une icône et son mot */
+  --espace-4: 4px;
+  /* Entre deux éléments d'une même ligne */
+  --espace-8: 8px;
+  /* Dans une rangée serrée */
+  --espace-12: 12px;
+  /* Entre deux paragraphes, marge d'un écran de téléphone */
+  --espace-16: 16px;
+  /* Dans un bloc, entre deux cartes */
+  --espace-24: 24px;
+  /* Dans un grand bloc */
+  --espace-32: 32px;
+  /* Entre deux parties d'une page */
+  --espace-48: 48px;
+  /* Avant le pied de page */
+  --espace-64: 64px;
+  /* Les tables de l'espace guide, seulement */
+  --texte-13: 0.8125rem;
+  /* Une mention */
+  --texte-14: 0.875rem;
+  /* Le texte sur un téléphone, une aide */
+  --texte-16: 1rem;
+  /* Le texte sur un grand écran */
+  --texte-17: 1.0625rem;
+  /* Le titre d'une carte ou d'une rangée */
+  --texte-20: 1.25rem;
+  /* Le titre d'une partie */
+  --texte-26: 1.625rem;
+  /* Le titre de la page, sur un téléphone */
+  --texte-35: 2.1875rem;
+  /* Le titre de la page, sur un grand écran */
+  --texte-46: 2.875rem;
+  /* Les vignettes et les petites photos */
+  --coin-vignette: 8px;
+  /* Les boutons et les champs */
+  --coin-bouton: 10px;
+  /* Les blocs, le Ticket, les grandes photos */
+  --coin-bloc: 14px;
+  /* La largeur du contenu d'une page */
+  --page-largeur: 1160px;
+  /* La plus petite zone à toucher */
+  --page-cible: 44px;
+  /* La réponse à un geste ; rien si le système demande moins d'animations */
+  --mouvement-geste: 200ms;
+  /* Les titres, en gras */
+  --police-titre: "Zilla Slab", Rockwell, Georgia, serif;
+  /* Tout le reste, et les titres des e-mails et de la newsletter */
+  --police-texte: Lato, Arial, sans-serif;
+}
