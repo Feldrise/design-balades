@@ -158,13 +158,29 @@ header .site-logo-img .custom-logo-link img {
   color: var(--couleur-encre);
   font-size: var(--texte-17);
 }
-.site-content :is(button[type="submit"], input[type="submit"]) {
+/* Dans un encart de recherche, le thème montre une loupe et cache le bouton écrit : il reste caché. */
+.site-content :is(button[type="submit"], input[type="submit"]):not(.widget_search .search-form > .search-submit) {
   min-height: 48px;
   border: 2px solid var(--couleur-vert) !important;
   border-radius: var(--coin-bouton) !important;
   background: var(--couleur-surface) !important;
   color: var(--couleur-vert) !important;
   font: 900 var(--texte-17) / 1.2 var(--police-texte) !important;
+}
+
+.site-content .widget_search .ast-search-submit {
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  max-height: none;
+  padding: 0;
+}
+.site-content .widget_search .ast-search-submit :is(i, .ast-icon) {
+  display: grid;
+}
+.site-content .widget_search .ast-search-submit svg {
+  fill: var(--couleur-vert);
 }
 
 /* Le pied, vert. */

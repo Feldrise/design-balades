@@ -13,3 +13,7 @@ body {
   margin-right: auto;
   margin-left: auto;
 }
+/* L'éditeur centre ce qui est moins large que la page ; publié, le Ticket est à gauche, sous le texte. */
+.is-root-container > .bel-ticket.wp-block-group {
+  margin-left: 0 !important;
+}

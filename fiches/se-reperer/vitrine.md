@@ -36,7 +36,7 @@ L'éditeur ne propose que nos couleurs, nos polices et nos tailles. Ce qu'on voi
 
 <!-- modele: vitrine-article -->
 
-**Un ancien article** garde ses mots et ses images. Il prend nos polices et reste lisible, sans être repris. Une couleur ou une taille choisie à la main reste la sienne.
+**Un ancien article** garde ses mots et ses images. Il prend nos polices et reste lisible, sans être repris. Une couleur ou une taille choisie à la main dans un texte reste la sienne. Un bouton, lui, passe en blanc à contour vert, même si sa couleur avait été choisie à la main : ainsi il reste lisible, et le jaune garde son sens.
 
 ## Accessibilité
 
