@@ -98,6 +98,8 @@ export function stylesOf(get: Get) {
   }
 }
 
+/** A link alone on its line, tall enough for a finger. MailPoet keeps the style of a link; Outlook on Windows ignores the padding. */
+const TALL = 'display: inline-block; padding: 11px 0'
 const strong = (text: string) => `<strong>${text}</strong>`
 /** MailPoet unbolds every title: the weight is in the words. */
 const heading = (level: 1 | 2 | 3, text: string) => `<h${level}>${strong(text)}</h${level}>`
@@ -130,7 +132,7 @@ function blocksOf(content: Content, get: Get): Block[] {
   const button = (label: string, url: string, own: Style = {}): Block => ({ type: 'button', text: label, url, styles: { block: { ...blockDefaults.button.styles.block, ...own } } })
   const rule: Block = { type: 'divider', styles: blockDefaults.divider.styles }
   const { bonjour, prochaine, ensuite, guetter, pied } = content
-  const link = ({ lien, titre }: Ramble) => heading(3, `<a href="${lien}">${titre}</a>`)
+  const link = ({ lien, titre }: Ramble) => heading(3, `<a href="${lien}" style="${TALL}">${titre}</a>`)
   return [
     row(page, [[space('espace-16'), image(images.logo, 'Balade EcoLogique', [160, 47], content.programme, false), space('espace-8')]]),
     row(paper, [[image(images.header, content.enTete.alt, [WIDTH, WIDTH / 2], content.programme, true)]]),
@@ -146,7 +148,7 @@ function blocksOf(content: Content, get: Get): Block[] {
       ],
     ]),
     row(paper, [[text(heading(2, ensuite.titre)), rule]]),
-    ...ensuite.balades.flatMap((ramble) => [row(paper, [[text(heading(3, ramble.date))], [text(`${link(ramble)}<p>${ramble.infos}<br>${strong(ramble.prix)}</p>`)]], '1_2'), row(paper, [[rule]])]),
+    ...ensuite.balades.flatMap((ramble) => [row(paper, [[text(`<h3><strong style="display: inline-block; padding-top: 11px">${ramble.date}</strong></h3>`)], [text(`${link(ramble)}<p>${ramble.infos}<br>${strong(ramble.prix)}</p>`)]], '1_2'), row(paper, [[rule]])]),
     row(paper, [[button(ensuite.bouton, content.programme, { backgroundColor: paper, borderColor: green, fontColor: green }), space('espace-32')]]),
     row(page, [[space('espace-24')]]),
     row(page, [[image(images.watch, altOf(guetter.photo), guetter.cadrage, '', false)], [text(`${heading(2, guetter.titre)}<p>${guetter.texte}</p>`)]], '1_2'),
@@ -156,8 +158,8 @@ function blocksOf(content: Content, get: Get): Block[] {
         space('espace-12'),
         {
           type: 'footer',
-          // MailPoet drops the paragraphs of a footer: an empty line keeps a finger away from the next link.
-          text: [pied.texte, ...LINKS.map(([address, label]) => `<a href="[link:${address}]">${label}</a>`)].join('<br><br>'),
+          // MailPoet drops the paragraphs of a footer: each link takes its own line.
+          text: [pied.texte, ...LINKS.map(([address, label]) => `<a href="[link:${address}]" style="${TALL}">${label}</a>`)].join('<br>'),
           styles: {
             block: { backgroundColor: 'transparent' },
             text: { fontColor: white, fontFamily: get('police-texte'), fontSize: get('texte-14'), textAlign: 'left' },

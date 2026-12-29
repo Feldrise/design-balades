@@ -47,4 +47,6 @@ export function html(markdown: string, from: string): string {
   return (marked.parse(markdown.replace(/<!--[\s\S]*?-->\n?/g, '')) as string)
     .replace(/<table>/g, () => `<div class="defile" tabindex="0" role="region" aria-label="Tableau ${++table}"><table>`)
     .replace(/<\/table>/g, '</table></div>')
+    // A link that is a whole line of a list: it takes the height of a finger.
+    .replace(/<li>(?=<a [^>]*>[^<]*<\/a>\s*<\/li>)/g, '<li class="lien-seul">')
 }

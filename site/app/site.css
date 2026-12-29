@@ -641,6 +641,13 @@ h2.bel-titre {
 .inventaire b {
   display: block;
 }
+/* Un lien seul sur sa ligne se touche facilement. */
+:is(.inventaire b, .lien-seul) > a {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--page-cible);
+  min-height: var(--page-cible);
+}
 
 /* Dessins, icônes, fichiers */
 .poses {

@@ -29,3 +29,33 @@ test('le site montre une valeur changée et une Fiche ajoutée, et refuse une im
   // The only fault found: the rest of the site is right.
   assert.equal(output.match(/^ {4}✖/gm)?.length, 1, output)
 })
+
+test('une zone à toucher trop petite est refusée, un lien dans sa phrase et un lien étendu à sa rangée sont admis', () => {
+  const design = new Repository({ forSite: true })
+  addPoster(design)
+  const small = [
+    '<p><a href="#s">Lien seul</a></p>',
+    '<p>Une phrase.<br><a href="#s">Lien après une ligne</a></p>',
+    '<p><a href="#s">Lien en rang</a> · <a href="#s">Lien voisin</a></p>',
+    // The label is large, but it is not what the link or the field shows.
+    '<div><label style="display: block; padding: 40px">Accord <a href="#s" style="display: inline-block">Lien dans un label</a></label></div>',
+    '<label style="display: block; padding: 40px">Nom<input type="text" placeholder="Champ bas" style="height: 20px"></label>',
+    '<label><input type="checkbox">Case basse</label>',
+    '<button type="button" style="height: 30px; padding: 0 40px">Bouton bas</button>',
+    '<select aria-label="Liste basse" style="height: 30px"><option>Liste basse</option></select>',
+  ]
+  const fine = [
+    '<p>Écrire à <a href="#s">notre adresse</a>.</p>',
+    '<label style="display: inline-flex; align-items: center; min-height: 44px"><input type="checkbox">Case haute</label>',
+    '<div class="rangee" style="position: relative; padding: 20px"><a href="#s">Lien étendu</a></div>',
+  ]
+  design.replace('modeles/essai/index.html', '</head>', '<style>.rangee a::after { position: absolute; inset: 0; content: "" }</style></head>')
+  design.replace('modeles/essai/index.html', '</h1>', `</h1><div id="s">${[...small, ...fine].join('\n')}</div>`)
+  assert.equal(design.run('generer').code, 0)
+
+  const { code, output } = design.run('verifier', '--controles', 'site', '--pages', 'modeles/essai')
+  assert.equal(code, 1, output)
+  for (const name of ['Lien seul', 'Lien après une ligne', 'Lien en rang', 'Lien voisin', 'Lien dans un label', 'INPUT', 'Bouton bas', 'Liste basse']) assert.match(output, new RegExp(`zone à toucher de [^\\n]* : ${name}`), output)
+  assert.equal(output.match(/: INPUT/g)?.length, 2, output)
+  assert.doesNotMatch(output, /px : (notre adresse|Case haute|Lien étendu)/)
+})

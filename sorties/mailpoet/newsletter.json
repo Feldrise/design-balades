@@ -234,7 +234,7 @@
                 },
                 {
                   "type": "text",
-                  "text": "<h2><strong>Samedi 16 janvier, 14 h 30</strong></h2><h3><strong><a href=\"https://balades.baladeecologique.com/balades\">Les petits fruits du bocage</a></strong></h3><p>Concoret, avec Val Fortina<br><strong>Dès 15 €</strong></p>"
+                  "text": "<h2><strong>Samedi 16 janvier, 14 h 30</strong></h2><h3><strong><a href=\"https://balades.baladeecologique.com/balades\" style=\"display: inline-block; padding: 11px 0\">Les petits fruits du bocage</a></strong></h3><p>Concoret, avec Val Fortina<br><strong>Dès 15 €</strong></p>"
                 },
                 {
                   "type": "text",
@@ -350,7 +350,7 @@
               "blocks": [
                 {
                   "type": "text",
-                  "text": "<h3><strong>Samedi 23, 14 h</strong></h3>"
+                  "text": "<h3><strong style=\"display: inline-block; padding-top: 11px\">Samedi 23, 14 h</strong></h3>"
                 }
               ]
             },
@@ -369,7 +369,7 @@
               "blocks": [
                 {
                   "type": "text",
-                  "text": "<h3><strong><a href=\"https://balades.baladeecologique.com/balades\">La cueillette des champignons</a></strong></h3><p>Forêt domaniale de Rennes, avec Vera Lorenzetti<br><strong>Dès 20 €</strong></p>"
+                  "text": "<h3><strong><a href=\"https://balades.baladeecologique.com/balades\" style=\"display: inline-block; padding: 11px 0\">La cueillette des champignons</a></strong></h3><p>Forêt domaniale de Rennes, avec Vera Lorenzetti<br><strong>Dès 20 €</strong></p>"
                 }
               ]
             }
@@ -447,7 +447,7 @@
               "blocks": [
                 {
                   "type": "text",
-                  "text": "<h3><strong>Dimanche 24, 9 h</strong></h3>"
+                  "text": "<h3><strong style=\"display: inline-block; padding-top: 11px\">Dimanche 24, 9 h</strong></h3>"
                 }
               ]
             },
@@ -466,7 +466,7 @@
               "blocks": [
                 {
                   "type": "text",
-                  "text": "<h3><strong><a href=\"https://balades.baladeecologique.com/balades\">L’opéra des oiseaux</a></strong></h3><p>Parc des Gayeulles, à Rennes, avec Valentin Legendre<br><strong>Dès 7 €</strong></p>"
+                  "text": "<h3><strong><a href=\"https://balades.baladeecologique.com/balades\" style=\"display: inline-block; padding: 11px 0\">L’opéra des oiseaux</a></strong></h3><p>Parc des Gayeulles, à Rennes, avec Valentin Legendre<br><strong>Dès 7 €</strong></p>"
                 }
               ]
             }
@@ -544,7 +544,7 @@
               "blocks": [
                 {
                   "type": "text",
-                  "text": "<h3><strong>Samedi 30, 18 h</strong></h3>"
+                  "text": "<h3><strong style=\"display: inline-block; padding-top: 11px\">Samedi 30, 18 h</strong></h3>"
                 }
               ]
             },
@@ -563,7 +563,7 @@
               "blocks": [
                 {
                   "type": "text",
-                  "text": "<h3><strong><a href=\"https://balades.baladeecologique.com/balades\">Les vrais monstres de la nuit</a></strong></h3><p>Paimpont, avec Val Fortina<br><strong>Dès 15 €</strong></p>"
+                  "text": "<h3><strong><a href=\"https://balades.baladeecologique.com/balades\" style=\"display: inline-block; padding: 11px 0\">Les vrais monstres de la nuit</a></strong></h3><p>Paimpont, avec Val Fortina<br><strong>Dès 15 €</strong></p>"
                 }
               ]
             }
@@ -855,7 +855,7 @@
                 },
                 {
                   "type": "footer",
-                  "text": "Une question ? Répondez à cet e-mail, ou écrivez à <a href=\"mailto:contact@baladeecologique.com\">contact@baladeecologique.com</a>.<br>Balade EcoLogique, guides nature à Rennes et en Brocéliande.<br><br><a href=\"[link:newsletter_view_in_browser_url]\">Lire dans le navigateur</a><br><br><a href=\"[link:subscription_manage_url]\">Gérer mon abonnement</a><br><br><a href=\"[link:subscription_unsubscribe_url]\">Me désabonner</a>",
+                  "text": "Une question ? Répondez à cet e-mail, ou écrivez à <a href=\"mailto:contact@baladeecologique.com\">contact@baladeecologique.com</a>.<br>Balade EcoLogique, guides nature à Rennes et en Brocéliande.<br><a href=\"[link:newsletter_view_in_browser_url]\" style=\"display: inline-block; padding: 11px 0\">Lire dans le navigateur</a><br><a href=\"[link:subscription_manage_url]\" style=\"display: inline-block; padding: 11px 0\">Gérer mon abonnement</a><br><a href=\"[link:subscription_unsubscribe_url]\" style=\"display: inline-block; padding: 11px 0\">Me désabonner</a>",
                   "styles": {
                     "block": {
                       "backgroundColor": "transparent"

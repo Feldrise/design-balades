@@ -62,11 +62,39 @@ const measured = (page: Page) =>
     const errors: string[] = []
     const root = document.documentElement
     if (root.scrollWidth > root.clientWidth) errors.push(`déborde de ${root.scrollWidth - root.clientWidth} px en largeur`)
-    for (const element of document.querySelectorAll<HTMLElement>('a[href], button, input, summary')) {
-      // A link inside a sentence has the height of its line, which WCAG allows.
-      if (element.closest('[inert]') || getComputedStyle(element).display === 'inline' || !element.checkVisibility()) continue
-      // The whole sentence of a checkbox answers to the finger.
-      const { width, height } = (element.closest('label') ?? element).getBoundingClientRect()
+    /** A link among the words of its line has the height of that line, which WCAG allows. Alone on it, or in a row of links, it has not. */
+    const inSentence = (element: HTMLElement) => {
+      if (getComputedStyle(element).display !== 'inline') return false
+      let block = element.parentElement
+      while (block?.parentElement && getComputedStyle(block).display === 'inline') block = block.parentElement
+      if (!block) return false
+      // The words between two line breaks, without those of the links and buttons.
+      let words = ''
+      let here = false
+      const nodes = document.createTreeWalker(block, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT)
+      while (nodes.nextNode()) {
+        const node = nodes.currentNode
+        if (node === element) here = true
+        else if (node.nodeName === 'BR') {
+          if (here) break
+          words = ''
+        } else if (node.nodeType === Node.TEXT_NODE && !node.parentElement?.closest('a, button')) words += node.nodeValue
+      }
+      return /\p{L}/u.test(words)
+    }
+    /** What answers to the finger: for a checkbox, the label around it, and only its own. A field, a link or a button counts alone. */
+    const zoneOf = (element: HTMLElement) => {
+      const label = element.matches('input[type="checkbox"], input[type="radio"]') ? element.closest('label') : null
+      return label?.control === element ? label : element
+    }
+    for (const element of document.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, summary')) {
+      if (element.closest('[inert]') || !element.checkVisibility() || inSentence(element)) continue
+      const box = zoneOf(element).getBoundingClientRect()
+      // A link stretched over its row by an `::after` is touched on the whole row.
+      const after = getComputedStyle(element, '::after')
+      const stretched = after.content !== 'none' && after.position === 'absolute' && after.pointerEvents !== 'none'
+      const width = Math.max(box.width, stretched ? Number.parseFloat(after.width) || 0 : 0)
+      const height = Math.max(box.height, stretched ? Number.parseFloat(after.height) || 0 : 0)
       if (width < 43.5 || height < 43.5) errors.push(`zone à toucher de ${Math.round(width)} × ${Math.round(height)} px : ${element.textContent?.trim().slice(0, 40) || element.tagName}`)
     }
     return errors
