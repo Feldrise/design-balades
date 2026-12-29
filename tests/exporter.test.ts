@@ -1,7 +1,7 @@
 // Couvre : outils/commandes/exporter.ts outils/commandes/qr.ts outils/lib/visuel.ts outils/lib/impression.ts composants/visuel.css composants/base.css modeles/affiche modeles/publication modeles/story imprimeurs/ assets/personnages/
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { copyFileSync, existsSync, globSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
 import sharp from 'sharp'
@@ -99,5 +99,28 @@ describe('exporter', { concurrency: 3 }, () => {
     const [mediaLeft = 0, , mediaRight = 0] = box(pdf, 'MediaBox')
     assert.ok((mediaRight - mediaLeft) / MM > 310, 'la place des traits de coupe')
     assert.match(output, /polices : aucune, textes en tracés/)
+  })
+
+  test('un autre profil d’imprimeur convertit aussi les aplats, et garde le noir pur', () => {
+    // A profile that comes with Ghostscript, which an export needs anyway. It is copied in the throwaway repository only.
+    const other = ['/usr/share/color/icc/ghostscript/default_cmyk.icc', ...globSync('/usr/{share,local/share}/ghostscript/**/default_cmyk.icc')].find((path) => existsSync(path))
+    assert.ok(other, 'le profil default_cmyk.icc de Ghostscript')
+    const design = new Repository()
+    copyFileSync(other, join(design.path, 'assets/impression/autre.icc'))
+    const settings = JSON.parse(design.read('imprimeurs/standard.json')) as object
+    design.write('imprimeurs/autre.json', JSON.stringify({ ...settings, profil: 'assets/impression/autre.icc', condition: 'Autre' }))
+    // A flat colour in the corner, where nothing else is printed.
+    design.replace('modeles/affiche-balade/index.html', '</body>', '<style>.bel-visuel::after { position: absolute; z-index: 9; top: 0; left: 0; width: 5cqw; height: 5cqw; background: var(--couleur-vert); content: "" }</style></body>')
+    const { code, output } = design.run('exporter', 'affiche-balade', '--imprimeur', 'autre')
+    assert.equal(code, 0, output)
+    const page = inks(join(design.path, 'productions/affiche-balade/affiche-balade.pdf'))
+
+    // What Ghostscript itself makes of our green with that profile.
+    const [r, g, b] = [0x0b, 0x6d, 0x14].map((channel) => channel / 255)
+    const drawn = execFileSync('gs', ['-q', '-dNOPAUSE', '-dBATCH', '-dSAFER', `--permit-file-read=${other}`, '-sDEVICE=pamcmyk32', '-r72', '-g9x9', '-dRenderIntent=1', '-dBlackPtComp=0', `-sOutputICCProfile=${other}`, '-sOutputFile=-', '-c', `${r} ${g} ${b} setrgbcolor 0 0 9 9 rectfill showpage`])
+    const expected = [...drawn.subarray(-4)]
+    const seen = page.at(20, 20)
+    assert.ok(expected.every((ink, index) => Math.abs(ink - (seen[index] ?? 0)) <= 4), `encres ${seen.join(' ')}, attendues ${expected.join(' ')}`)
+    assert.deepEqual(page.darkest, [0, 0, 0, 255])
   })
 })

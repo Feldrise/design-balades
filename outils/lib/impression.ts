@@ -43,14 +43,14 @@ const MARKS = { room: 8, length: 5 }
 const isBlack = (rgb: number[], ink: string) => hex(rgb) === ink || rgb.every((channel) => channel <= 0.1)
 const hex = (rgb: number[]) => `#${rgb.map((channel) => Math.round(channel * 255).toString(16).padStart(2, '0')).join('')}`.toUpperCase()
 
-async function inksOf(rgb: number[], black: string): Promise<string> {
+async function inksOf(rgb: number[], black: string, profile: string): Promise<string> {
   if (rgb.every((channel) => channel >= 0.999)) return '0 0 0 0'
   if (isBlack(rgb, black)) return '0 0 0 1'
-  return (await printed(hex(rgb))).cmyk.map((ink) => ink / 100).join(' ')
+  return (await printed(hex(rgb), profile)).cmyk.map((ink) => ink / 100).join(' ')
 }
 
-/** The flat colours of every drawing of the PDF, from the screen to the inks. */
-async function toInks(source: Buffer): Promise<Uint8Array> {
+/** The flat colours of every drawing of the PDF, from the screen to the inks of the printer. */
+async function toInks(source: Buffer, profile: string): Promise<Uint8Array> {
   const document = await PDFDocument.load(source)
   if (document.getPageCount() !== 1) throw new Refusal(`Le visuel fait ${document.getPageCount()} pages au lieu d’une.`)
   const black = readValues().values.flatMap((value) => (value.name === 'couleur-encre' && value.type === 'color' ? [value.hex] : []))[0] ?? ''
@@ -67,7 +67,7 @@ async function toInks(source: Buffer): Promise<Uint8Array> {
     const text = Buffer.from(decodePDFRawStream(object).decode()).toString('latin1')
     const COLOR = /(?<![\d.])([\d.]+) ([\d.]+) ([\d.]+) (rg|RG)\b/g
     const inks = new Map<string, string>()
-    for (const [, r, g, b] of text.matchAll(COLOR)) if (!inks.has(`${r} ${g} ${b}`)) inks.set(`${r} ${g} ${b}`, await inksOf([Number(r), Number(g), Number(b)], black))
+    for (const [, r, g, b] of text.matchAll(COLOR)) if (!inks.has(`${r} ${g} ${b}`)) inks.set(`${r} ${g} ${b}`, await inksOf([Number(r), Number(g), Number(b)], black, profile))
     const next = text.replace(COLOR, (_, r, g, b, operator: string) => `${inks.get(`${r} ${g} ${b}`)} ${operator === 'rg' ? 'k' : 'K'}`)
     const stream = document.context.flateStream(Buffer.from(next, 'latin1'))
     for (const [key, value] of object.dict.entries()) if (!['Length', 'Filter', 'DecodeParms'].includes(key.decodeText())) stream.dict.set(key, value)
@@ -196,7 +196,7 @@ export async function print(studio: Studio, visual: Visual, printer: Printer): P
   try {
     const at = (name: string) => join(folder, name)
     const profile = join(ROOT, printer.profil)
-    writeFileSync(at('encres.pdf'), await toInks(raw))
+    writeFileSync(at('encres.pdf'), await toInks(raw, printer.profil))
     await ghostscript(
       [
         '-sDEVICE=pdfwrite',
