@@ -22,7 +22,7 @@ La famille [Lucide](https://lucide.dev), au trait arrondi, proche de nos Personn
 
 | Où | Comment |
 |---|---|
-| **App** | Le paquet `lucide_icons_flutter` |
+| **App** | La police Lucide seule, embarquée et réduite au build aux icônes utilisées. Pas le paquet `lucide_icons_flutter` : il fait télécharger plusieurs Mo de polices avant le premier écran |
 | **Ailleurs** | Les SVG d'`assets/icones/` |
 | **E-mail** | Aucune icône : un mot suffit |
 
