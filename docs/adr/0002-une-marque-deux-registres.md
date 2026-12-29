@@ -1,5 +1,7 @@
 # Une marque, deux registres : Montrer et Se repérer
 
+> **Amendé le 29/12/2026** à la Question [Règles, inventaire, forme livrée et migration](https://github.com/Feldrise/design-balades/issues/12) : en attendant les dessins de l'illustratrice, les Croquis de Personnages se publient. C'est la seule exception à « aucune image générée ». Un animal, une plante ou un champignon généré reste interdit.
+
 Une affiche doit arrêter quelqu'un ; un site doit l'aider à trouver. Sur prototype, une même mise en page appliquée aux deux donnait de belles affiches et un site illisible, sans structure. On garde donc une seule marque, avec deux registres qui partagent les Signatures, les couleurs et les polices, mais pas la mise en page.
 
 - **Montrer** (affiches, publications, stories, panneaux d'expo, haut de la newsletter, face avant du bon cadeau) : une idée par image, mise en page libre.

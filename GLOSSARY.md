@@ -45,3 +45,23 @@ _Avoid_ : Illustration, visuel, bannière
 **Loupe** :
 La composition rare où un Personnage porte une loupe géante qui montre une photo.
 _Avoid_ : Zoom, médaillon
+
+**Croquis** :
+Un dessin provisoire de Personnage, fait par un agent, publiable tant que le dessin de l'illustratrice n'est pas livré.
+_Avoid_ : Illustration, dessin (seul), maquette
+
+**Fiche** :
+Le texte de référence d'un élément du design system : à quoi il sert, comment l'employer, ses règles et ses exemples.
+_Avoid_ : Page, documentation, spec
+
+**Modèle** :
+Un exemple visuel complet d'un Support, avec un contenu réaliste, qui montre à quoi il doit ressembler et sert de point de départ.
+_Avoid_ : Gabarit, template, maquette
+
+**Bloquant** :
+Le niveau d'une règle qu'aucune production ne peut enfreindre.
+_Avoid_ : Floor, obligatoire, interdit
+
+**Conseil** :
+Le niveau d'une règle dont on peut s'écarter en disant pourquoi.
+_Avoid_ : Reflex, recommandation, bonne pratique

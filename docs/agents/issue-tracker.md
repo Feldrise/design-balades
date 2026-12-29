@@ -1,6 +1,6 @@
 # Issue tracker : GitHub
 
-Les issues et les specs de ce repo sont des issues GitHub sur `Feldrise/design-balades`, dépôt **privé** pour l'instant. Toutes les opérations passent par la CLI `gh`.
+Les issues et les specs de ce repo sont des issues GitHub sur `Feldrise/design-balades`, dépôt **public**. Toutes les opérations passent par la CLI `gh`.
 
 ## Conventions
 
