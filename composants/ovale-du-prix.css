@@ -1,0 +1,23 @@
+/* Fiche : fiches/commun/ovale-du-prix.md */
+.bel-ovale {
+  display: inline-grid;
+  place-content: center;
+  min-width: 104px;
+  min-height: 68px;
+  padding: var(--espace-8) var(--espace-16);
+  border-radius: 50%;
+  background: var(--couleur-ovale);
+  color: var(--couleur-jaune);
+  font: 900 var(--texte-26) / 1 var(--police-texte);
+  text-align: center;
+  white-space: nowrap;
+  rotate: -6deg;
+}
+.bel-ovale small {
+  color: var(--couleur-surface);
+  font-size: var(--texte-14);
+}
+.bel-ticket .bel-ovale {
+  float: right;
+  margin: 0 0 var(--espace-8) var(--espace-8);
+}

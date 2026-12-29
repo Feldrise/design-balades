@@ -28,7 +28,10 @@ export const support: Support = {
         .map((test) => `./${dirname(test)}`)
       return packages.length > 0 ? run([...new Set(packages)]) : []
     },
-    named: (names) => run(names.map((name) => (name.startsWith('./') ? name : `./${name}`))),
+    named(names) {
+      const packages = names.map((name) => name.replace(/^\.\//, '')).filter((name) => /^(pkg|database|config|helper)\//.test(name))
+      return packages.length > 0 ? run(packages.map((name) => `./${name}`)) : []
+    },
   },
   weights: (path) =>
     filesIn('emails', path)

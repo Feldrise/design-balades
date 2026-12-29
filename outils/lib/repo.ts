@@ -5,7 +5,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-export const ROOT = join(import.meta.dirname, '../..')
+/** The site is bundled away from here when it is built: it is told where the repository is. */
+export const ROOT = process.env.BEL_ROOT ?? join(import.meta.dirname, '../..')
 
 export const read = (path: string) => readFileSync(join(ROOT, path), 'utf8')
 export const exists = (path: string) => existsSync(join(ROOT, path))

@@ -10,7 +10,7 @@ Seule, elle contrôle ce dépôt. Avec le chemin de l’app ou de l’API, elle 
 copies, puis lance ses tests.
   --rapide      le mode par défaut : contrôles statiques, et seulement les tests touchés ou nommés
   --complet     toutes les suites, le site construit, l’accessibilité dans un navigateur
-  --tests       les tests à lancer en plus, par leur nom de fichier (ou de paquet, dans l’API)
+  --tests       les tests à lancer en plus : « valeurs » ici, « test/a_test.dart » dans l’app, « pkg/x » dans l’API
   --base        le commit ou la branche d’où partent les changements (défaut : la branche principale)
   --controles   ces contrôles seulement`
 

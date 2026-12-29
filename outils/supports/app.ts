@@ -40,7 +40,10 @@ export const support: Support = {
       })
       return tests.length > 0 ? run(tests) : []
     },
-    named: run,
+    named(names) {
+      const files = names.filter((name) => TEST.test(name))
+      return files.length > 0 ? run(files) : []
+    },
   },
   weights: (path) => [
     ...firstVisit(path),

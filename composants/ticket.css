@@ -1,0 +1,51 @@
+/* Fiche : fiches/commun/ticket.md. Deux parties : le haut, puis la souche. Les encoches se posent toutes seules sur la
+   jonction, quelle que soit la hauteur de chaque partie. */
+.bel-ticket {
+  --encoche: 12px;
+  color: var(--couleur-encre);
+}
+.bel-ticket__haut,
+.bel-ticket__souche {
+  position: relative;
+  padding: var(--espace-24);
+  background: var(--couleur-ticket);
+}
+.bel-ticket__haut {
+  border-radius: var(--coin-bloc) var(--coin-bloc) 0 0;
+  mask:
+    radial-gradient(circle var(--encoche) at 0 100%, transparent 97%, black) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--encoche) at 100% 100%, transparent 97%, black) right / 51% 100% no-repeat;
+}
+.bel-ticket__souche {
+  margin-top: -1px;
+  border-radius: 0 0 var(--coin-bloc) var(--coin-bloc);
+  mask:
+    radial-gradient(circle var(--encoche) at 0 0, transparent 97%, black) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--encoche) at 100% 0, transparent 97%, black) right / 51% 100% no-repeat;
+}
+.bel-ticket__souche::before {
+  position: absolute;
+  top: 0;
+  right: var(--espace-24);
+  left: var(--espace-24);
+  border-top: 2px dashed var(--couleur-avertissement);
+  content: "";
+}
+.bel-ticket p {
+  margin: 0;
+}
+.bel-ticket__date {
+  margin: 0 0 var(--espace-8);
+  font: 700 var(--texte-26) / 1.15 var(--police-titre);
+}
+.bel-ticket__ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espace-16);
+}
+.bel-ticket__ligne + .bel-ticket__ligne {
+  margin-top: var(--espace-4);
+}
+.bel-ticket .bel-bouton {
+  margin-top: var(--espace-16);
+}

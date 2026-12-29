@@ -1,7 +1,7 @@
 // What the tests share: a throwaway copy of this repository, throwaway Supports, and the commands run on them.
 // The only seam is the command line (spec, « Testing Decisions »): a test changes a file, runs a command, reads what comes out.
 import { execFileSync, spawnSync } from 'node:child_process'
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { after } from 'node:test'
@@ -13,9 +13,12 @@ const env = () => ({ ...process.env, GIT_DIR: undefined, GIT_WORK_TREE: undefine
 
 export class Folder {
   readonly path: string
-  constructor(name: string) {
+  /** Removed after the test that made it, or at the very end when several tests start from it. */
+  constructor(name: string, { shared = false } = {}) {
     this.path = mkdtempSync(join(tmpdir(), `bel-${name}-`))
-    after(() => rmSync(this.path, { recursive: true, force: true }))
+    const remove = () => rmSync(this.path, { recursive: true, force: true })
+    if (shared) process.once('exit', remove)
+    else after(remove)
   }
   read(file: string) {
     return readFileSync(join(this.path, file), 'utf8')
@@ -47,21 +50,28 @@ export class Folder {
   }
 }
 
+/** This repository as it stands, committed once a test file: each test then starts from its own copy, made in an instant. */
+let model: Folder | undefined
+
+function modelRepository(): Folder {
+  if (model) return model
+  model = new Folder('modele', { shared: true })
+  const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { cwd: ROOT, encoding: 'utf8' })
+  // A file deleted but not committed yet is still listed.
+  const present = files.split('\0').filter((file) => file && existsSync(join(ROOT, file)))
+  execFileSync('tar', ['-cf', join(model.path, 'copie.tar'), '--null', '-T', '-'], { cwd: ROOT, input: present.join('\0') })
+  execFileSync('tar', ['-xf', 'copie.tar'], { cwd: model.path })
+  rmSync(join(model.path, 'copie.tar'))
+  symlinkSync(join(ROOT, 'node_modules'), join(model.path, 'node_modules'))
+  model.git('init', '-q', '-b', 'master')
+  model.commit('Départ')
+  return model
+}
+
 export class Repository extends Folder {
   constructor() {
     super('design')
-    const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { cwd: ROOT, encoding: 'utf8' })
-    for (const file of files.split('\0').filter(Boolean)) {
-      try {
-        cpSync(join(ROOT, file), join(this.path, file), { verbatimSymlinks: true })
-      } catch (error) {
-        // A file deleted but not committed yet
-        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
-      }
-    }
-    symlinkSync(join(ROOT, 'node_modules'), join(this.path, 'node_modules'))
-    this.git('init', '-q', '-b', 'master')
-    this.commit('Départ')
+    execFileSync('cp', ['-a', `${modelRepository().path}/.`, this.path])
   }
   /** `pnpm <command>`, in this copy. */
   run(...args: string[]) {
@@ -89,4 +99,54 @@ export function api() {
   folder.write('main.go', 'package main\n\nfunc main() {}\n')
   folder.git('init', '-q', '-b', 'master')
   return folder
+}
+
+export const SHEET = `---
+titre: Affiche d'une balade
+resume: Une balade, une image, une date.
+type: modele
+ordre: 2
+---
+
+## À quoi ça sert
+
+Arrêter un passant.
+
+<!-- modele: essai -->
+
+## De quoi c'est fait
+
+Un titre.
+
+## Variantes et états
+
+Une seule.
+
+## Accessibilité
+
+Du texte.
+
+## Règles
+
+Une image.
+
+## À faire et à éviter
+
+<!-- a-faire: bon -->
+Bien.
+
+<!-- a-eviter: mauvais -->
+Pas bien.
+`
+
+/** A Fiche, its examples and its Modèle, all in new files. */
+export function addPoster(design: Repository) {
+  design.write('fiches/montrer/affiche-balade.md', SHEET)
+  design.write('exemples/montrer/affiche-balade/bon.html', '<p class="bel-titre">Bien</p>\n')
+  design.write('exemples/montrer/affiche-balade/mauvais.html', '<p>Pas bien</p>\n')
+  design.write('modeles/essai/modele.json', '{ "titre": "Une affiche", "resume": "Pour l’essai.", "support": "affiche", "largeur": 297, "hauteur": 420 }\n')
+  design.write(
+    'modeles/essai/index.html',
+    '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<title>Une affiche</title>\n<link rel="stylesheet" href="../../sorties/css/valeurs.css">\n</head>\n<body class="bel"><h1>Les oiseaux</h1><img src="../../assets/personnages/dos.svg" alt=""></body>\n</html>\n',
+  )
 }
