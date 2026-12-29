@@ -6,10 +6,11 @@ const FOLDER = 'wordpress/balade-ecologique'
 
 export const control: Control = {
   name: 'extension',
-  summary: 'l’extension WordPress ne prend que nos valeurs ; ses compositions ont un seul bouton jaune et des classes connues',
+  summary: 'l’extension WordPress ne prend que nos valeurs ; ses compositions ont des classes connues ; deux boutons jaunes, un Conseil, s’affichent',
   of: 'dépôt',
   run() {
     const errors: string[] = []
+    const notes: string[] = []
     const files = filesIn(FOLDER)
     const styles = files.filter((path) => path.endsWith('.css'))
     for (const path of styles) errors.push(...faultsOf(path))
@@ -22,8 +23,8 @@ export const control: Control = {
       const content = read(path)
       for (const name of new Set([...content.matchAll(/class(?:Name)?["=:]+([^"]*)"/g)].flatMap((match) => (match[1] ?? '').split(' ')).filter((name) => name.startsWith('bel-')))) if (!known.has(name)) errors.push(`${path} : classe inconnue, ${name}`)
       const yellow = content.match(/wp:button \{"className":"is-style-jaune"/g)?.length ?? 0
-      if (yellow > 1) errors.push(`${path} : ${yellow} boutons jaunes, un seul par page`)
+      if (yellow > 1) notes.push(`${path} : ${yellow} boutons jaunes, un seul par écran est conseillé`)
     }
-    return { errors }
+    return { errors, notes }
   },
 }

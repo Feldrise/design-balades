@@ -29,15 +29,18 @@ test('l’éditeur de la vitrine ne reçoit pas la taille réservée aux tables 
   assert.deepEqual(sizes, ['texte-14', 'texte-16', 'texte-17', 'texte-20', 'texte-26', 'texte-35', 'texte-46'])
 })
 
-test('une composition avec deux boutons jaunes, ou une classe que rien ne met en forme, est refusée', () => {
+test('une classe que rien ne met en forme est refusée ; deux boutons jaunes, un Conseil, sont seulement dits', () => {
   const design = new Repository()
   const verify = () => design.run('verifier', '--controles', 'extension')
   assert.equal(verify().code, 0, verify().output)
-  design.replace('wordpress/balade-ecologique/compositions/ticket.php', 'bel-ticket__souche', 'bel-ticket__bas')
   const button = /<!-- wp:button \{"className":"is-style-jaune"[^]*?<!-- \/wp:button -->/.exec(design.read('wordpress/balade-ecologique/compositions/bouton.php'))?.[0] ?? ''
   design.replace('wordpress/balade-ecologique/compositions/bouton.php', button, `${button}\n${button}`)
+  const advised = verify()
+  assert.equal(advised.code, 0, advised.output)
+  assert.match(advised.output, /· .*bouton\.php : 2 boutons jaunes/)
+
+  design.replace('wordpress/balade-ecologique/compositions/ticket.php', 'bel-ticket__souche', 'bel-ticket__bas')
   const { code, output } = verify()
   assert.equal(code, 1)
   assert.match(output, /ticket\.php : classe inconnue, bel-ticket__bas/)
-  assert.match(output, /bouton\.php : 2 boutons jaunes/)
 })
