@@ -79,6 +79,12 @@ test('un changement touche aussi les tests qui n’en dépendent que par d’aut
     assert.match(design.run('verifier', go.path, ...only).output, /go test \.\/pkg\/bon\n/, file)
     go.write(file, before)
   }
+
+  // A test that Go cannot read would leave the graph without a word.
+  go.write('pkg/bon/bon_test.go', `//go:build invalid &&\n${go.read('pkg/bon/bon_test.go')}`)
+  const unreadable = design.run('verifier', go.path, ...only)
+  assert.equal(unreadable.code, 1, unreadable.output)
+  assert.match(unreadable.output, /bon_test\.go/)
 })
 
 test('un test du Support qui échoue fait échouer la vérification', () => {

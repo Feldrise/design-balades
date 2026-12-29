@@ -13,8 +13,8 @@ const MODULE = 'feldrise.com/balade'
 function testedPackages(path: string): Map<string, Set<string>> {
   let list: string
   try {
-    // `-test` adds a line « x.test » for the tests of x; `-e` goes on when a package does not compile.
-    list = execFileSync('go', ['list', '-e', '-test', '-f', '{{.ImportPath}} {{join .Deps ","}}', './...'], { cwd: path, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 })
+    // `-test` adds a line « x.test » for the tests of x. Not `-e`: it would drop a package that Go cannot read, and its tests with it.
+    list = execFileSync('go', ['list', '-test', '-f', '{{.ImportPath}} {{join .Deps ","}}', './...'], { cwd: path, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 })
   } catch (error) {
     throw new Refusal(`« go list » ne dit pas quels tests sont touchés : ${(error as { stderr?: string }).stderr || (error as Error).message}`)
   }
