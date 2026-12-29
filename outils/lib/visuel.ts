@@ -3,7 +3,7 @@
 import jsQR from 'jsqr'
 import { type Browser, chromium, type Page } from 'playwright'
 import sharp from 'sharp'
-import { contrast, ratioText } from './contrast.ts'
+import { contrast, hexOf, isLarge, ratioText, thresholdOf } from './contrast.ts'
 import type { Report } from './controls.ts'
 import { exists, read, Refusal, ROOT } from './repo.ts'
 import { serve } from './server.ts'
@@ -163,8 +163,6 @@ const look = (page: Page) =>
     return { written: written.map(({ own, ...rest }) => ({ ...rest, text: rest.outside || rest.over ? rest.text : own })), pictures }
   }) as Promise<{ written: Written[]; pictures: Pictured[] }>
 
-const hexOf = (color: string) => `#${(color.match(/[\d.]+/g) ?? []).slice(0, 3).map((part) => Math.round(Number(part)).toString(16).padStart(2, '0')).join('')}`
-
 /** The phone on which a publication is read. */
 const PHONE = 390
 
@@ -181,8 +179,8 @@ export async function inspect(page: Page, visual: Visual, resolution?: { minimum
   for (const text of written) {
     const name = `« ${text.text.replace(/\s+/g, ' ')} »`
     if (size(text) < least(text) - 0.05) errors.push(`${name} : ${french(size(text))} ${unit}, il en faut ${least(text)}`)
-    const large = papier ? size(text) >= 18 || (text.bold && size(text) >= 14) : size(text) >= 24 || (text.bold && size(text) >= 18.7)
-    const needed = text.practical ? (large ? 4.5 : 7) : large ? 3 : 4.5
+    const large = papier ? size(text) >= 18 || (text.bold && size(text) >= 14) : isLarge(size(text), text.bold)
+    const needed = thresholdOf({ large, practical: text.practical })
     const ratio = contrast(hexOf(text.color), hexOf(text.background))
     if (ratio < needed) errors.push(`${name} : contraste de ${ratioText(ratio)}, il en faut ${french(needed)}`)
     if (text.outside) errors.push(`${name} sort du cadre, ou touche son bord`)

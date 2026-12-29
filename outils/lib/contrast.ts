@@ -14,7 +14,16 @@ export const THRESHOLDS = {
 
 export type Use = keyof typeof THRESHOLDS
 
+/** The ratio that a text needs: `practical` for a date, a place or a price. */
+export const thresholdOf = ({ large, practical }: { large: boolean; practical: boolean }) => THRESHOLDS[practical ? (large ? 'pratique-grand' : 'pratique') : large ? 'grand' : 'courant']
+
+/** Large on a screen, in CSS pixels. */
+export const isLarge = (pixels: number, bold: boolean) => pixels >= 24 || (bold && pixels >= 18.7)
+
 export const channels = (hex: string) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16)) as [number, number, number]
+
+/** « rgb(11, 109, 20) », as a browser computes it, to « #0b6d14 ». */
+export const hexOf = (color: string) => `#${(color.match(/[\d.]+/g) ?? []).slice(0, 3).map((part) => Math.round(Number(part)).toString(16).padStart(2, '0')).join('')}`
 
 function luminance(hex: string) {
   const [r, g, b] = channels(hex).map((value) => {
