@@ -1,0 +1,40 @@
+{
+  "sujet": "Les balades de janvier",
+  "apercu": "Quatre balades, et un oiseau à guetter sur les trottoirs.",
+  "images": "https://design.baladeecologique.com/modeles/newsletter/",
+  "programme": "https://balades.baladeecologique.com/balades",
+  "enTete": { "modele": "en-tete-newsletter", "alt": "Les balades de janvier" },
+  "bonjour": {
+    "titre": "Que reste-t-il sur les branches ?",
+    "texte": "En janvier, les haies gardent leurs derniers fruits, et les oiseaux le savent. Voici quatre balades pour aller voir."
+  },
+  "prochaine": {
+    "photo": "cynorrhodons",
+    "cadrage": [660, 330],
+    "date": "Samedi 16 janvier, 14 h 30",
+    "titre": "Les petits fruits du bocage",
+    "lien": "https://balades.baladeecologique.com/balades",
+    "infos": "Concoret, avec Val Fortina",
+    "prix": "Dès 15 €",
+    "texte": "Lesquels se mangent, et lesquels se laissent aux oiseaux ? On les apprend sur place, avec une personne qui les connaît : une photo ne suffit pas.",
+    "bouton": "Réserver cette balade"
+  },
+  "ensuite": {
+    "titre": "Ensuite",
+    "balades": [
+      { "date": "Samedi 23, 14 h", "titre": "La cueillette des champignons", "lien": "https://balades.baladeecologique.com/balades", "infos": "Forêt domaniale de Rennes, avec Vera Lorenzetti", "prix": "Dès 20 €" },
+      { "date": "Dimanche 24, 9 h", "titre": "L’opéra des oiseaux", "lien": "https://balades.baladeecologique.com/balades", "infos": "Parc des Gayeulles, à Rennes, avec Valentin Legendre", "prix": "Dès 7 €" },
+      { "date": "Samedi 30, 18 h", "titre": "Les vrais monstres de la nuit", "lien": "https://balades.baladeecologique.com/balades", "infos": "Paimpont, avec Val Fortina", "prix": "Dès 15 €" }
+    ],
+    "bouton": "Voir toutes les balades"
+  },
+  "guetter": {
+    "photo": "bergeronnette-gayeulles",
+    "cadrage": [180, 180],
+    "titre": "À guetter ce mois-ci",
+    "texte": "Un petit oiseau gris, noir et blanc, qui marche sur les trottoirs et hoche sans arrêt la queue : c’est la bergeronnette grise. L’hiver, elle vient volontiers en ville. Vous en voyez une ? Répondez à cet e-mail pour nous dire où."
+  },
+  "pied": {
+    "texte": "Une question ? Répondez à cet e-mail, ou écrivez à <a href=\"mailto:contact@baladeecologique.com\">contact@baladeecologique.com</a>.<br>Balade EcoLogique, guides nature à Rennes et en Brocéliande."
+  }
+}

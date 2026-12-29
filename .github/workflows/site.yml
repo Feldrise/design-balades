@@ -1,0 +1,44 @@
+# Met le site de documentation en ligne à chaque fusion dans master, une fois la vérification complète verte.
+# GitHub Pages dit à quelle adresse il sert le site : aucun domaine n'est écrit ici.
+name: site
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: sudo apt-get install -y --no-install-recommends ghostscript
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: pnpm verifier --complet
+        env:
+          BEL_CHEMIN: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/out
+      - id: deploy
+        uses: actions/deploy-pages@v4

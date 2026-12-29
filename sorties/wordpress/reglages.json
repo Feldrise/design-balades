@@ -1,0 +1,177 @@
+{
+  "mention": [
+    "Généré par le design system de Balade EcoLogique : ne pas modifier à la main.",
+    "Pour changer une valeur : valeurs/balade.tokens.json dans github.com/Feldrise/design-balades, puis « pnpm generer » et « pnpm copier ».",
+    "Commit d’origine : inscrit à la copie."
+  ],
+  "version": 2,
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "couleur-vert",
+          "name": "Vert",
+          "color": "#0B6D14"
+        },
+        {
+          "slug": "couleur-encre",
+          "name": "Encre",
+          "color": "#1C2A1E"
+        },
+        {
+          "slug": "couleur-texte-second",
+          "name": "Texte second",
+          "color": "#4C5A4F"
+        },
+        {
+          "slug": "couleur-jaune",
+          "name": "Jaune, « à vous »",
+          "color": "#FFCB00"
+        },
+        {
+          "slug": "couleur-ovale",
+          "name": "Ovale du prix, en aplat",
+          "color": "#0C7D16"
+        },
+        {
+          "slug": "couleur-ticket",
+          "name": "Ticket",
+          "color": "#FFF3C4"
+        },
+        {
+          "slug": "couleur-fond",
+          "name": "Fond de page",
+          "color": "#EFF4EC"
+        },
+        {
+          "slug": "couleur-surface",
+          "name": "Surface",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "couleur-filet",
+          "name": "Filet",
+          "color": "#D9E2D7"
+        },
+        {
+          "slug": "couleur-rose",
+          "name": "Rose, petites surfaces",
+          "color": "#FFBAB6"
+        },
+        {
+          "slug": "couleur-bleu",
+          "name": "Bleu, petites surfaces",
+          "color": "#37DBFF"
+        },
+        {
+          "slug": "couleur-erreur",
+          "name": "Erreur, complet",
+          "color": "#B3000C"
+        },
+        {
+          "slug": "couleur-avertissement",
+          "name": "Avertissement",
+          "color": "#6B5200"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "police-titre",
+          "name": "Zilla Slab",
+          "fontFamily": "\"Zilla Slab\", Rockwell, Georgia, serif"
+        },
+        {
+          "slug": "police-texte",
+          "name": "Lato",
+          "fontFamily": "Lato, Arial, sans-serif"
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "texte-14",
+          "name": "Une mention",
+          "size": "0.875rem"
+        },
+        {
+          "slug": "texte-16",
+          "name": "Le texte sur un téléphone, une aide",
+          "size": "1rem"
+        },
+        {
+          "slug": "texte-17",
+          "name": "Le texte sur un grand écran",
+          "size": "1.0625rem"
+        },
+        {
+          "slug": "texte-20",
+          "name": "Le titre d'une carte ou d'une rangée",
+          "size": "1.25rem"
+        },
+        {
+          "slug": "texte-26",
+          "name": "Le titre d'une partie",
+          "size": "1.625rem"
+        },
+        {
+          "slug": "texte-35",
+          "name": "Le titre de la page, sur un téléphone",
+          "size": "2.1875rem"
+        },
+        {
+          "slug": "texte-46",
+          "name": "Le titre de la page, sur un grand écran",
+          "size": "2.875rem"
+        }
+      ]
+    },
+    "spacing": {
+      "spacingSizes": [
+        {
+          "slug": "espace-4",
+          "name": "Entre une icône et son mot",
+          "size": "4px"
+        },
+        {
+          "slug": "espace-8",
+          "name": "Entre deux éléments d'une même ligne",
+          "size": "8px"
+        },
+        {
+          "slug": "espace-12",
+          "name": "Dans une rangée serrée",
+          "size": "12px"
+        },
+        {
+          "slug": "espace-16",
+          "name": "Entre deux paragraphes, marge d'un écran de téléphone",
+          "size": "16px"
+        },
+        {
+          "slug": "espace-24",
+          "name": "Dans un bloc, entre deux cartes",
+          "size": "24px"
+        },
+        {
+          "slug": "espace-32",
+          "name": "Dans un grand bloc",
+          "size": "32px"
+        },
+        {
+          "slug": "espace-48",
+          "name": "Entre deux parties d'une page",
+          "size": "48px"
+        },
+        {
+          "slug": "espace-64",
+          "name": "Avant le pied de page",
+          "size": "64px"
+        }
+      ]
+    },
+    "layout": {
+      "contentSize": "1160px"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+/* Fiche : fiches/commun/scene.md. Le vivant, grand, et un Personnage, petit, qui le regarde. */
+.bel-scene {
+  --vivant: 280px;
+  container-type: inline-size;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: var(--espace-16);
+}
+/* La taille voulue, ou moins si la place manque : la Scène n'est jamais coupée. */
+.bel-scene img {
+  --hauteur: min(var(--vivant), 62cqw);
+  display: block;
+  flex: none;
+  width: auto;
+  max-width: none;
+}
+.bel-scene__vivant {
+  height: var(--hauteur);
+}
+.bel-scene__personnage {
+  height: calc(var(--hauteur) * 0.42);
+}
+/* Un Personnage regarde vers la droite ; retourné, vers la gauche. */
+.bel-retourne {
+  scale: -1 1;
+}

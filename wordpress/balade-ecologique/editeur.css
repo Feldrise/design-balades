@@ -1,0 +1,19 @@
+/* La page de l'éditeur : le fond et la largeur du site. */
+body {
+  box-sizing: border-box;
+  padding: var(--espace-24);
+  background: var(--couleur-fond);
+  color: var(--couleur-encre);
+  font-family: var(--police-texte);
+  font-size: var(--texte-17);
+}
+.is-root-container,
+.edit-post-visual-editor__post-title-wrapper {
+  max-width: var(--page-largeur);
+  margin-right: auto;
+  margin-left: auto;
+}
+/* L'éditeur centre ce qui est moins large que la page ; publié, le Ticket est à gauche, sous le texte. */
+.is-root-container > .bel-ticket.wp-block-group {
+  margin-left: 0 !important;
+}

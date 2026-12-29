@@ -1,0 +1,8 @@
+{
+  "titre": "L’en-tête de la newsletter",
+  "resume": "Une Scène et le mois, au double de la largeur d’un e-mail.",
+  "support": "newsletter",
+  "largeur": 660,
+  "hauteur": 330,
+  "pixels": [1320, 660]
+}

@@ -1,0 +1,162 @@
+/* Le texte d'une page ou d'un article, dans l'éditeur comme sur le site. L'extension place ces règles sous « .entry-content »
+   sur le site, et sous la page de l'éditeur : elles ne nomment donc que ce qu'il y a dedans. */
+p,
+li,
+td,
+th,
+dd,
+dt {
+  color: var(--couleur-encre);
+  font-family: var(--police-texte);
+  font-size: var(--texte-17);
+  line-height: 1.6;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: var(--espace-32) 0 var(--espace-12);
+  color: var(--couleur-encre);
+  font-family: var(--police-titre);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--texte-46);
+}
+h2 {
+  font-size: var(--texte-35);
+}
+h3 {
+  font-size: var(--texte-26);
+}
+h4,
+h5,
+h6 {
+  font-size: var(--texte-20);
+}
+a:where(:not(.wp-block-button__link)) {
+  color: var(--couleur-vert);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a:where(:not(.wp-block-button__link)):hover {
+  color: var(--couleur-vert);
+  text-decoration-thickness: 2px;
+}
+.wp-block-image img {
+  border-radius: var(--coin-bloc);
+}
+figcaption,
+.wp-element-caption {
+  margin-top: var(--espace-8);
+  color: var(--couleur-texte-second);
+  font-family: var(--police-texte);
+  font-size: var(--texte-14);
+  text-align: left;
+}
+blockquote,
+.wp-block-quote {
+  margin: var(--espace-24) 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+blockquote p {
+  font: 700 var(--texte-20) / 1.4 var(--police-titre);
+}
+cite {
+  color: var(--couleur-texte-second);
+  font-size: var(--texte-16);
+  font-style: normal;
+}
+.wp-block-separator {
+  height: 1px;
+  border: 0;
+  background: var(--couleur-filet);
+}
+table {
+  border: 0;
+  border-collapse: collapse;
+  background: var(--couleur-surface);
+}
+.wp-block-table :is(td, th),
+td,
+th {
+  padding: var(--espace-12);
+  border: 0;
+  border-bottom: 1px solid var(--couleur-filet);
+  text-align: left;
+}
+
+/* Le Bouton : blanc à contour vert, ou jaune. Un ancien bouton qui avait sa couleur à lui prend les nôtres. */
+.wp-block-button__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: var(--espace-8) var(--espace-24);
+  border: 2px solid var(--couleur-vert) !important;
+  border-radius: var(--coin-bouton) !important;
+  background: var(--couleur-surface) !important;
+  box-shadow: none;
+  color: var(--couleur-vert) !important;
+  font: 900 var(--texte-17) / 1.2 var(--police-texte) !important;
+  text-align: center;
+  text-decoration: none;
+}
+.wp-block-button__link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.is-style-jaune .wp-block-button__link {
+  border-color: var(--couleur-encre) !important;
+  background: var(--couleur-jaune) !important;
+  box-shadow: 4px 4px 0 var(--couleur-vert);
+  color: var(--couleur-encre) !important;
+  transition:
+    translate var(--mouvement-geste) ease-out,
+    box-shadow var(--mouvement-geste) ease-out;
+}
+.is-style-jaune .wp-block-button__link:active {
+  translate: 4px 4px;
+  box-shadow: 0 0 0 var(--couleur-vert);
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-style-jaune .wp-block-button__link {
+    transition: none;
+  }
+}
+
+/* Les anciens articles nommaient les couleurs du thème : elles deviennent les nôtres. */
+[class*="has-ast-global-color-"][class*="-color"]:not([class*="-background-color"]) {
+  color: var(--couleur-encre);
+}
+.has-ast-global-color-0-color,
+.has-ast-global-color-1-color {
+  color: var(--couleur-vert) !important;
+}
+[class*="has-ast-global-color-"][class*="-background-color"] {
+  background-color: var(--couleur-surface);
+}
+
+@media (max-width: 50rem) {
+  h1 {
+    font-size: var(--texte-35);
+  }
+  h2 {
+    font-size: var(--texte-26);
+  }
+  h3 {
+    font-size: var(--texte-20);
+  }
+  p,
+  li {
+    font-size: var(--texte-16);
+  }
+}

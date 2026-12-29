@@ -1,0 +1,8 @@
+/* Un article s'écrit dans une colonne, sur du blanc, comme il se lira. */
+body {
+  background: var(--couleur-surface);
+}
+.is-root-container,
+.edit-post-visual-editor__post-title-wrapper {
+  max-width: 44rem;
+}

@@ -1,0 +1,243 @@
+/* Fiche : fiches/se-reperer/principes.md. Le cadre d'une page de Se repérer : une largeur, deux colonnes, des blocs. Les
+   colonnes passent l'une sous l'autre dès qu'elles manquent de place, sur un téléphone ou avec un texte agrandi. */
+.bel-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--couleur-fond);
+}
+.bel-page > main {
+  container-type: inline-size;
+  flex: 1;
+  padding-bottom: var(--espace-64);
+}
+.bel-largeur {
+  width: 100%;
+  max-width: calc(var(--page-largeur) + 2 * var(--espace-24));
+  margin-inline: auto;
+  padding-inline: var(--espace-24);
+}
+.bel-page p,
+.bel-page ul,
+.bel-page ol,
+.bel-page dl,
+.bel-page dd,
+.bel-page figure,
+.bel-page blockquote {
+  margin: 0;
+}
+.bel-page ul,
+.bel-page ol {
+  padding: 0;
+  list-style: none;
+}
+.bel-page img {
+  max-width: 100%;
+}
+.bel-page h1.bel-titre {
+  font-size: var(--texte-46);
+}
+.bel-page h2.bel-titre {
+  font-size: var(--texte-26);
+}
+.bel-page h3.bel-titre {
+  font-size: var(--texte-20);
+}
+.bel-colonnes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-24) var(--espace-48);
+  align-items: flex-start;
+}
+.bel-colonnes__contenu {
+  flex: 1 1 32rem;
+  min-width: 0;
+}
+.bel-colonnes__cote {
+  flex: 0 1 23rem;
+  min-width: 0;
+}
+.bel-pile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-24);
+}
+.bel-pile--serree {
+  gap: var(--espace-12);
+}
+.bel-partie {
+  margin-top: var(--espace-48);
+}
+/* Un titre de partie, et son lien ou son compte à droite. */
+.bel-partie__tete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espace-24);
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--espace-16);
+}
+.bel-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--espace-24);
+}
+/* Le haut d'une page : le titre à gauche, la Scène à droite, posée sur le contenu qui suit. */
+.bel-ouverture {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-16) var(--espace-48);
+  align-items: flex-end;
+}
+/* Un titre qui suit la Scène garde de l'air sous ses pieds ; un bloc blanc peut la porter. */
+.bel-ouverture + section {
+  margin-top: var(--espace-32);
+}
+.bel-ouverture__texte {
+  flex: 1 1 28rem;
+  align-self: center;
+  min-width: 0;
+  padding-block: var(--espace-48);
+}
+.bel-page .bel-ouverture__texte > * + * {
+  margin-top: var(--espace-16);
+}
+.bel-ouverture .bel-scene {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.bel-chapeau {
+  max-width: 34em;
+  font-size: var(--texte-20);
+}
+.bel-aide {
+  color: var(--couleur-texte-second);
+  font-size: var(--texte-16);
+}
+.bel-mention {
+  color: var(--couleur-texte-second);
+  font-size: var(--texte-14);
+}
+.bel-lien {
+  color: var(--couleur-vert);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.bel-lien:hover {
+  text-decoration-thickness: 2px;
+}
+/* Un lien sur une date, un lieu ou un prix : à l'encre, pour tenir 7:1 ; le trait vert dit le lien. */
+.bel-lien--pratique {
+  color: var(--couleur-encre);
+  text-decoration-color: var(--couleur-vert);
+  text-decoration-thickness: 2px;
+}
+/* Un lien seul sur sa ligne se touche facilement. */
+.bel-lien--seul {
+  display: inline-flex;
+  gap: var(--espace-8);
+  align-items: center;
+  min-height: var(--page-cible);
+}
+.bel-retour {
+  text-decoration: none;
+}
+.bel-retour:hover {
+  text-decoration: underline;
+}
+.bel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-12) var(--espace-24);
+  align-items: center;
+}
+/* « Rendez-vous », « Durée »… : le mot, puis ce qu'il dit. */
+.bel-infos {
+  display: grid;
+  gap: var(--espace-16);
+}
+.bel-infos > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espace-24);
+}
+.bel-infos dt {
+  flex: 0 0 8.5rem;
+  font-weight: 700;
+}
+.bel-infos dd {
+  flex: 1 1 18rem;
+}
+.bel-invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bel-evitement {
+  position: absolute;
+  z-index: 3;
+  top: var(--espace-8);
+  left: var(--espace-8);
+  padding: var(--espace-12) var(--espace-16);
+  border-radius: var(--coin-bouton);
+  background: var(--couleur-surface);
+  color: var(--couleur-vert);
+  font-weight: 700;
+}
+.bel-evitement:not(:focus) {
+  transform: translateY(-200%);
+}
+
+@media (max-width: 50rem) {
+  .bel-largeur {
+    padding-inline: var(--espace-16);
+  }
+  .bel-page h1.bel-titre {
+    font-size: var(--texte-35);
+  }
+  .bel-chapeau {
+    font-size: var(--texte-17);
+  }
+  .bel-ouverture__texte {
+    padding-block: var(--espace-24) var(--espace-8);
+  }
+  .bel-colonnes__cote {
+    flex-grow: 1;
+    flex-basis: 100%;
+  }
+  /* Le Ticket d'une balade se lit avant sa description. */
+  .bel-colonnes__cote--avant {
+    order: -1;
+  }
+}
+
+/* Au bas d'un téléphone, quand le bouton du Ticket est loin : ce que ça coûte, et l'action. */
+.bel-barre {
+  display: none;
+}
+
+@media (max-width: 50rem) {
+  .bel-barre {
+    position: sticky;
+    z-index: 1;
+    bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-8) var(--espace-16);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--espace-12) var(--espace-16) var(--espace-16);
+    border-top: 1px solid var(--couleur-filet);
+    background: var(--couleur-surface);
+  }
+  .bel-barre p {
+    line-height: 1.3;
+  }
+  .bel-barre__remplace {
+    display: none;
+  }
+}

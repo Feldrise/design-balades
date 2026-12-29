@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace guide : les réservations</title>
+<link rel="stylesheet" href="../../sorties/css/valeurs.css">
+<link rel="stylesheet" href="../../composants/base.css">
+<link rel="stylesheet" href="../../composants/page.css">
+<link rel="stylesheet" href="../../composants/icones.css">
+<link rel="stylesheet" href="../../composants/bouton.css">
+<link rel="stylesheet" href="../../composants/statut.css">
+<link rel="stylesheet" href="../../composants/champ.css">
+<link rel="stylesheet" href="../../composants/table-et-menu.css">
+<link rel="stylesheet" href="../../composants/filtres.css">
+</head>
+<body class="bel bel-espace-guide">
+<!-- morceau: guide-menu, ici: Réservations -->
+<nav class="bel-menu" aria-label="Espace guide">
+  <span class="bel-menu__logo"><img src="../../assets/logo/logo.webp" alt="Balade EcoLogique" width="164" height="48"></span>
+  <a href="../../modeles/espace-guide-balades/index.html"><span class="bel-icone" style="--icone: url(../../assets/icones/trees.svg)"></span>Balades</a>
+  <a href="../../modeles/espace-guide-reservations/index.html" aria-current="page"><span class="bel-icone" style="--icone: url(../../assets/icones/clipboard-list.svg)"></span>Réservations</a>
+  <a href="#"><span class="bel-icone" style="--icone: url(../../assets/icones/users.svg)"></span>Guides</a>
+  <a href="#"><span class="bel-icone" style="--icone: url(../../assets/icones/gift.svg)"></span>Bons cadeaux</a>
+  <a class="bel-menu__fin" href="../../modeles/accueil/index.html"><span class="bel-icone" style="--icone: url(../../assets/icones/external-link.svg)"></span>Voir le site public</a>
+</nav>
+<!-- /morceau -->
+<main id="contenu" tabindex="-1">
+<div class="bel-partie__tete" style="align-items: center"><h1 class="bel-titre">Réservations</h1><button class="bel-bouton bel-bouton--second" type="button"><span class="bel-icone" style="--icone: url(../../assets/icones/download.svg)"></span>Exporter</button></div>
+<div class="bel-pile bel-pile--serree" style="margin-bottom: var(--espace-16)">
+  <div class="bel-champ"><label for="q">Personne qui réserve, e-mail, balade</label><span class="bel-champ__recherche"><input id="q" type="search"><span class="bel-icone" style="--icone: url(../../assets/icones/search.svg)"></span></span></div>
+  <div class="bel-choix" role="group" aria-label="Filtrer"><button type="button" aria-pressed="true"><span class="bel-icone" style="--icone: url(../../assets/icones/check.svg)"></span>Toutes, 5</button><button type="button" aria-pressed="false"><span class="bel-icone" style="--icone: url(../../assets/icones/check.svg)"></span>À confirmer, 1</button><button type="button" aria-pressed="false"><span class="bel-icone" style="--icone: url(../../assets/icones/check.svg)"></span>Confirmées, 2</button><button type="button" aria-pressed="false"><span class="bel-icone" style="--icone: url(../../assets/icones/check.svg)"></span>Liste d'attente, 1</button><button type="button" aria-pressed="false"><span class="bel-icone" style="--icone: url(../../assets/icones/check.svg)"></span>Annulées, 1</button></div>
+</div>
+<table class="bel-table">
+  <caption>5 réservations</caption>
+  <thead><tr><th scope="col"><span class="bel-invisible">Choisir</span></th><th scope="col">Personne qui réserve</th><th scope="col">Balade</th><th scope="col" class="bel-table__nombre">Participants</th><th scope="col">Statut</th><th scope="col" class="bel-table__nombre">Paiement</th></tr></thead>
+  <tbody>
+<tr><td><label class="bel-coche"><input type="checkbox"><span class="bel-invisible">Choisir la réservation de Claire Exemple</span></label></td><th scope="row">Claire Exemple<small>claire@example.com</small></th><td class="bel-table__seul">Initiation à la cueillette des champignons<small>23 janv, 14h</small></td><td data-titre="Participants :" class="bel-table__nombre">2</td><td><button type="button" class="bel-statut bel-statut--a-vous" aria-label="À confirmer, changer le statut">À confirmer</button></td><td class="bel-table__nombre">50 €</td></tr>
+<tr><td><label class="bel-coche"><input type="checkbox"><span class="bel-invisible">Choisir la réservation de Nadia Modèle</span></label></td><th scope="row">Nadia Modèle<small>nadia@example.com</small></th><td class="bel-table__seul">Initiation à la cueillette des champignons<small>23 janv, 14h</small></td><td data-titre="Participants :" class="bel-table__nombre">3</td><td><button type="button" class="bel-statut bel-statut--bon" aria-label="Confirmée, changer le statut">Confirmée</button></td><td class="bel-table__nombre">Payé 70 €</td></tr>
+<tr><td><label class="bel-coche"><input type="checkbox"><span class="bel-invisible">Choisir la réservation de Inès Fictive</span></label></td><th scope="row">Inès Fictive<small>ines@example.com</small></th><td class="bel-table__seul">Initiation à la cueillette des champignons<small>23 janv, 14h</small></td><td data-titre="Participants :" class="bel-table__nombre">4</td><td><button type="button" class="bel-statut bel-statut--bon" aria-label="Confirmée, changer le statut">Confirmée</button></td><td class="bel-table__nombre">100 €</td></tr>
+<tr><td><label class="bel-coche"><input type="checkbox"><span class="bel-invisible">Choisir la réservation de Lucie Démo</span></label></td><th scope="row">Lucie Démo<small>lucie@example.com</small></th><td class="bel-table__seul">Initiation à la cueillette des champignons<small>23 janv, 14h</small></td><td data-titre="Participants :" class="bel-table__nombre">3</td><td><button type="button" class="bel-statut" aria-label="Liste d'attente, changer le statut">Liste d'attente</button></td><td class="bel-table__nombre">80 €</td></tr>
+<tr><td><label class="bel-coche"><input type="checkbox"><span class="bel-invisible">Choisir la réservation de Louis Test</span></label></td><th scope="row">Louis Test<small>louis@example.com</small></th><td class="bel-table__seul">Initiation à la cueillette des champignons<small>23 janv, 14h</small></td><td data-titre="Participants :" class="bel-table__nombre">1</td><td><button type="button" class="bel-statut bel-statut--fini" aria-label="Annulée, changer le statut">Annulée</button></td><td class="bel-table__nombre"></td></tr>
+  </tbody>
+</table>
+<p class="bel-mention" style="margin-top: var(--espace-12)">Page 1 sur 1</p>
+</main>
+</body>
+</html>

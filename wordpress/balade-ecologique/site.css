@@ -1,0 +1,239 @@
+/* Ce qu'il y a autour du texte : le fond, l'en-tête, la colonne de côté, le pied. Écrit pour Astra 3.7.10. */
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--police-texte);
+}
+body.ast-separate-container,
+body {
+  background: var(--couleur-fond);
+  color: var(--couleur-encre);
+  font-size: var(--texte-17);
+}
+.ast-container,
+.site-header .ast-container,
+.main-header-bar .ast-container {
+  max-width: calc(var(--page-largeur) + 2 * var(--espace-24)) !important;
+  padding-inline: var(--espace-24) !important;
+}
+:is(a, button, input, textarea, select, summary):focus-visible {
+  outline: 3px solid var(--couleur-encre) !important;
+  outline-offset: 3px;
+}
+
+/* Le thème écrit certains liens dans sa couleur à lui. */
+.site-content a:where(:not(.wp-block-button__link)),
+.site-content .post-navigation a {
+  color: var(--couleur-vert);
+}
+
+/* L'en-tête, comme celui de l'app. */
+.site-header .main-header-bar,
+.site-header .ast-primary-header-bar,
+.site-header .ast-above-header,
+.ast-mobile-header-content {
+  border: 0;
+  background: var(--couleur-surface);
+}
+.site-header .ast-primary-header-bar {
+  min-height: 80px;
+}
+header .site-logo-img .custom-logo-link img {
+  width: auto !important;
+  max-width: none !important;
+  height: 48px;
+}
+.ast-mobile-menu-trigger-minimal {
+  min-width: var(--page-cible);
+  min-height: var(--page-cible);
+  justify-content: center;
+  border: 0 !important;
+  background: none;
+  color: var(--couleur-encre) !important;
+}
+.ast-mobile-menu-trigger-minimal svg {
+  fill: var(--couleur-encre) !important;
+}
+.main-header-menu .menu-item > .menu-link {
+  color: var(--couleur-encre);
+  font-size: var(--texte-17);
+  font-weight: 700;
+  text-underline-offset: 8px;
+}
+.main-header-menu .menu-item > .menu-link:hover {
+  color: var(--couleur-encre);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.main-header-menu .current-menu-item > .menu-link {
+  color: var(--couleur-vert);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+.main-header-menu .bel-reserver {
+  align-self: center;
+  margin-left: var(--espace-16);
+}
+.main-header-menu .bel-reserver > .menu-link,
+.main-header-menu .bel-reserver > .menu-link:hover {
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  min-height: 48px;
+  padding: var(--espace-8) var(--espace-24) !important;
+  border: 2px solid var(--couleur-vert) !important;
+  border-radius: var(--coin-bouton);
+  background: var(--couleur-surface);
+  color: var(--couleur-vert);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+/* Les titres et les blocs. */
+.entry-title,
+.entry-title a,
+.page-title,
+.ast-archive-title,
+.widget-title {
+  color: var(--couleur-encre);
+  font-family: var(--police-titre);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.ast-single-post .entry-title,
+.page .entry-title,
+.ast-archive-title {
+  font-size: var(--texte-46);
+}
+.entry-meta,
+.entry-meta * {
+  color: var(--couleur-texte-second);
+  font-size: var(--texte-16);
+}
+.entry-meta a {
+  text-decoration: underline;
+}
+.ast-separate-container .ast-article-single,
+.ast-separate-container .ast-article-post,
+.ast-separate-container .comment-respond,
+.ast-separate-container #secondary .widget {
+  border-radius: var(--coin-bloc);
+  background: var(--couleur-surface);
+}
+.ast-separate-container #secondary .widget {
+  padding: var(--espace-24);
+}
+#secondary,
+#secondary p {
+  font-family: var(--police-texte);
+  font-size: var(--texte-16);
+}
+#secondary a:not([class*="wp-block-social"], .wp-block-button__link) {
+  color: var(--couleur-vert);
+}
+#secondary :is(h1, h2, h3, h4) {
+  font-family: var(--police-titre);
+}
+
+/* Une page avec une Scène d'ouverture : les blocs sont posés sur le fond, à toute la largeur. */
+.bel-avec-ouverture.ast-separate-container .ast-article-single {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+.bel-avec-ouverture.ast-separate-container #primary {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Les formulaires, dont l'inscription à la newsletter. */
+.site-content :is(input[type="text"], input[type="email"], input[type="search"], input[type="tel"], select, textarea) {
+  min-height: 48px;
+  border: 2px solid var(--couleur-texte-second) !important;
+  border-radius: var(--coin-bouton) !important;
+  background: var(--couleur-surface);
+  color: var(--couleur-encre);
+  font-size: var(--texte-17);
+}
+/* Dans un encart de recherche, le thème montre une loupe et cache le bouton écrit : il reste caché. */
+.site-content :is(button[type="submit"], input[type="submit"]):not(.widget_search .search-form > .search-submit) {
+  min-height: 48px;
+  border: 2px solid var(--couleur-vert) !important;
+  border-radius: var(--coin-bouton) !important;
+  background: var(--couleur-surface) !important;
+  color: var(--couleur-vert) !important;
+  font: 900 var(--texte-17) / 1.2 var(--police-texte) !important;
+}
+
+.site-content .widget_search .ast-search-submit {
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  max-height: none;
+  padding: 0;
+}
+.site-content .widget_search .ast-search-submit :is(i, .ast-icon) {
+  display: grid;
+}
+.site-content .widget_search .ast-search-submit svg {
+  fill: var(--couleur-vert);
+}
+
+/* Le pied, vert. */
+.site-footer,
+.site-footer :is(.site-primary-footer-wrap, .site-above-footer-wrap, .site-below-footer-wrap) {
+  border: 0;
+  background: var(--couleur-vert) !important;
+}
+.site-footer,
+.site-footer * {
+  color: var(--couleur-surface);
+}
+.site-footer a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-footer .ast-builder-social-element {
+  min-width: var(--page-cible);
+  min-height: var(--page-cible);
+  align-items: center;
+  justify-content: center;
+}
+.site-footer .ast-builder-social-element svg {
+  fill: var(--couleur-surface) !important;
+}
+.site-footer a:focus-visible {
+  outline-color: var(--couleur-surface) !important;
+}
+
+@media (max-width: 921px) {
+  header .site-logo-img .custom-logo-link img {
+    height: 40px;
+  }
+  .ast-single-post .entry-title,
+  .page .entry-title,
+  .ast-archive-title {
+    font-size: var(--texte-35);
+  }
+  .ast-mobile-header-content,
+  .ast-mobile-header-content .main-header-menu,
+  .ast-mobile-header-content .main-header-menu .menu-link {
+    background: var(--couleur-surface) !important;
+  }
+  .main-header-menu .bel-reserver > .menu-link,
+  .main-header-menu .bel-reserver > .menu-link:hover {
+    display: flex !important;
+    justify-content: center;
+    font-weight: 900 !important;
+    line-height: 1.2 !important;
+  }
+  .main-header-menu .bel-reserver {
+    align-self: flex-start;
+    margin: var(--espace-16);
+  }
+}

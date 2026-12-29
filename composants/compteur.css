@@ -1,0 +1,49 @@
+/* Fiche : fiches/se-reperer/compteur.md */
+.bel-compteur {
+  display: flex;
+  gap: var(--espace-8) var(--espace-16);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--espace-12);
+}
+.bel-compteur + .bel-compteur {
+  border-top: 1px solid var(--couleur-filet);
+}
+.bel-compteur p {
+  margin: 0;
+}
+.bel-compteur__geste {
+  display: flex;
+  flex: none;
+  gap: var(--espace-8);
+  align-items: center;
+}
+.bel-compteur button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--couleur-vert);
+  border-radius: 50%;
+  background: var(--couleur-surface);
+  color: var(--couleur-vert);
+  font-size: var(--texte-17);
+  cursor: pointer;
+}
+.bel-compteur button:hover {
+  background: var(--couleur-fond);
+}
+.bel-compteur button:disabled {
+  border-color: var(--couleur-texte-second);
+  border-style: dashed;
+  background: none;
+  color: var(--couleur-texte-second);
+  cursor: not-allowed;
+}
+.bel-compteur output {
+  min-width: 2.5rem;
+  font-size: var(--texte-20);
+  font-weight: 900;
+  text-align: center;
+}

@@ -1,0 +1,8 @@
+{
+  "titre": "L’affiche du mois",
+  "resume": "Quatre balades et un seul QR code, sur une A3.",
+  "support": "affiche",
+  "largeur": 990,
+  "hauteur": 1400,
+  "papier": [297, 420]
+}

@@ -1,0 +1,17 @@
+/* Fiche : fiches/commun/icones.md. L'image vient d'assets/icones, la couleur est celle du texte :
+   <span class="bel-icone" style="--icone: url(../../../assets/icones/map-pin.svg)"></span> */
+.bel-icone {
+  display: inline-block;
+  flex: none;
+  width: 1.375em;
+  height: 1.375em;
+  background: currentColor;
+  mask: var(--icone) center / contain no-repeat;
+  vertical-align: -0.3em;
+}
+
+@media (forced-colors: active) {
+  .bel-icone {
+    background: CanvasText;
+  }
+}

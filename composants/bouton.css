@@ -1,0 +1,66 @@
+/* Fiche : fiches/commun/bouton.md */
+.bel-bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-8);
+  min-height: 48px;
+  padding: var(--espace-8) var(--espace-24);
+  border: 2px solid var(--couleur-encre);
+  border-radius: var(--coin-bouton);
+  background: var(--couleur-jaune);
+  box-shadow: 4px 4px 0 var(--couleur-vert);
+  color: var(--couleur-encre);
+  font: 900 var(--texte-17) / 1.2 var(--police-texte);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    translate var(--mouvement-geste) ease-out,
+    box-shadow var(--mouvement-geste) ease-out;
+}
+.bel-bouton:active {
+  translate: 4px 4px;
+  box-shadow: 0 0 0 var(--couleur-vert);
+}
+.bel-bouton--large {
+  width: calc(100% - 4px);
+}
+.bel-bouton--second,
+.bel-bouton--vert {
+  border-color: var(--couleur-vert);
+  background: var(--couleur-surface);
+  box-shadow: none;
+  color: var(--couleur-vert);
+}
+.bel-bouton--vert {
+  background: var(--couleur-vert);
+  color: var(--couleur-surface);
+}
+.bel-bouton--second:active,
+.bel-bouton--vert:active {
+  translate: 0 1px;
+  box-shadow: none;
+}
+.bel-bouton--second:hover,
+.bel-bouton--vert:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.bel-bouton:disabled,
+.bel-bouton[aria-disabled="true"] {
+  border: 2px dashed var(--couleur-texte-second);
+  background: var(--couleur-fond);
+  box-shadow: none;
+  color: var(--couleur-texte-second);
+  text-decoration: none;
+  translate: none;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bel-bouton {
+    transition: none;
+  }
+}

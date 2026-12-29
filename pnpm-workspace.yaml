@@ -1,0 +1,4 @@
+# Exact versions, and the only two packages allowed to run an install script.
+savePrefix: ''
+onlyBuiltDependencies:
+  - sharp

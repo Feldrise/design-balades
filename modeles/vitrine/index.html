@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balade EcoLogique</title>
+<link rel="stylesheet" href="../../sorties/css/valeurs.css">
+<link rel="stylesheet" href="../../composants/base.css">
+<link rel="stylesheet" href="../../composants/page.css">
+<link rel="stylesheet" href="../../composants/en-tete-et-pied.css">
+<link rel="stylesheet" href="../../composants/bouton.css">
+<link rel="stylesheet" href="../../composants/icones.css">
+<link rel="stylesheet" href="../../composants/champ.css">
+<link rel="stylesheet" href="../../composants/scene.css">
+<link rel="stylesheet" href="../../composants/guide.css">
+</head>
+<body class="bel bel-page">
+<!-- morceau: vitrine-entete -->
+<a class="bel-evitement" href="#contenu">Aller au contenu</a>
+<header class="bel-entete">
+  <div class="bel-largeur bel-entete__ligne">
+    <a class="bel-entete__logo" href="../../modeles/vitrine/index.html"><img src="../../assets/logo/logo.webp" alt="Balade EcoLogique, accueil" width="164" height="48"></a>
+    <nav class="bel-entete__liens" aria-label="Menu principal"><a href="../../modeles/programme/index.html">Programme</a><a href="#">Qui sommes-nous&nbsp;?</a><a href="../../modeles/vitrine-article/index.html">Blog nature</a><a href="#">Contact</a></nav>
+    <a class="bel-bouton bel-bouton--second" href="../../modeles/programme/index.html">Réserver</a>
+    <details class="bel-entete__menu" onkeydown="if (event.key === 'Escape') { this.open = false; this.querySelector('summary').focus() }">
+      <summary aria-label="Menu"><span class="bel-icone bel-icone--ouvrir" style="--icone: url(../../assets/icones/menu.svg)"></span><span class="bel-icone bel-icone--fermer" style="--icone: url(../../assets/icones/x.svg)"></span></summary>
+      <nav class="bel-entete__panneau" aria-label="Menu"><a href="../../modeles/programme/index.html">Programme</a><a href="#">Qui sommes-nous&nbsp;?</a><a href="../../modeles/vitrine-article/index.html">Blog nature</a><a href="#">Contact</a><a class="bel-bouton bel-bouton--second" href="../../modeles/programme/index.html">Réserver</a></nav>
+    </details>
+  </div>
+</header>
+<!-- /morceau -->
+<main id="contenu" tabindex="-1">
+<div class="bel-largeur">
+  <div class="bel-ouverture">
+    <div class="bel-ouverture__texte">
+      <h1 class="bel-titre">Rencontrez la biodiversité extraordinaire qui vous entoure</h1>
+      <p class="bel-chapeau">Nous sommes des guides nature indépendants, passionnés par le vivant sous toutes ses formes. Partout, même juste à côté de chez vous.</p>
+      <p><a class="bel-bouton" href="../programme/index.html">Voir le programme</a></p>
+    </div>
+    <div class="bel-scene" style="--vivant: 260px"><img class="bel-scene__personnage" src="../../assets/personnages/couche.svg" alt=""><img class="bel-scene__vivant" src="../../assets/photos/bergeronnette.webp" alt=""></div>
+  </div>
+  <div class="bel-cartes">
+    <article class="bel-guide"><img src="../../assets/photos/cynorrhodons.webp" alt="Cynorrhodons sur un églantier" loading="lazy"><div class="bel-guide__texte"><h2 class="bel-titre" style="font-size: var(--texte-20)"><a class="bel-lien bel-lien--seul" href="#">Les balades</a></h2><p>Champignons, oiseaux, plantes sauvages, à Rennes et en Brocéliande.</p></div></article>
+    <article class="bel-guide"><img src="../../assets/photos/guide-vera.webp" alt="Vera Lorenzetti en forêt, un champignon à la main" loading="lazy"><div class="bel-guide__texte"><h2 class="bel-titre" style="font-size: var(--texte-20)"><a class="bel-lien bel-lien--seul" href="#">Les guides</a></h2><p>Vera Lorenzetti, Valentin Legendre et Val Fortina vous racontent leur façon de regarder le vivant.</p></div></article>
+    <article class="bel-guide"><img src="../../assets/photos/cerf-lisiere.webp" alt="Cerf élaphe dans un pré, devant une lisière d'automne" loading="lazy"><div class="bel-guide__texte"><h2 class="bel-titre" style="font-size: var(--texte-20)"><a class="bel-lien bel-lien--seul" href="#">Pour les groupes</a></h2><p>Écoles, entreprises, centres de loisirs&nbsp;: balades, ateliers et conférences sur devis.</p></div></article>
+  </div>
+</div>
+</main>
+<!-- morceau: vitrine-pied -->
+<footer class="bel-pied">
+  <div class="bel-largeur">
+    <div class="bel-pied__colonnes">
+      <div>
+        <h2 class="bel-titre">Recevez la newsletter qui annonce les balades</h2>
+        <p>Les nouvelles balades dès leur publication. Désinscription en un clic.</p>
+        <form class="bel-pied__inscription" onsubmit="return false">
+          <div class="bel-champ"><label for="newsletter">Votre e-mail</label><input id="newsletter" type="email" autocomplete="email"></div>
+          <button class="bel-bouton bel-bouton--second" type="submit">M'inscrire</button>
+        </form>
+      </div>
+      <div>
+        <h3>Pour les groupes</h3>
+        <p>École, entreprise, centre de loisirs&nbsp;: balades, ateliers et conférences sur devis.</p>
+        <a href="mailto:contact@baladeecologique.com">contact@baladeecologique.com</a>
+      </div>
+      <div>
+        <h3>Balade EcoLogique</h3>
+        <ul>
+          <li><a href="../../modeles/programme/index.html">Programme</a></li>
+          <li><a href="#">Nouvelles et médias</a></li>
+          <li><a href="#">Mentions légales</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bel-pied__bas"><span>© 2027 Balade EcoLogique</span><a href="#">Instagram</a></div>
+  </div>
+</footer>
+<!-- /morceau -->
+</body>
+</html>

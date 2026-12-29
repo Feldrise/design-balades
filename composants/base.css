@@ -1,0 +1,68 @@
+/* Les polices et les réglages communs. À charger après sorties/css/valeurs.css, avant les autres composants. */
+@font-face {
+  font-family: "Zilla Slab";
+  src: url("../assets/polices/ZillaSlab-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("../assets/polices/Lato-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("../assets/polices/Lato-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("../assets/polices/Lato-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+.bel {
+  color: var(--couleur-encre);
+  font-family: var(--police-texte);
+  font-size: var(--texte-17);
+  line-height: 1.5;
+  /* Un mot plus long que sa ligne se coupe, il ne pousse pas la page. */
+  overflow-wrap: break-word;
+}
+.bel *,
+.bel *::before,
+.bel *::after {
+  box-sizing: border-box;
+}
+.bel-titre {
+  margin: 0;
+  color: var(--couleur-encre);
+  font-family: var(--police-titre);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+/* Peu de place pour des lettres très grandes, donc un texte agrandi : un titre se coupe avec un tiret, là où la langue le permet. */
+@container (max-width: 16rem) {
+  .bel-titre {
+    hyphens: auto;
+  }
+}
+.bel-bloc {
+  padding: var(--espace-24);
+  border-radius: var(--coin-bloc);
+  background: var(--couleur-surface);
+}
+.bel :focus-visible {
+  outline: 3px solid var(--couleur-encre);
+  outline-offset: 3px;
+}
+
+@media (max-width: 40rem) {
+  .bel {
+    font-size: var(--texte-16);
+  }
+}
