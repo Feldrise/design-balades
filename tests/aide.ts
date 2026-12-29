@@ -104,7 +104,7 @@ export function api() {
 }
 
 export const SHEET = `---
-titre: Affiche d'une balade
+titre: Flyer A5
 resume: Une balade, une image, une date.
 type: modele
 ordre: 2
@@ -141,11 +141,15 @@ Bien.
 Pas bien.
 `
 
+/** A mark of its own: the tests do not depend on what the tickets still have to write. */
+export const MARK = 'fiches/a-venir/essai.json'
+export const markAsComing = (design: Repository, ...fiches: string[]) => design.write(MARK, JSON.stringify({ ticket: 'https://example.com/issues/1', fiches }))
+
 /** A Fiche, its examples and its Modèle, all in new files. */
 export function addPoster(design: Repository) {
-  design.write('fiches/montrer/affiche-balade.md', SHEET)
-  design.write('exemples/montrer/affiche-balade/bon.html', '<p class="bel-titre">Bien</p>\n')
-  design.write('exemples/montrer/affiche-balade/mauvais.html', '<p>Pas bien</p>\n')
+  design.write('fiches/montrer/flyer.md', SHEET)
+  design.write('exemples/montrer/flyer/bon.html', '<p class="bel-titre">Bien</p>\n')
+  design.write('exemples/montrer/flyer/mauvais.html', '<p>Pas bien</p>\n')
   design.write('modeles/essai/modele.json', '{ "titre": "Une affiche", "resume": "Pour l’essai.", "support": "affiche", "largeur": 297, "hauteur": 420 }\n')
   design.write(
     'modeles/essai/index.html',

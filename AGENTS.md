@@ -24,6 +24,9 @@ Node 24 et pnpm. `pnpm install`, et une fois par machine `pnpm exec playwright i
 | `pnpm verifier --complet` | Toutes les suites, le site construit, l'accessibilité dans un navigateur, et plus aucune Fiche « à venir » |
 | `pnpm site` | Le site en écriture, sur http://localhost:4330. La recherche n'existe qu'avec `pnpm site servir` |
 | `pnpm bel extension` | Construit l'extension WordPress et son archive, dans `wordpress/construit/` |
+| `pnpm bel exporter <Modèle>` | Sort une affiche en PDF CMJN (Ghostscript requis), une publication en PNG, dans `productions/` |
+| `pnpm bel qr <adresse> <fichier>` | Écrit le QR code d'une affiche |
+| `pnpm bel newsletter` | Refait les images de la newsletter, avant `pnpm generer` |
 | `pnpm bel icone <nom>` | Ajoute une icône Lucide à `assets/icones/` |
 
 `pnpm verifier --aide` donne ses options. Les plus utiles : `--base origin/<branche>` (d'où partent les changements), `--tests <nom>`, `--controles site --pages montrer/story` (une page dans un navigateur, sans le reste).
@@ -39,6 +42,8 @@ Node 24 et pnpm. `pnpm install`, et une fois par machine `pnpm exec playwright i
 | `composants/<nom>.css` | Le CSS d'un élément, classes `bel-…`, partagé par le site, les exemples et les Modèles |
 | `modeles/<nom>/` | Un Modèle : `index.html` et `modele.json` |
 | `morceaux/` | Ce que plusieurs Modèles partagent : un en-tête, un pied. Écrit une fois, recopié par `pnpm generer` |
+| `imprimeurs/<nom>.json` | Les réglages d'un imprimeur : fond perdu, profil, polices, traits de coupe |
+| `productions/` | Les visuels réels, copiés d'un Modèle, et les fichiers exportés. Jamais commité |
 | `assets/` | Logo, Personnages, photos, icônes, polices, profil d'impression |
 | `wordpress/` | L'extension de la vitrine et son WordPress d'essai : voir [`wordpress/README.md`](wordpress/README.md) |
 | `outils/` | Les commandes. Chaque dossier est lu tel quel : aucune liste à tenir |
@@ -56,7 +61,7 @@ Tout se découvre en lisant les dossiers. Un ajout est un nouveau fichier, puis 
 - Une couleur s'y nomme, sa valeur ne s'y recopie pas.
 - **Lever sa marque** dans `fiches/a-venir/<ticket>.json`. Ces marques disent ce qu'un ticket doit encore écrire ; le mode complet n'en accepte plus aucune.
 
-**Un Modèle** : `modeles/<nom>/index.html`, une page entière qui charge `../../sorties/css/valeurs.css`, `../../composants/base.css`, puis les éléments utiles. À côté, `modele.json` : `titre`, `resume`, `support` (clé de l'inventaire), `largeur` et `hauteur` de la fenêtre en px, et `telephone` (une hauteur) s'il se lit aussi à 390 px. Personnes et réservations inventées : le site l'écrit sous chaque Modèle.
+**Un Modèle** : `modeles/<nom>/index.html`, une page entière qui charge `../../sorties/css/valeurs.css`, `../../composants/base.css`, puis les éléments utiles. À côté, `modele.json` : `titre`, `resume`, `support` (clé de l'inventaire), `largeur` et `hauteur` de la fenêtre en px, et `telephone` (une hauteur) s'il se lit aussi à 390 px. Un visuel ajoute sa taille d'export, `papier` en mm ou `pixels`. Personnes et réservations inventées : le site l'écrit sous chaque Modèle.
 
 **Un en-tête ou un pied partagé** : `morceaux/<nom>.html`, avec des adresses écrites depuis la racine (`assets/…`). Un Modèle l'appelle entre `<!-- morceau: app-entete, ici: Balades -->` et `<!-- /morceau -->` ; `ici` nomme le lien de la page où l'on est. Ce qui est entre les deux ne se modifie pas à la main.
 

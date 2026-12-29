@@ -63,7 +63,7 @@
       "styles": {
         "block": {
           "backgroundColor": "transparent",
-          "padding": "16px",
+          "padding": "12px",
           "borderStyle": "solid",
           "borderWidth": "1px",
           "borderColor": "#D9E2D7"

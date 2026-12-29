@@ -1,14 +1,16 @@
 // Couvre : fiches/ exemples/ modeles/ assets/ composants/ outils/lib/ outils/controles/ MARQUES.md
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { addPoster, Repository, SHEET } from './aide.ts'
+import { addPoster, MARK, markAsComing, Repository, SHEET } from './aide.ts'
 
 const verify = (design: Repository, ...args: string[]) => design.run('verifier', '--controles', 'fiches,exemples,modeles,images,regles', ...args)
 
 test('les Fiches de ce dépôt sont complètes, et ce qui reste à venir est annoncé', () => {
-  const { code, output } = verify(new Repository())
+  const design = new Repository()
+  markAsComing(design, 'montrer/flyer')
+  const { code, output } = verify(design)
   assert.equal(code, 0, output)
-  assert.match(output, /à venir[^\n]*issues\/16/)
+  assert.match(output, /à venir[^\n]*issues\/1 : montrer\/flyer/)
 })
 
 test('une entrée P1 sans Fiche et sans marque « à venir » fait échouer la vérification', () => {
@@ -20,19 +22,22 @@ test('une entrée P1 sans Fiche et sans marque « à venir » fait échouer la v
 })
 
 test('le mode complet refuse toute Fiche encore à venir', () => {
-  const { code, output } = verify(new Repository(), '--complet')
+  const design = new Repository()
+  markAsComing(design, 'montrer/flyer')
+  const { code, output } = verify(design, '--complet')
   assert.equal(code, 1)
-  assert.match(output, /fiches\/montrer\/affiche-balade\.md est encore à venir/)
+  assert.match(output, /fiches\/montrer\/flyer\.md est encore à venir/)
 })
 
 test('une Fiche et son Modèle s’ajoutent par de nouveaux fichiers seulement, une fois leur marque levée', () => {
   const design = new Repository()
+  markAsComing(design, 'montrer/flyer')
   addPoster(design)
   const before = verify(design)
   assert.equal(before.code, 1)
-  assert.match(before.output, /fiches\/a-venir\/16\.json : fiches\/montrer\/affiche-balade\.md existe, retirer sa marque/)
+  assert.match(before.output, /fiches\/a-venir\/essai\.json : fiches\/montrer\/flyer\.md existe, retirer sa marque/)
 
-  design.replace('fiches/a-venir/16.json', '    "montrer/affiche-balade",\n', '')
+  design.remove(MARK)
   const after = verify(design)
   assert.equal(after.code, 0, after.output)
 })

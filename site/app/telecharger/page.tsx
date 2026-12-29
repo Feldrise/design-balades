@@ -69,6 +69,12 @@ export default function Downloads() {
           <Download address="/assets/polices/OFL-Lato.txt" label="Licence libre de Lato" />
         </div>
       </section>
+      <section className="partie">
+        <h2 className="bel-titre">La newsletter</h2>
+        <div className="bel-bloc telecharges">
+          <Download address="/telecharger/newsletter-mailpoet.json" label="Le modèle à importer dans MailPoet" size={sizeOf('sorties/mailpoet/newsletter.json')} />
+        </div>
+      </section>
       <section className="partie" id="reserve">
         <h2 className="bel-titre">Ce qui est réservé</h2>
         <Html className="texte bel-bloc" content={html(read('MARQUES.md').replace(/^# .+\n/, ''), 'MARQUES.md')} />

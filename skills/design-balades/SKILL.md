@@ -25,7 +25,7 @@ Lis la page de ton Support, puis **seulement** les Fiches qu'elle nomme et dont 
 
 <!-- supports:fin -->
 
-Un écran ou un visuel nouveau part d'un **Modèle** (`modeles/`) : le copier et changer son contenu, plutôt que d'inventer une mise en page.
+Un écran ou un visuel nouveau part d'un **Modèle** (`modeles/`) : le copier et changer son contenu, plutôt que d'inventer une mise en page. Pour une affiche, une publication ou une story, la Fiche du Modèle donne les commandes, de la copie au fichier prêt.
 
 ## 2. Les valeurs
 
@@ -37,7 +37,7 @@ Jamais une couleur, une police ou une mesure écrite à la main. Un nom vaut par
 | API | `valeurs.CouleurVert`, dans `pkg/valeurs` ; dans un modèle d'e-mail, `valeurs.ParNom` |
 | Affiches, réseaux, site | `var(--couleur-vert)`, dans `sorties/css/valeurs.css`, et les éléments de `composants/` |
 | Vitrine | `sorties/wordpress/reglages.json` |
-| Newsletter | `sorties/mailpoet/styles.json` |
+| Newsletter | `sorties/mailpoet/newsletter.json`, à importer dans MailPoet |
 
 Changer une valeur se fait ici, dans `valeurs/balade.tokens.json`, puis `pnpm generer` et `pnpm copier <chemin du Support>`. Jamais dans le fichier copié.
 
