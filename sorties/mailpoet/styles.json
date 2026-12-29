@@ -1,0 +1,74 @@
+{
+  "mention": [
+    "Généré par le design system de Balade EcoLogique : ne pas modifier à la main.",
+    "Pour changer une valeur : valeurs/balade.tokens.json dans github.com/Feldrise/design-balades, puis « pnpm generer » et « pnpm copier ».",
+    "Commit d’origine : inscrit à la copie."
+  ],
+  "globalStyles": {
+    "text": {
+      "fontColor": "#1C2A1E",
+      "fontFamily": "Lato",
+      "fontSize": "16px",
+      "lineHeight": "1.6"
+    },
+    "h1": {
+      "fontColor": "#1C2A1E",
+      "fontFamily": "Lato",
+      "fontSize": "35px",
+      "lineHeight": "1.2"
+    },
+    "h2": {
+      "fontColor": "#1C2A1E",
+      "fontFamily": "Lato",
+      "fontSize": "26px",
+      "lineHeight": "1.2"
+    },
+    "h3": {
+      "fontColor": "#1C2A1E",
+      "fontFamily": "Lato",
+      "fontSize": "20px",
+      "lineHeight": "1.2"
+    },
+    "link": {
+      "fontColor": "#0B6D14",
+      "textDecoration": "underline"
+    },
+    "wrapper": {
+      "backgroundColor": "#FFFFFF"
+    },
+    "body": {
+      "backgroundColor": "#EFF4EC"
+    }
+  },
+  "blockDefaults": {
+    "button": {
+      "styles": {
+        "block": {
+          "backgroundColor": "#FFCB00",
+          "borderColor": "#1C2A1E",
+          "borderWidth": "2px",
+          "borderRadius": "10px",
+          "borderStyle": "solid",
+          "width": "240px",
+          "lineHeight": "48px",
+          "fontColor": "#1C2A1E",
+          "fontFamily": "Lato",
+          "fontSize": "17px",
+          "fontWeight": "bold",
+          "textAlign": "left"
+        }
+      }
+    },
+    "divider": {
+      "styles": {
+        "block": {
+          "backgroundColor": "transparent",
+          "padding": "16px",
+          "borderStyle": "solid",
+          "borderWidth": "1px",
+          "borderColor": "#D9E2D7"
+        }
+      }
+    }
+  }
+}

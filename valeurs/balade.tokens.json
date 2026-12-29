@@ -1,0 +1,227 @@
+{
+  "$description": "Les valeurs du design system de Balade EcoLogique, à un seul endroit (format DTCG). Changer une valeur ici, puis « pnpm generer ». Un nom vaut partout : couleur.texte-second donne --couleur-texte-second en CSS, Valeurs.couleurTexteSecond en Dart, valeurs.CouleurTexteSecond en Go.",
+  "couleur": {
+    "$type": "color",
+    "vert": {
+      "$value": "#0B6D14",
+      "$description": "Vert",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "La couleur de la maison : titres des affiches, liens, icônes, pied de page, menu de l'espace guide.",
+          "eviter": "Une bande au milieu d'une page, ou un remplissage « nature ».",
+          "contraste": [
+            { "sur": "surface", "pour": "courant" },
+            { "sur": "fond", "pour": "courant" },
+            { "sur": "ticket", "pour": "courant" }
+          ]
+        }
+      }
+    },
+    "encre": {
+      "$value": "#1C2A1E",
+      "$description": "Encre",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "Le texte, la date, le lieu et le prix, le contour du bouton jaune.",
+          "eviter": "Des filets noirs pour séparer : l'espace suffit.",
+          "contraste": [
+            { "sur": "surface", "pour": "pratique" },
+            { "sur": "fond", "pour": "pratique" },
+            { "sur": "ticket", "pour": "pratique" },
+            { "sur": "jaune", "pour": "pratique" },
+            { "sur": "rose", "pour": "courant" },
+            { "sur": "bleu", "pour": "courant" }
+          ]
+        }
+      }
+    },
+    "texte-second": {
+      "$value": "#4C5A4F",
+      "$description": "Texte second",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "Une aide, une légende, une mention, le contour d'un champ.",
+          "eviter": "La date, le lieu ou le prix : ils restent à l'encre.",
+          "contraste": [
+            { "sur": "surface", "pour": "courant" },
+            { "sur": "fond", "pour": "courant" },
+            { "sur": "ticket", "pour": "courant" }
+          ]
+        }
+      }
+    },
+    "jaune": {
+      "$value": "#FFCB00",
+      "$description": "Jaune, « à vous »",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "Ce qui attend un geste de la personne : réserver, offrir, payer, confirmer. Toujours cerné d'encre sur un bouton.",
+          "eviter": "Un décor, un fond de page, un texte sur fond clair.",
+          "contraste": [{ "sur": "ovale", "pour": "grand" }]
+        }
+      }
+    },
+    "ovale": {
+      "$value": "#0C7D16",
+      "$description": "Ovale du prix, en aplat",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "Le fond de l'ovale du prix, et rien d'autre.",
+          "eviter": "Un dégradé, un bouton, un texte.",
+          "contraste": []
+        }
+      }
+    },
+    "ticket": {
+      "$value": "#FFF3C4",
+      "$description": "Ticket",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "Le fond du Ticket et de sa souche.",
+          "eviter": "Un fond de page, ou un encart qui n'est pas un Ticket.",
+          "contraste": []
+        }
+      }
+    },
+    "fond": {
+      "$value": "#EFF4EC",
+      "$description": "Fond de page",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "Le fond des pages de Se repérer, sous les blocs blancs.",
+          "eviter": "Le fond d'une affiche courante, qui est blanc.",
+          "contraste": []
+        }
+      }
+    },
+    "surface": {
+      "$value": "#FFFFFF",
+      "$description": "Surface",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "Les blocs posés sur le fond, le fond d'une affiche, le texte sur le vert.",
+          "eviter": "Une carte dans une carte.",
+          "contraste": [
+            { "sur": "vert", "pour": "courant" },
+            { "sur": "ovale", "pour": "courant" }
+          ]
+        }
+      }
+    },
+    "filet": {
+      "$value": "#D9E2D7",
+      "$description": "Filet",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "Le trait fin entre les rangées d'une liste ou d'une table, seulement.",
+          "eviter": "Le contour d'un champ ou d'un bouton : il ne se voit pas assez.",
+          "contraste": []
+        }
+      }
+    },
+    "rose": {
+      "$value": "#FFBAB6",
+      "$description": "Rose, petites surfaces",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "Une petite surface pour une vraie comparaison ou une curiosité.",
+          "eviter": "Un texte sur fond clair, une erreur, un fond de page ou de bloc entier.",
+          "contraste": []
+        }
+      }
+    },
+    "bleu": {
+      "$value": "#37DBFF",
+      "$description": "Bleu, petites surfaces",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "Une petite surface pour une vraie comparaison ou une curiosité.",
+          "eviter": "Un texte sur fond clair, un lien, un fond de page ou de bloc entier.",
+          "contraste": []
+        }
+      }
+    },
+    "erreur": {
+      "$value": "#B3000C",
+      "$description": "Erreur, complet",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "Le texte d'une erreur, « Complet », « Annulée ». Toujours avec le mot.",
+          "eviter": "Un aplat, ou une alerte sans texte.",
+          "contraste": [
+            { "sur": "surface", "pour": "courant" },
+            { "sur": "fond", "pour": "courant" },
+            { "sur": "ticket", "pour": "courant" }
+          ]
+        }
+      }
+    },
+    "avertissement": {
+      "$value": "#6B5200",
+      "$description": "Avertissement",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "« Plus que 3 places », « à payer », la perforation du Ticket.",
+          "eviter": "Une information ordinaire.",
+          "contraste": [
+            { "sur": "surface", "pour": "courant" },
+            { "sur": "fond", "pour": "courant" },
+            { "sur": "ticket", "pour": "courant" }
+          ]
+        }
+      }
+    }
+  },
+  "espace": {
+    "$type": "dimension",
+    "4": { "$value": { "value": 4, "unit": "px" }, "$description": "Entre une icône et son mot" },
+    "8": { "$value": { "value": 8, "unit": "px" }, "$description": "Entre deux éléments d'une même ligne" },
+    "12": { "$value": { "value": 12, "unit": "px" }, "$description": "Dans une rangée serrée" },
+    "16": { "$value": { "value": 16, "unit": "px" }, "$description": "Entre deux paragraphes, marge d'un écran de téléphone" },
+    "24": { "$value": { "value": 24, "unit": "px" }, "$description": "Dans un bloc, entre deux cartes" },
+    "32": { "$value": { "value": 32, "unit": "px" }, "$description": "Dans un grand bloc" },
+    "48": { "$value": { "value": 48, "unit": "px" }, "$description": "Entre deux parties d'une page" },
+    "64": { "$value": { "value": 64, "unit": "px" }, "$description": "Avant le pied de page" }
+  },
+  "texte": {
+    "$type": "dimension",
+    "13": { "$value": { "value": 13, "unit": "px" }, "$description": "Les tables de l'espace guide, seulement" },
+    "14": { "$value": { "value": 14, "unit": "px" }, "$description": "Une mention" },
+    "16": { "$value": { "value": 16, "unit": "px" }, "$description": "Le texte sur un téléphone, une aide" },
+    "17": { "$value": { "value": 17, "unit": "px" }, "$description": "Le texte sur un grand écran" },
+    "20": { "$value": { "value": 20, "unit": "px" }, "$description": "Le titre d'une carte ou d'une rangée" },
+    "26": { "$value": { "value": 26, "unit": "px" }, "$description": "Le titre d'une partie" },
+    "35": { "$value": { "value": 35, "unit": "px" }, "$description": "Le titre de la page, sur un téléphone" },
+    "46": { "$value": { "value": 46, "unit": "px" }, "$description": "Le titre de la page, sur un grand écran" }
+  },
+  "coin": {
+    "$type": "dimension",
+    "vignette": { "$value": { "value": 8, "unit": "px" }, "$description": "Les vignettes et les petites photos" },
+    "bouton": { "$value": { "value": 10, "unit": "px" }, "$description": "Les boutons et les champs" },
+    "bloc": { "$value": { "value": 14, "unit": "px" }, "$description": "Les blocs, le Ticket, les grandes photos" }
+  },
+  "page": {
+    "$type": "dimension",
+    "largeur": { "$value": { "value": 1160, "unit": "px" }, "$description": "La largeur du contenu d'une page" },
+    "cible": { "$value": { "value": 44, "unit": "px" }, "$description": "La plus petite zone à toucher" }
+  },
+  "mouvement": {
+    "$type": "duration",
+    "geste": { "$value": { "value": 200, "unit": "ms" }, "$description": "La réponse à un geste ; rien si le système demande moins d'animations" }
+  },
+  "police": {
+    "$type": "fontFamily",
+    "titre": { "$value": ["Zilla Slab", "Rockwell", "Georgia", "serif"], "$description": "Les titres, en gras" },
+    "texte": { "$value": ["Lato", "Arial", "sans-serif"], "$description": "Tout le reste, et les titres des e-mails et de la newsletter" }
+  },
+  "seuil": {
+    "$type": "number",
+    "app": { "$value": 3500, "$description": "L'app, à la première visite", "$extensions": { "com.baladeecologique": { "unite": "Ko" } } },
+    "photo": { "$value": 200, "$description": "Une photo dans une page", "$extensions": { "com.baladeecologique": { "unite": "Ko" } } },
+    "email": { "$value": 250, "$description": "Un e-mail, images comprises", "$extensions": { "com.baladeecologique": { "unite": "Ko" } } },
+    "newsletter": { "$value": 500, "$description": "Une newsletter, images comprises", "$extensions": { "com.baladeecologique": { "unite": "Ko" } } },
+    "vitrine": { "$value": 1000, "$description": "Une page de la vitrine", "$extensions": { "com.baladeecologique": { "unite": "Ko" } } },
+    "encre-affiche": { "$value": 100, "$description": "L'encre moyenne d'une affiche", "$extensions": { "com.baladeecologique": { "unite": "%" } } },
+    "encre-loupe": { "$value": 220, "$description": "L'encre moyenne d'une Loupe, une affiche sur cinq au plus", "$extensions": { "com.baladeecologique": { "unite": "%" } } }
+  }
+}

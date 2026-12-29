@@ -1,0 +1,500 @@
+{
+  "mention": [
+    "Généré par le design system de Balade EcoLogique : ne pas modifier à la main.",
+    "Pour changer une valeur : valeurs/balade.tokens.json dans github.com/Feldrise/design-balades, puis « pnpm generer » et « pnpm copier ».",
+    "Commit d’origine : inscrit à la copie."
+  ],
+  "valeurs": [
+    {
+      "nom": "couleur-vert",
+      "famille": "couleur",
+      "libelle": "Vert",
+      "hex": "#0B6D14",
+      "cmjn": [77, 0, 100, 46],
+      "imprime": "#2C732F",
+      "usage": "La couleur de la maison : titres des affiches, liens, icônes, pied de page, menu de l'espace guide.",
+      "eviter": "Une bande au milieu d'une page, ou un remplissage « nature ».",
+      "contrastes": [
+        {
+          "sur": "couleur-surface",
+          "pour": "courant",
+          "rapport": 6.53,
+          "seuil": 4.5
+        },
+        {
+          "sur": "couleur-fond",
+          "pour": "courant",
+          "rapport": 5.86,
+          "seuil": 4.5
+        },
+        {
+          "sur": "couleur-ticket",
+          "pour": "courant",
+          "rapport": 5.87,
+          "seuil": 4.5
+        }
+      ]
+    },
+    {
+      "nom": "couleur-encre",
+      "famille": "couleur",
+      "libelle": "Encre",
+      "hex": "#1C2A1E",
+      "cmjn": [71, 34, 78, 92],
+      "imprime": "#212C22",
+      "usage": "Le texte, la date, le lieu et le prix, le contour du bouton jaune.",
+      "eviter": "Des filets noirs pour séparer : l'espace suffit.",
+      "contrastes": [
+        {
+          "sur": "couleur-surface",
+          "pour": "pratique",
+          "rapport": 15,
+          "seuil": 7
+        },
+        {
+          "sur": "couleur-fond",
+          "pour": "pratique",
+          "rapport": 13.45,
+          "seuil": 7
+        },
+        {
+          "sur": "couleur-ticket",
+          "pour": "pratique",
+          "rapport": 13.48,
+          "seuil": 7
+        },
+        {
+          "sur": "couleur-jaune",
+          "pour": "pratique",
+          "rapport": 9.85,
+          "seuil": 7
+        },
+        {
+          "sur": "couleur-rose",
+          "pour": "courant",
+          "rapport": 9.25,
+          "seuil": 4.5
+        },
+        {
+          "sur": "couleur-bleu",
+          "pour": "courant",
+          "rapport": 9.1,
+          "seuil": 4.5
+        }
+      ]
+    },
+    {
+      "nom": "couleur-texte-second",
+      "famille": "couleur",
+      "libelle": "Texte second",
+      "hex": "#4C5A4F",
+      "cmjn": [72, 49, 64, 38],
+      "imprime": "#4C5A4F",
+      "usage": "Une aide, une légende, une mention, le contour d'un champ.",
+      "eviter": "La date, le lieu ou le prix : ils restent à l'encre.",
+      "contrastes": [
+        {
+          "sur": "couleur-surface",
+          "pour": "courant",
+          "rapport": 7.28,
+          "seuil": 4.5
+        },
+        {
+          "sur": "couleur-fond",
+          "pour": "courant",
+          "rapport": 6.52,
+          "seuil": 4.5
+        },
+        {
+          "sur": "couleur-ticket",
+          "pour": "courant",
+          "rapport": 6.54,
+          "seuil": 4.5
+        }
+      ]
+    },
+    {
+      "nom": "couleur-jaune",
+      "famille": "couleur",
+      "libelle": "Jaune, « à vous »",
+      "hex": "#FFCB00",
+      "cmjn": [3, 20, 94, 1],
+      "imprime": "#F8CA1B",
+      "usage": "Ce qui attend un geste de la personne : réserver, offrir, payer, confirmer. Toujours cerné d'encre sur un bouton.",
+      "eviter": "Un décor, un fond de page, un texte sur fond clair.",
+      "contrastes": [
+        {
+          "sur": "couleur-ovale",
+          "pour": "grand",
+          "rapport": 3.48,
+          "seuil": 3
+        }
+      ]
+    },
+    {
+      "nom": "couleur-ovale",
+      "famille": "couleur",
+      "libelle": "Ovale du prix, en aplat",
+      "hex": "#0C7D16",
+      "cmjn": [78, 0, 100, 33],
+      "imprime": "#2F8334",
+      "usage": "Le fond de l'ovale du prix, et rien d'autre.",
+      "eviter": "Un dégradé, un bouton, un texte.",
+      "contrastes": []
+    },
+    {
+      "nom": "couleur-ticket",
+      "famille": "couleur",
+      "libelle": "Ticket",
+      "hex": "#FFF3C4",
+      "cmjn": [3, 4, 30, 0],
+      "imprime": "#FBF0C5",
+      "usage": "Le fond du Ticket et de sa souche.",
+      "eviter": "Un fond de page, ou un encart qui n'est pas un Ticket.",
+      "contrastes": []
+    },
+    {
+      "nom": "couleur-fond",
+      "famille": "couleur",
+      "libelle": "Fond de page",
+      "hex": "#EFF4EC",
+      "cmjn": [7, 4, 9, 0],
+      "imprime": "#F1F2EC",
+      "usage": "Le fond des pages de Se repérer, sous les blocs blancs.",
+      "eviter": "Le fond d'une affiche courante, qui est blanc.",
+      "contrastes": []
+    },
+    {
+      "nom": "couleur-surface",
+      "famille": "couleur",
+      "libelle": "Surface",
+      "hex": "#FFFFFF",
+      "cmjn": [0, 0, 0, 0],
+      "imprime": "#FFFFFF",
+      "usage": "Les blocs posés sur le fond, le fond d'une affiche, le texte sur le vert.",
+      "eviter": "Une carte dans une carte.",
+      "contrastes": [
+        {
+          "sur": "couleur-vert",
+          "pour": "courant",
+          "rapport": 6.53,
+          "seuil": 4.5
+        },
+        {
+          "sur": "couleur-ovale",
+          "pour": "courant",
+          "rapport": 5.3,
+          "seuil": 4.5
+        }
+      ]
+    },
+    {
+      "nom": "couleur-filet",
+      "famille": "couleur",
+      "libelle": "Filet",
+      "hex": "#D9E2D7",
+      "cmjn": [18, 8, 18, 0],
+      "imprime": "#DBE1D7",
+      "usage": "Le trait fin entre les rangées d'une liste ou d'une table, seulement.",
+      "eviter": "Le contour d'un champ ou d'un bouton : il ne se voit pas assez.",
+      "contrastes": []
+    },
+    {
+      "nom": "couleur-rose",
+      "famille": "couleur",
+      "libelle": "Rose, petites surfaces",
+      "hex": "#FFBAB6",
+      "cmjn": [2, 35, 23, 0],
+      "imprime": "#F3BBB7",
+      "usage": "Une petite surface pour une vraie comparaison ou une curiosité.",
+      "eviter": "Un texte sur fond clair, une erreur, un fond de page ou de bloc entier.",
+      "contrastes": []
+    },
+    {
+      "nom": "couleur-bleu",
+      "famille": "couleur",
+      "libelle": "Bleu, petites surfaces",
+      "hex": "#37DBFF",
+      "cmjn": [56, 0, 9, 0],
+      "imprime": "#71C9E5",
+      "usage": "Une petite surface pour une vraie comparaison ou une curiosité.",
+      "eviter": "Un texte sur fond clair, un lien, un fond de page ou de bloc entier.",
+      "contrastes": []
+    },
+    {
+      "nom": "couleur-erreur",
+      "famille": "couleur",
+      "libelle": "Erreur, complet",
+      "hex": "#B3000C",
+      "cmjn": [0, 98, 98, 23],
+      "imprime": "#BD2823",
+      "usage": "Le texte d'une erreur, « Complet », « Annulée ». Toujours avec le mot.",
+      "eviter": "Un aplat, ou une alerte sans texte.",
+      "contrastes": [
+        {
+          "sur": "couleur-surface",
+          "pour": "courant",
+          "rapport": 7.18,
+          "seuil": 4.5
+        },
+        {
+          "sur": "couleur-fond",
+          "pour": "courant",
+          "rapport": 6.44,
+          "seuil": 4.5
+        },
+        {
+          "sur": "couleur-ticket",
+          "pour": "courant",
+          "rapport": 6.45,
+          "seuil": 4.5
+        }
+      ]
+    },
+    {
+      "nom": "couleur-avertissement",
+      "famille": "couleur",
+      "libelle": "Avertissement",
+      "hex": "#6B5200",
+      "cmjn": [6, 31, 100, 68],
+      "imprime": "#6F591A",
+      "usage": "« Plus que 3 places », « à payer », la perforation du Ticket.",
+      "eviter": "Une information ordinaire.",
+      "contrastes": [
+        {
+          "sur": "couleur-surface",
+          "pour": "courant",
+          "rapport": 7.41,
+          "seuil": 4.5
+        },
+        {
+          "sur": "couleur-fond",
+          "pour": "courant",
+          "rapport": 6.64,
+          "seuil": 4.5
+        },
+        {
+          "sur": "couleur-ticket",
+          "pour": "courant",
+          "rapport": 6.66,
+          "seuil": 4.5
+        }
+      ]
+    },
+    {
+      "nom": "espace-4",
+      "famille": "espace",
+      "libelle": "Entre une icône et son mot",
+      "valeur": 4,
+      "unite": "px"
+    },
+    {
+      "nom": "espace-8",
+      "famille": "espace",
+      "libelle": "Entre deux éléments d'une même ligne",
+      "valeur": 8,
+      "unite": "px"
+    },
+    {
+      "nom": "espace-12",
+      "famille": "espace",
+      "libelle": "Dans une rangée serrée",
+      "valeur": 12,
+      "unite": "px"
+    },
+    {
+      "nom": "espace-16",
+      "famille": "espace",
+      "libelle": "Entre deux paragraphes, marge d'un écran de téléphone",
+      "valeur": 16,
+      "unite": "px"
+    },
+    {
+      "nom": "espace-24",
+      "famille": "espace",
+      "libelle": "Dans un bloc, entre deux cartes",
+      "valeur": 24,
+      "unite": "px"
+    },
+    {
+      "nom": "espace-32",
+      "famille": "espace",
+      "libelle": "Dans un grand bloc",
+      "valeur": 32,
+      "unite": "px"
+    },
+    {
+      "nom": "espace-48",
+      "famille": "espace",
+      "libelle": "Entre deux parties d'une page",
+      "valeur": 48,
+      "unite": "px"
+    },
+    {
+      "nom": "espace-64",
+      "famille": "espace",
+      "libelle": "Avant le pied de page",
+      "valeur": 64,
+      "unite": "px"
+    },
+    {
+      "nom": "texte-13",
+      "famille": "texte",
+      "libelle": "Les tables de l'espace guide, seulement",
+      "valeur": 13,
+      "unite": "px"
+    },
+    {
+      "nom": "texte-14",
+      "famille": "texte",
+      "libelle": "Une mention",
+      "valeur": 14,
+      "unite": "px"
+    },
+    {
+      "nom": "texte-16",
+      "famille": "texte",
+      "libelle": "Le texte sur un téléphone, une aide",
+      "valeur": 16,
+      "unite": "px"
+    },
+    {
+      "nom": "texte-17",
+      "famille": "texte",
+      "libelle": "Le texte sur un grand écran",
+      "valeur": 17,
+      "unite": "px"
+    },
+    {
+      "nom": "texte-20",
+      "famille": "texte",
+      "libelle": "Le titre d'une carte ou d'une rangée",
+      "valeur": 20,
+      "unite": "px"
+    },
+    {
+      "nom": "texte-26",
+      "famille": "texte",
+      "libelle": "Le titre d'une partie",
+      "valeur": 26,
+      "unite": "px"
+    },
+    {
+      "nom": "texte-35",
+      "famille": "texte",
+      "libelle": "Le titre de la page, sur un téléphone",
+      "valeur": 35,
+      "unite": "px"
+    },
+    {
+      "nom": "texte-46",
+      "famille": "texte",
+      "libelle": "Le titre de la page, sur un grand écran",
+      "valeur": 46,
+      "unite": "px"
+    },
+    {
+      "nom": "coin-vignette",
+      "famille": "coin",
+      "libelle": "Les vignettes et les petites photos",
+      "valeur": 8,
+      "unite": "px"
+    },
+    {
+      "nom": "coin-bouton",
+      "famille": "coin",
+      "libelle": "Les boutons et les champs",
+      "valeur": 10,
+      "unite": "px"
+    },
+    {
+      "nom": "coin-bloc",
+      "famille": "coin",
+      "libelle": "Les blocs, le Ticket, les grandes photos",
+      "valeur": 14,
+      "unite": "px"
+    },
+    {
+      "nom": "page-largeur",
+      "famille": "page",
+      "libelle": "La largeur du contenu d'une page",
+      "valeur": 1160,
+      "unite": "px"
+    },
+    {
+      "nom": "page-cible",
+      "famille": "page",
+      "libelle": "La plus petite zone à toucher",
+      "valeur": 44,
+      "unite": "px"
+    },
+    {
+      "nom": "mouvement-geste",
+      "famille": "mouvement",
+      "libelle": "La réponse à un geste ; rien si le système demande moins d'animations",
+      "valeur": 200,
+      "unite": "ms"
+    },
+    {
+      "nom": "police-titre",
+      "famille": "police",
+      "libelle": "Les titres, en gras",
+      "valeur": "Zilla Slab, Rockwell, Georgia, serif"
+    },
+    {
+      "nom": "police-texte",
+      "famille": "police",
+      "libelle": "Tout le reste, et les titres des e-mails et de la newsletter",
+      "valeur": "Lato, Arial, sans-serif"
+    },
+    {
+      "nom": "seuil-app",
+      "famille": "seuil",
+      "libelle": "L'app, à la première visite",
+      "valeur": 3500,
+      "unite": "Ko"
+    },
+    {
+      "nom": "seuil-photo",
+      "famille": "seuil",
+      "libelle": "Une photo dans une page",
+      "valeur": 200,
+      "unite": "Ko"
+    },
+    {
+      "nom": "seuil-email",
+      "famille": "seuil",
+      "libelle": "Un e-mail, images comprises",
+      "valeur": 250,
+      "unite": "Ko"
+    },
+    {
+      "nom": "seuil-newsletter",
+      "famille": "seuil",
+      "libelle": "Une newsletter, images comprises",
+      "valeur": 500,
+      "unite": "Ko"
+    },
+    {
+      "nom": "seuil-vitrine",
+      "famille": "seuil",
+      "libelle": "Une page de la vitrine",
+      "valeur": 1000,
+      "unite": "Ko"
+    },
+    {
+      "nom": "seuil-encre-affiche",
+      "famille": "seuil",
+      "libelle": "L'encre moyenne d'une affiche",
+      "valeur": 100,
+      "unite": "%"
+    },
+    {
+      "nom": "seuil-encre-loupe",
+      "famille": "seuil",
+      "libelle": "L'encre moyenne d'une Loupe, une affiche sur cinq au plus",
+      "valeur": 220,
+      "unite": "%"
+    }
+  ]
+}
