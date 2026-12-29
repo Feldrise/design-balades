@@ -1,0 +1,8 @@
+{
+  "titre": "L’affiche d’une balade",
+  "resume": "Une photo, une date et trois lignes, sur une A3.",
+  "support": "affiche",
+  "largeur": 990,
+  "hauteur": 1400,
+  "papier": [297, 420]
+}

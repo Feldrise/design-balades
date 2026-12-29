@@ -1,0 +1,269 @@
+/* Fiches : fiches/montrer/. La mise en page des affiches, publications, stories et en-têtes de newsletter.
+   Tout est en cqw, un centième de la largeur du visuel : il garde ses proportions sur un écran comme sur une A3.
+   Un Modèle ne porte que son contenu, et au besoin quatre réglages pour poser une photo : --haut, --x, --y, --tourne. */
+body:has(> .bel-visuel) {
+  margin: 0;
+  background: var(--couleur-surface);
+}
+.bel-visuel {
+  container-type: inline-size;
+  position: relative;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--couleur-surface);
+}
+.bel-visuel__cadre {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+}
+.bel-visuel p,
+.bel-visuel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bel-visuel img {
+  display: block;
+  max-width: none;
+}
+.bel-visuel .bel-titre {
+  position: relative;
+  color: var(--couleur-vert);
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  text-wrap: wrap;
+}
+.bel-visuel__vivant {
+  position: absolute;
+  height: var(--haut);
+  rotate: var(--tourne, 0deg);
+}
+/* Le vivant entre par un bord, et le dépasse : la photo couvre alors le fond perdu. */
+.bel-visuel__vivant--droite {
+  right: var(--x);
+  bottom: var(--y);
+}
+.bel-visuel__vivant--gauche {
+  top: var(--y);
+  left: var(--x);
+}
+.bel-visuel__personnage {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 0;
+}
+.bel-visuel__logo {
+  position: absolute;
+  height: 8cqw;
+}
+/* Date, lieu et prix : à l'encre, et assez grands pour être lus de loin. */
+.bel-visuel__infos {
+  position: relative;
+  color: var(--couleur-encre);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.bel-visuel__date {
+  font-family: var(--police-titre);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+/* Le jaune cerné d'encre, pour réserver. */
+.bel-reserver {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 0.45cqw solid var(--couleur-encre);
+  border-radius: 2cqw;
+  background: var(--couleur-jaune);
+  color: var(--couleur-encre);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.bel-reserver__qr {
+  flex: none;
+  width: 18cqw;
+}
+.bel-reserver__geste {
+  font-family: var(--police-titre);
+}
+
+/* Un partenaire : une ligne en bas, et des logos plus petits que le nôtre. */
+.bel-visuel__partenaire {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  margin-top: 2.5cqw !important;
+  font-size: 2cqw;
+}
+.bel-visuel__partenaire img {
+  height: 5cqw;
+}
+
+/* Une affiche A3 : 297 × 420 mm. Un centième de la largeur vaut 2,97 mm, soit 8,4 points. */
+.bel-visuel--affiche {
+  aspect-ratio: 297 / 420;
+}
+.bel-visuel--affiche .bel-reserver {
+  gap: 2.4cqw;
+  padding: 1.4cqw 2.6cqw 1.4cqw 1.4cqw;
+  font-size: 2.3cqw;
+}
+.bel-visuel--affiche .bel-reserver__geste {
+  margin-bottom: 1cqw;
+  font-size: 4.2cqw;
+}
+
+.bel-affiche-balade .bel-visuel__cadre {
+  padding: 26cqw 7cqw 6.5cqw;
+}
+.bel-affiche-balade .bel-titre {
+  font-size: 15.4cqw;
+}
+.bel-affiche-balade .bel-titre--long {
+  font-size: 11.6cqw;
+}
+.bel-affiche-balade .bel-visuel__personnage {
+  height: 28cqw;
+  margin: auto 0;
+  /* Un titre plus long rapetisse le Personnage, il ne pousse pas la date hors de l'affiche. */
+  flex-shrink: 1;
+}
+.bel-affiche-balade .bel-visuel__logo {
+  top: 7cqw;
+  right: 7cqw;
+}
+.bel-affiche-balade .bel-visuel__infos {
+  margin-bottom: 3cqw;
+  font-size: 3.3cqw;
+}
+.bel-affiche-balade .bel-visuel__date {
+  margin-bottom: 1.4cqw;
+  font-size: 7cqw;
+}
+
+.bel-affiche-mois .bel-visuel__cadre {
+  padding: 9cqw 7cqw 6.5cqw;
+}
+.bel-affiche-mois .bel-titre {
+  font-size: 14cqw;
+}
+.bel-affiche-mois .bel-visuel__personnage {
+  height: 21cqw;
+  margin: 2cqw 0 0 38cqw;
+  flex: none;
+}
+.bel-mois {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  width: 100%;
+}
+.bel-mois li {
+  display: grid;
+  grid-template-columns: 15cqw 1fr;
+  align-items: center;
+}
+.bel-mois__jour {
+  color: var(--couleur-encre);
+  font: 700 10.4cqw / 1 var(--police-titre);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.02em;
+}
+.bel-affiche-mois .bel-mois__balade {
+  font-size: 4.5cqw;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.bel-mois .bel-visuel__infos {
+  font-size: 2.6cqw;
+}
+.bel-mois__lieu {
+  font-weight: 400;
+}
+.bel-visuel__bas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.bel-visuel__bas .bel-visuel__logo {
+  position: static;
+  height: 7cqw;
+}
+.bel-visuel__bas .bel-reserver__qr {
+  width: 16cqw;
+}
+
+/* Une publication, 1080 × 1350. Lue sur un téléphone de 390 px : 4,2cqw y font 16 px. */
+.bel-visuel--publication {
+  aspect-ratio: 1080 / 1350;
+}
+.bel-visuel--publication .bel-visuel__cadre {
+  padding: 8cqw 7cqw;
+}
+.bel-visuel--publication .bel-titre {
+  font-size: 15.5cqw;
+}
+.bel-visuel--publication .bel-visuel__personnage {
+  height: 27cqw;
+  margin: auto 0;
+}
+.bel-visuel--publication .bel-visuel__infos,
+.bel-visuel--story .bel-visuel__infos {
+  font-size: 4.3cqw;
+}
+.bel-visuel--publication .bel-visuel__date,
+.bel-visuel--story .bel-visuel__date {
+  margin-bottom: 1.6cqw;
+  font-size: 6.4cqw;
+}
+.bel-visuel--publication .bel-reserver,
+.bel-visuel--story .bel-reserver {
+  margin-top: 3cqw;
+  padding: 2cqw 3.4cqw;
+  font-size: 4.4cqw;
+}
+
+/* Une story, 1080 × 1920. Instagram et Facebook couvrent le haut et le bas : aucun texte n'y va. */
+.bel-visuel--story {
+  aspect-ratio: 1080 / 1920;
+}
+.bel-visuel--story .bel-visuel__cadre {
+  padding: 26cqw 8cqw 32cqw;
+}
+.bel-visuel--story .bel-titre {
+  margin-bottom: 5cqw;
+  font-size: 17cqw;
+}
+.bel-visuel--story .bel-visuel__personnage {
+  position: absolute;
+  bottom: 8cqw;
+  left: 6cqw;
+  height: 36cqw;
+}
+
+/* L'en-tête de la newsletter, 660 × 330 : la largeur d'un e-mail MailPoet. */
+.bel-visuel--en-tete {
+  aspect-ratio: 2 / 1;
+}
+.bel-visuel--en-tete .bel-visuel__cadre {
+  padding: 5cqw 3cqw 0;
+}
+.bel-visuel--en-tete .bel-titre {
+  font-size: 10cqw;
+}
+.bel-visuel--en-tete .bel-visuel__personnage {
+  position: absolute;
+  bottom: 1cqw;
+  left: 36cqw;
+  height: 19cqw;
+}

@@ -15,13 +15,16 @@
     "site": "node outils/bel.ts site"
   },
   "dependencies": {
+    "jsqr": "1.4.0",
     "lcms-wasm": "1.0.5",
     "lucide-static": "1.96.0",
     "marked": "18.4.2",
     "next": "16.5.3",
+    "pdf-lib": "1.17.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "sharp": "0.35.6"
+    "sharp": "0.35.6",
+    "uqr": "0.1.3"
   },
   "devDependencies": {
     "@types/node": "24.19.5",

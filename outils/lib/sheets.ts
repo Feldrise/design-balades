@@ -130,6 +130,9 @@ export interface Model {
   hauteur: number
   /** The height of a second window, 390 px wide, for a page also read on a phone. */
   telephone?: number
+  /** What `pnpm bel exporter` makes of it: its cut size in mm, or its picture in pixels. */
+  papier?: [number, number]
+  pixels?: [number, number]
 }
 
 export function readModels(): { models: Model[]; errors: string[] } {
