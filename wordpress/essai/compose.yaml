@@ -1,0 +1,43 @@
+# Un WordPress d'essai, sur cette machine seulement. Ses mots de passe ne protègent rien : la base n'est pas ouverte au dehors.
+name: bel-vitrine
+services:
+  base:
+    image: mariadb:11.8
+    environment:
+      MARIADB_DATABASE: vitrine
+      MARIADB_USER: vitrine
+      MARIADB_PASSWORD: essai
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes: [base:/var/lib/mysql]
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 3s
+      retries: 40
+  site:
+    image: wordpress:7.2.0-php8.3-apache
+    depends_on: { base: { condition: service_healthy } }
+    ports: ['127.0.0.1:${BEL_PORT:-8471}:80']
+    environment: &wordpress
+      WORDPRESS_DB_HOST: base
+      WORDPRESS_DB_USER: vitrine
+      WORDPRESS_DB_PASSWORD: essai
+      WORDPRESS_DB_NAME: vitrine
+    volumes:
+      - site:/var/www/html
+      - ../construit/balade-ecologique:/var/www/html/wp-content/plugins/balade-ecologique:ro
+  # La ligne de commande de WordPress : docker compose run --rm wp <commande>
+  wp:
+    image: wordpress:cli-php8.3
+    profiles: [outils]
+    user: '33:33'
+    depends_on: [site]
+    environment:
+      <<: *wordpress
+      HOME: /tmp
+    volumes:
+      - site:/var/www/html
+      - ../construit/balade-ecologique:/var/www/html/wp-content/plugins/balade-ecologique:ro
+      - .:/essai:ro
+volumes:
+  base:
+  site:

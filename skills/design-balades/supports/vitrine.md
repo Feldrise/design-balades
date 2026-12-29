@@ -11,6 +11,12 @@
 - [Le Bouton](../../../fiches/commun/bouton.md) : Le jaune cerné d'encre dit « à vous ». Un seul par écran.
 - [Les icônes](../../../fiches/commun/icones.md) : Lucide, au trait arrondi, peu nombreuses et presque toujours avec un mot.
 - [Les photos](../../../fiches/commun/photos.md) : Elles montrent le vivant tel qu'il est. De vraies photos, avec leur origine et l'accord des personnes.
+- [L'en-tête et le pied de page](../../../fiches/se-reperer/en-tete-et-pied.md) : Le haut dit où l'on est, le bas ferme la page. L'app et la vitrine ont les mêmes.
+- [Le champ](../../../fiches/se-reperer/champ.md) : Son nom au-dessus, une aide dessous. L'erreur prend la place de l'aide.
+- [Le message](../../../fiches/se-reperer/message.md) : Ce qui vient de se passer, puis quoi faire. Un cadre, une icône, des mots.
+- [La fiche d'un guide](../../../fiches/se-reperer/guide.md) : Un portrait, un nom entier, ce qu'il ou elle fait découvrir.
+- [Les avis](../../../fiches/se-reperer/avis.md) : De vrais mots, un prénom, une source. Rien d'autre.
+- [Les pages de la vitrine](../../../fiches/se-reperer/vitrine.md) : Le haut répond à l'app, puis des éléments tout faits qu'on remplit dans l'éditeur.
 
 ## Son Registre
 

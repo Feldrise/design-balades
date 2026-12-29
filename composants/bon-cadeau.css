@@ -1,0 +1,183 @@
+/* Fiche : fiches/se-reperer/bon-cadeau.md. Le bon se dessine à toute largeur : ses mesures suivent la sienne (cqw), pour que
+   l'aperçu de l'app et le PDF aient la même forme. Sur une A4, il fait 186 mm de large. */
+.bel-bon {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 27%;
+  overflow: hidden;
+  border-radius: 3.4%/5.2%;
+  background: var(--couleur-surface);
+  color: var(--couleur-encre);
+  line-height: 1.35;
+  text-align: left;
+}
+.bel-bon::after {
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--couleur-vert);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+.bel-bon p {
+  margin: 0;
+}
+.bel-bon__face {
+  --titre: 10.6cqw;
+  --pour: 3cqw;
+  --message: 2.5cqw;
+  --scene: 30cqw;
+  --texte: 42cqw;
+  display: flex;
+  flex-direction: column;
+  min-height: 60cqw;
+  padding: 4cqw 0 0 4.4cqw;
+}
+.bel-bon__logo {
+  width: 23cqw;
+  height: auto;
+}
+.bel-bon .bel-bon__titre {
+  margin: 1.6cqw 0;
+  color: var(--couleur-vert);
+  font: 700 var(--titre) / 1 var(--police-titre);
+}
+.bel-bon__pour,
+.bel-bon__message {
+  padding-right: 4cqw;
+  overflow-wrap: anywhere;
+}
+.bel-bon__pour {
+  font-size: var(--pour);
+}
+.bel-bon .bel-bon__message {
+  max-width: var(--texte);
+  margin-top: 1cqw;
+  font-size: var(--message);
+}
+/* Le code à gauche, la Scène à droite, posés sur le même bas. */
+.bel-bon__bas {
+  display: flex;
+  gap: 1.6cqw;
+  align-items: flex-end;
+  margin-top: auto;
+}
+.bel-bon__saisir {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding-bottom: 5cqw;
+  font-size: 2.3cqw;
+}
+.bel-bon__saisir span {
+  display: block;
+  margin-bottom: 0.6cqw;
+}
+.bel-bon__code {
+  display: inline-block;
+  padding: 1.1cqw 1.8cqw;
+  border: 2px solid var(--couleur-encre);
+  border-radius: 1.4cqw;
+  background: var(--couleur-jaune);
+  font-size: 2.7cqw;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.bel-bon__personnage {
+  flex: none;
+  width: auto;
+  height: calc(var(--scene) * 0.42);
+}
+/* Le vivant est coupé par la perforation ; il ne prend jamais de place au texte. */
+.bel-bon__vivant {
+  flex: none;
+  width: auto;
+  height: var(--scene);
+  margin-top: calc(-1 * var(--scene));
+  margin-right: -30cqw;
+  scale: -1 1;
+}
+.bel-bon__face {
+  overflow: hidden;
+}
+.bel-bon__souche {
+  display: flex;
+  flex-direction: column;
+  gap: 4cqw;
+  align-items: center;
+  justify-content: center;
+  padding: 3cqw;
+  border-left: 3px dashed var(--couleur-avertissement);
+  background: var(--couleur-ticket);
+  font-size: 2.2cqw;
+  text-align: center;
+}
+.bel-bon .bel-ovale {
+  min-width: 19cqw;
+  min-height: 12.5cqw;
+  padding: 1cqw 2cqw;
+  font-size: 5.6cqw;
+}
+/* Deux noms de 60 caractères et un message de 300 : le titre et la Scène cèdent leur place. */
+.bel-bon--long .bel-bon__face {
+  --titre: 6.4cqw;
+  --pour: 2.3cqw;
+  --message: 1.95cqw;
+  --scene: 15cqw;
+  --texte: none;
+}
+
+/* La page A4 : le bon à découper, puis le mode d'emploi. */
+.bel-bon-a4 {
+  margin: 0;
+  background: var(--couleur-surface);
+  font-size: 11pt;
+}
+.bel-bon-a4 main {
+  display: flex;
+  flex-direction: column;
+  width: 210mm;
+  height: 296.9mm;
+  padding: 12mm;
+}
+.bel-bon-a4__nom {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bel-bon-a4__decoupe {
+  margin: 6mm 0 8mm;
+  padding-top: 2mm;
+  border-top: 1px dashed var(--couleur-texte-second);
+  color: var(--couleur-texte-second);
+  font-size: 9pt;
+}
+.bel-bon-a4 h2 {
+  font-size: 24pt;
+}
+.bel-bon-a4__mode {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8mm;
+  margin: 6mm 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.bel-bon-a4__mode img {
+  display: block;
+  width: auto;
+  height: 46mm;
+}
+.bel-bon-a4__mode h3 {
+  margin: 4mm 0 1mm;
+  font: 700 14pt/1.15 var(--police-titre);
+}
+.bel-bon-a4__mode p,
+.bel-bon-a4__solde {
+  margin: 0;
+}

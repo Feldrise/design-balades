@@ -65,7 +65,8 @@ const measured = (page: Page) =>
     for (const element of document.querySelectorAll<HTMLElement>('a[href], button, input, summary')) {
       // A link inside a sentence has the height of its line, which WCAG allows.
       if (element.closest('[inert]') || getComputedStyle(element).display === 'inline' || !element.checkVisibility()) continue
-      const { width, height } = element.getBoundingClientRect()
+      // The whole sentence of a checkbox answers to the finger.
+      const { width, height } = (element.closest('label') ?? element).getBoundingClientRect()
       if (width < 43.5 || height < 43.5) errors.push(`zone à toucher de ${Math.round(width)} × ${Math.round(height)} px : ${element.textContent?.trim().slice(0, 40) || element.tagName}`)
     }
     return errors
@@ -84,6 +85,11 @@ async function judge(context: BrowserContext, origin: string, { address, screens
   page.on('response', async (response) => {
     bytes += Number((await response.body().catch(() => Buffer.alloc(0))).length)
     if (response.status() >= 400) errors.push(`fichier absent, ${new URL(response.url()).pathname}`)
+  })
+  // A page without its styles is judged wrong everywhere: say why. Containers that start on this machine can cut a request.
+  page.on('requestfailed', (request) => {
+    const reason = request.failure()?.errorText ?? ''
+    if (reason !== 'net::ERR_ABORTED') errors.push(`fichier non reçu, à relancer (${reason})`)
   })
   page.on('pageerror', (error) => errors.push(`erreur JavaScript, ${error.message}`))
   const onScreens = new Map<string, string[]>()

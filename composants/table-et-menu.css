@@ -1,0 +1,242 @@
+/* Fiche : fiches/se-reperer/table-et-menu.md. L'espace guide : un menu vert, une table dense, rien d'autre. */
+.bel-espace-guide {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 100vh;
+  margin: 0;
+  background: var(--couleur-fond);
+  font-size: var(--texte-16);
+}
+.bel-espace-guide main {
+  container-type: inline-size;
+  min-width: 0;
+  padding: var(--espace-24) var(--espace-32) var(--espace-48);
+}
+.bel-espace-guide h1.bel-titre {
+  font-size: var(--texte-35);
+}
+.bel-espace-guide h2 {
+  margin: 0;
+  font-size: var(--texte-17);
+}
+.bel-espace-guide p,
+.bel-espace-guide dl,
+.bel-espace-guide dd {
+  margin: 0;
+}
+.bel-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  width: 13.5rem;
+  padding: var(--espace-16) var(--espace-12);
+  background: var(--couleur-vert);
+  color: var(--couleur-surface);
+}
+.bel-menu__logo {
+  margin-bottom: var(--espace-16);
+  padding: var(--espace-12);
+  border-radius: var(--coin-bouton);
+  background: var(--couleur-surface);
+  line-height: 0;
+}
+.bel-menu__logo img {
+  max-width: 100%;
+  height: auto;
+}
+.bel-menu a {
+  display: flex;
+  gap: var(--espace-12);
+  align-items: center;
+  min-height: var(--page-cible);
+  padding: var(--espace-4) var(--espace-12);
+  border-radius: var(--coin-bouton);
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.bel-menu a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.bel-menu a[aria-current="page"] {
+  background: var(--couleur-surface);
+  color: var(--couleur-vert);
+}
+.bel-menu a:focus-visible {
+  outline-color: var(--couleur-surface);
+  outline-offset: 2px;
+}
+.bel-menu__fin {
+  margin-top: auto;
+}
+/* Des chiffres en une ligne de texte, sans encadré. */
+.bel-chiffres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espace-24);
+}
+.bel-chiffres b {
+  font-size: var(--texte-20);
+  font-weight: 900;
+}
+.bel-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: var(--coin-bloc);
+  background: var(--couleur-surface);
+  font-size: var(--texte-14);
+  line-height: 1.4;
+  text-align: left;
+}
+.bel-table caption {
+  padding-bottom: var(--espace-8);
+  font-size: var(--texte-17);
+  font-weight: 700;
+  text-align: left;
+}
+.bel-table th,
+.bel-table td {
+  padding: var(--espace-8) var(--espace-12);
+  vertical-align: middle;
+}
+.bel-table thead th {
+  color: var(--couleur-texte-second);
+  font-size: var(--texte-13);
+}
+.bel-table tbody tr > * {
+  border-top: 1px solid var(--couleur-filet);
+}
+.bel-table tbody th {
+  font-weight: 700;
+}
+.bel-table small {
+  display: block;
+  color: var(--couleur-texte-second);
+  font-size: var(--texte-13);
+  font-weight: 400;
+}
+.bel-table th a {
+  display: flex;
+  align-items: center;
+  min-height: var(--page-cible);
+  color: inherit;
+  text-underline-offset: 4px;
+}
+/* Hors d'un bloc blanc, un choix prend le fond blanc. */
+.bel-espace-guide .bel-choix button:not([aria-pressed="true"]) {
+  background-color: var(--couleur-surface);
+}
+.bel-table__nombre {
+  text-align: right;
+}
+/* Un groupe : « Cette semaine », « Liste d'attente ». */
+.bel-table .bel-table__groupe th {
+  background: var(--couleur-fond);
+  color: var(--couleur-texte-second);
+  font-size: var(--texte-13);
+}
+/* Le statut qu'un geste peut changer. */
+.bel-table button.bel-statut {
+  min-height: var(--page-cible);
+  margin: calc(-1 * var(--espace-4)) 0 calc(-1 * var(--espace-4)) calc(-1 * var(--espace-8) - 2px);
+  padding: 0 var(--espace-8);
+  border: 2px solid transparent;
+  border-radius: var(--coin-vignette);
+  background: none;
+  background-clip: padding-box;
+  font: 700 var(--texte-14) / 1.2 var(--police-texte);
+  cursor: pointer;
+}
+.bel-table button.bel-statut--a-vous {
+  border-color: var(--couleur-encre);
+  background-color: var(--couleur-jaune);
+}
+
+@media (max-width: 50rem) {
+  .bel-espace-guide {
+    display: flex;
+    flex-direction: column;
+  }
+  .bel-espace-guide main {
+    flex: 1;
+  }
+  .bel-espace-guide main {
+    padding: var(--espace-16) var(--espace-16) var(--espace-64);
+  }
+  .bel-espace-guide h1.bel-titre {
+    font-size: var(--texte-26);
+  }
+  /* Le menu passe en bas, sous le pouce. */
+  .bel-menu {
+    position: sticky;
+    z-index: 1;
+    bottom: 0;
+    order: 1;
+    flex-direction: row;
+    width: auto;
+    padding: var(--espace-4);
+  }
+  .bel-menu .bel-menu__logo,
+  .bel-menu .bel-menu__fin {
+    display: none;
+  }
+  .bel-menu a {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 0;
+    justify-content: center;
+    min-width: 0;
+    padding: var(--espace-8) var(--espace-4);
+    font-size: var(--texte-14);
+    line-height: 1.2;
+    text-align: center;
+  }
+}
+
+/* La table se replie selon sa place, donc aussi avec un texte agrandi. */
+@container (max-width: 40rem) {
+  .bel-table .bel-table__nombre {
+    text-align: left;
+  }
+  /* Chaque rangée devient un petit bloc : rien à faire défiler de côté. */
+  .bel-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .bel-table,
+  .bel-table caption,
+  .bel-table tbody {
+    display: block;
+  }
+  .bel-table caption {
+    background: var(--couleur-fond);
+  }
+  .bel-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--espace-16);
+    align-items: center;
+    padding: var(--espace-8) var(--espace-12);
+    border-top: 1px solid var(--couleur-filet);
+  }
+  .bel-table .bel-table__groupe {
+    background: var(--couleur-fond);
+  }
+  .bel-table tbody tr > * {
+    padding: var(--espace-4) 0;
+    border: 0;
+  }
+  .bel-table tbody th {
+    flex: 1 1 calc(100% - 4rem);
+  }
+  .bel-table td[data-titre]::before {
+    color: var(--couleur-texte-second);
+    content: attr(data-titre) " ";
+  }
+}

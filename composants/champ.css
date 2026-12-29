@@ -1,0 +1,83 @@
+/* Fiche : fiches/se-reperer/champ.md. Le nom, le champ, puis l'aide ou l'erreur. */
+.bel-champ {
+  display: grid;
+  gap: var(--espace-4);
+  align-content: start;
+  min-width: 0;
+}
+.bel-champ label {
+  font-weight: 700;
+}
+.bel-champ input,
+.bel-champ select,
+.bel-champ textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: var(--espace-8) var(--espace-16);
+  border: 2px solid var(--couleur-texte-second);
+  border-radius: var(--coin-bouton);
+  background: var(--couleur-surface);
+  color: var(--couleur-encre);
+  font: 400 var(--texte-17) / 1.4 var(--police-texte);
+}
+.bel-champ ::placeholder {
+  color: var(--couleur-texte-second);
+  opacity: 1;
+}
+.bel-champ__aide {
+  margin: 0;
+  color: var(--couleur-texte-second);
+  font-size: var(--texte-16);
+}
+.bel-champ__erreur {
+  display: flex;
+  gap: var(--espace-8);
+  align-items: flex-start;
+  margin: 0;
+  color: var(--couleur-erreur);
+  font-size: var(--texte-16);
+  font-weight: 700;
+}
+.bel-champ :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--couleur-erreur);
+}
+.bel-champ :is(input, select, textarea):disabled {
+  border-style: dashed;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte-second);
+}
+/* Avec une icône devant : la recherche. */
+.bel-champ__recherche {
+  position: relative;
+}
+.bel-champ__recherche .bel-icone {
+  position: absolute;
+  top: 50%;
+  left: var(--espace-16);
+  color: var(--couleur-texte-second);
+  translate: 0 -50%;
+}
+.bel-champ__recherche input {
+  padding-left: calc(var(--espace-24) + 1.5rem);
+}
+.bel-champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--espace-16);
+}
+.bel-coche {
+  display: flex;
+  gap: var(--espace-12);
+  align-items: center;
+  min-width: var(--page-cible);
+  min-height: var(--page-cible);
+  cursor: pointer;
+}
+.bel-coche input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--couleur-vert);
+}

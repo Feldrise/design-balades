@@ -1,0 +1,166 @@
+/* Fiche : fiches/se-reperer/en-tete-et-pied.md */
+.bel-entete {
+  background: var(--couleur-surface);
+}
+.bel-entete__ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8) var(--espace-32);
+  align-items: center;
+  min-height: 80px;
+  padding-block: var(--espace-12);
+}
+.bel-entete__logo {
+  display: block;
+  line-height: 0;
+}
+.bel-entete__logo img {
+  width: auto;
+  height: 48px;
+}
+.bel-entete__liens {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0 var(--espace-24);
+}
+.bel-entete a:not(.bel-bouton, .bel-entete__logo) {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--page-cible);
+  min-height: var(--page-cible);
+  color: var(--couleur-encre);
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 8px;
+}
+.bel-entete a:not(.bel-bouton, .bel-entete__logo):hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.bel-entete a[aria-current="page"]:not(.bel-bouton) {
+  color: var(--couleur-vert);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+.bel-entete a.bel-entete__discret:not(.bel-bouton) {
+  color: var(--couleur-texte-second);
+  font-size: var(--texte-16);
+  font-weight: 400;
+}
+/* Le menu d'un téléphone. */
+.bel-entete__menu {
+  display: none;
+}
+.bel-entete__menu summary {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--coin-bouton);
+  font-size: var(--texte-20);
+  list-style: none;
+  cursor: pointer;
+}
+.bel-entete__menu summary::-webkit-details-marker {
+  display: none;
+}
+.bel-entete__menu .bel-icone--fermer,
+.bel-entete__menu[open] .bel-icone--ouvrir {
+  display: none;
+}
+.bel-entete__menu[open] .bel-icone--fermer {
+  display: inline-block;
+}
+.bel-entete__panneau {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  left: 0;
+  display: grid;
+  gap: var(--espace-8);
+  justify-items: start;
+  padding: var(--espace-16) var(--espace-16) var(--espace-32);
+  background: var(--couleur-surface);
+}
+.bel-entete__panneau a:not(.bel-bouton, .bel-entete__discret) {
+  font-size: var(--texte-26);
+}
+.bel-entete__panneau .bel-bouton {
+  margin-block: var(--espace-16);
+}
+
+@media (max-width: 50rem) {
+  .bel-entete__ligne {
+    justify-content: space-between;
+    min-height: 64px;
+    padding-block: var(--espace-8);
+  }
+  .bel-entete__logo {
+    padding-block: 2px;
+  }
+  .bel-entete__logo img {
+    height: 40px;
+  }
+  .bel-entete__liens,
+  .bel-entete__ligne > .bel-entete__discret,
+  .bel-entete__ligne > .bel-bouton {
+    display: none !important;
+  }
+  .bel-entete__menu {
+    display: block;
+  }
+}
+
+.bel-pied {
+  background: var(--couleur-vert);
+  color: var(--couleur-surface);
+}
+.bel-pied__colonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--espace-32) var(--espace-48);
+  padding-block: var(--espace-48) var(--espace-24);
+}
+.bel-pied .bel-titre {
+  margin-bottom: var(--espace-8);
+  color: inherit;
+  font-size: var(--texte-26);
+}
+.bel-pied h3 {
+  margin: 0 0 var(--espace-8);
+  font-size: var(--texte-17);
+}
+.bel-pied a:not(.bel-bouton) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--page-cible);
+  color: inherit;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-underline-offset: 4px;
+}
+.bel-pied a:hover {
+  text-decoration-thickness: 2px;
+}
+.bel-pied :focus-visible {
+  outline-color: var(--couleur-surface);
+}
+.bel-pied__inscription {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-12);
+  align-items: flex-end;
+  margin-top: var(--espace-16);
+}
+.bel-pied__inscription .bel-champ {
+  flex: 1 1 12rem;
+}
+.bel-pied__bas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espace-24);
+  align-items: center;
+  padding-bottom: var(--espace-24);
+  font-size: var(--texte-16);
+}

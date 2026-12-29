@@ -9,6 +9,8 @@
 - [La Scène](../../../fiches/commun/scene.md) : Un petit Personnage face au vivant, grand et en couleur. Notre Signature principale.
 - [Le Ticket](../../../fiches/commun/ticket.md) : La date, le lieu et le prix de ce qui se réserve, avec une souche à détacher.
 - [L'ovale du prix](../../../fiches/commun/ovale-du-prix.md) : Le rappel de l'ovale du logo, réservé au prix, une fois par page.
+- [Les étapes](../../../fiches/se-reperer/etapes.md) : Ce qui se passe, et quand. Une étape faite porte une coche ; le jaune n'arrive que si c'est à vous.
+- [Le bon cadeau](../../../fiches/se-reperer/bon-cadeau.md) : Une page A4 : un bon à découper, qui montre, et un mode d'emploi, qui aide à se repérer.
 
 ## Son Registre
 

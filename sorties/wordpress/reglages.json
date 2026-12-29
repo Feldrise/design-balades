@@ -79,21 +79,16 @@
       "fontFamilies": [
         {
           "slug": "police-titre",
-          "name": "Les titres, en gras",
+          "name": "Zilla Slab",
           "fontFamily": "\"Zilla Slab\", Rockwell, Georgia, serif"
         },
         {
           "slug": "police-texte",
-          "name": "Tout le reste, et les titres des e-mails et de la newsletter",
+          "name": "Lato",
           "fontFamily": "Lato, Arial, sans-serif"
         }
       ],
       "fontSizes": [
-        {
-          "slug": "texte-13",
-          "name": "Les tables de l'espace guide, seulement",
-          "size": "0.8125rem"
-        },
         {
           "slug": "texte-14",
           "name": "Une mention",

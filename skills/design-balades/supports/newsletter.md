@@ -10,6 +10,8 @@
 - [Le Bouton](../../../fiches/commun/bouton.md) : Le jaune cerné d'encre dit « à vous ». Un seul par écran.
 - [Les photos](../../../fiches/commun/photos.md) : Elles montrent le vivant tel qu'il est. De vraies photos, avec leur origine et l'accord des personnes.
 - [L'en-tête de newsletter](../../../fiches/montrer/en-tete-newsletter.md) : Une Scène et le mois, dans une seule image.
+- [L'en-tête et le pied de page](../../../fiches/se-reperer/en-tete-et-pied.md) : Le haut dit où l'on est, le bas ferme la page. L'app et la vitrine ont les mêmes.
+- [La ligne de programme](../../../fiches/se-reperer/ligne-de-programme.md) : Une balade par rangée : la date à gauche, le prix à droite. Toute la rangée se touche.
 - [La newsletter](../../../fiches/se-reperer/newsletter.md) : La prochaine balade en grand, les suivantes en liste, et une raison d'ouvrir même sans réserver.
 
 ## Son Registre

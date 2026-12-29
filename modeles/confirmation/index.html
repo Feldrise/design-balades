@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C'est réservé</title>
+<link rel="stylesheet" href="../../sorties/css/valeurs.css">
+<link rel="stylesheet" href="../../composants/base.css">
+<link rel="stylesheet" href="../../composants/page.css">
+<link rel="stylesheet" href="../../composants/en-tete-et-pied.css">
+<link rel="stylesheet" href="../../composants/bouton.css">
+<link rel="stylesheet" href="../../composants/icones.css">
+<link rel="stylesheet" href="../../composants/champ.css">
+<link rel="stylesheet" href="../../composants/scene.css">
+<link rel="stylesheet" href="../../composants/ticket.css">
+<link rel="stylesheet" href="../../composants/etapes.css">
+</head>
+<body class="bel bel-page">
+<!-- morceau: app-entete, ici: Mes réservations -->
+<a class="bel-evitement" href="#contenu">Aller au contenu</a>
+<header class="bel-entete">
+  <div class="bel-largeur bel-entete__ligne">
+    <a class="bel-entete__logo" href="../../modeles/accueil/index.html"><img src="../../assets/logo/logo.webp" alt="Balade EcoLogique, accueil" width="164" height="48"></a>
+    <nav class="bel-entete__liens" aria-label="Menu principal"><a href="../../modeles/programme/index.html">Balades</a><a href="../../modeles/mes-reservations/index.html" aria-current="page">Mes réservations</a></nav>
+    <a class="bel-entete__discret" href="../../modeles/espace-guide/index.html">Vous êtes guide&nbsp;?</a>
+    <a class="bel-bouton bel-bouton--second" href="../../modeles/offrir/index.html">Offrir un bon cadeau</a>
+    <details class="bel-entete__menu">
+      <summary aria-label="Menu"><span class="bel-icone bel-icone--ouvrir" style="--icone: url(../../assets/icones/menu.svg)"></span><span class="bel-icone bel-icone--fermer" style="--icone: url(../../assets/icones/x.svg)"></span></summary>
+      <nav class="bel-entete__panneau" aria-label="Menu"><a href="../../modeles/accueil/index.html">Accueil</a><a href="../../modeles/programme/index.html">Balades</a><a href="../../modeles/mes-reservations/index.html" aria-current="page">Mes réservations</a><a class="bel-bouton bel-bouton--second" href="../../modeles/offrir/index.html">Offrir un bon cadeau</a><a class="bel-entete__discret" href="../../modeles/espace-guide/index.html">Vous êtes guide&nbsp;?</a><a class="bel-entete__discret" href="#">Se connecter</a><a class="bel-entete__discret" href="mailto:contact@baladeecologique.com">Nous écrire</a></nav>
+    </details>
+  </div>
+</header>
+<!-- /morceau -->
+<main id="contenu" tabindex="-1">
+<div class="bel-largeur">
+  <div class="bel-ouverture">
+    <div class="bel-ouverture__texte">
+      <h1 class="bel-titre">C'est réservé, à samedi 23&nbsp;!</h1>
+      <p class="bel-chapeau">Un récapitulatif part à claire@example.com. Pensez à regarder vos courriers indésirables.</p>
+    </div>
+    <div class="bel-scene" style="--vivant: 270px"><img class="bel-scene__personnage" src="../../assets/personnages/loupe.svg" alt=""><img class="bel-scene__vivant" src="../../assets/photos/chanterelle.webp" alt=""></div>
+  </div>
+  <div class="bel-colonnes">
+    <div class="bel-colonnes__contenu bel-pile">
+      <section class="bel-bloc bel-pile">
+        <h2 class="bel-titre">La suite</h2>
+        <ol class="bel-etapes">
+          <li class="bel-etapes__faite"><p><span class="bel-invisible">Fait&nbsp;: </span>Aujourd'hui</p><p>Vous réservez, sans rien payer.</p></li>
+          <li><p>Du 20 janvier au 23 janvier à 2h</p><p>Vous confirmez qui vient. Le paiement s'ouvre et reste possible même après la balade. On vous prévient par e-mail.</p></li>
+          <li><p>Samedi 23 janvier à 14h</p><p>Rendez-vous&nbsp;: parking des Juteauderies, avec Vera.</p></li>
+        </ol>
+      </section>
+      <p class="bel-actions"><a class="bel-bouton bel-bouton--second" href="../mes-reservations/index.html">Voir ma réservation</a><a class="bel-lien bel-lien--seul" href="../programme/index.html">Retour au programme</a></p>
+      <p class="bel-aide">Vous la retrouverez dans «&nbsp;Mes réservations&nbsp;», en vous connectant avec cet e-mail.</p>
+    </div>
+    <aside class="bel-colonnes__cote bel-colonnes__cote--avant" aria-label="Votre réservation">
+      <div class="bel-ticket">
+        <div class="bel-ticket__haut">
+          <h2 class="bel-ticket__date">Samedi<br>23 janvier, 14h</h2>
+          <p><b>Initiation à la cueillette des champignons</b></p>
+          <p>Parking des Juteauderies, avec Vera Lorenzetti</p>
+        </div>
+        <div class="bel-ticket__souche">
+          <p class="bel-ticket__ligne"><span>Claire Exemple, adulte</span><b>30 €</b></p>
+          <p class="bel-ticket__ligne"><span>Tom Exemple, étudiant</span><b>20 €</b></p>
+          <p class="bel-ticket__ligne"><b>Total estimé</b><b>50 €</b></p>
+          <p class="bel-mention" style="margin-top: var(--espace-8)">Réservation n°&nbsp;128</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+</main>
+<!-- morceau: app-pied -->
+<footer class="bel-pied">
+  <div class="bel-largeur">
+    <div class="bel-pied__colonnes">
+      <div>
+        <h2 class="bel-titre">Recevez la newsletter qui annonce les balades</h2>
+        <p>Les nouvelles balades dès leur publication. Désinscription en un clic.</p>
+        <form class="bel-pied__inscription" onsubmit="return false">
+          <div class="bel-champ"><label for="newsletter">Votre e-mail</label><input id="newsletter" type="email" autocomplete="email"></div>
+          <button class="bel-bouton bel-bouton--second" type="submit">M'inscrire</button>
+        </form>
+      </div>
+      <div>
+        <h3>Pour les groupes</h3>
+        <p>École, entreprise, centre de loisirs&nbsp;: balades, ateliers et conférences sur devis.</p>
+        <a href="mailto:contact@baladeecologique.com">contact@baladeecologique.com</a>
+      </div>
+      <div>
+        <h3>Balade EcoLogique</h3>
+        <ul>
+          <li><a href="../../modeles/programme/index.html">Les balades</a></li>
+          <li><a href="../../modeles/offrir/index.html">Offrir un bon cadeau</a></li>
+          <li><a href="#">Solde d'un bon cadeau</a></li>
+          <li><a href="../../modeles/mes-reservations/index.html">Mes réservations</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bel-pied__bas"><span>© 2027 Balade EcoLogique</span><a href="#">Instagram</a><a href="#">Se connecter</a></div>
+  </div>
+</footer>
+<!-- /morceau -->
+</body>
+</html>

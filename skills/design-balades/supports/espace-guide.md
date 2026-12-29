@@ -7,6 +7,12 @@
 - [Le logo](../../../fiches/commun/logo.md) : Le seul endroit où vivent l'ovale illustré et le lettrage au pinceau. On le pose, on n'y touche pas.
 - [Le Bouton](../../../fiches/commun/bouton.md) : Le jaune cerné d'encre dit « à vous ». Un seul par écran.
 - [Les icônes](../../../fiches/commun/icones.md) : Lucide, au trait arrondi, peu nombreuses et presque toujours avec un mot.
+- [Les filtres](../../../fiches/se-reperer/filtres.md) : Trois questions : où, quand, avec qui. On touche, la liste change tout de suite.
+- [Le champ](../../../fiches/se-reperer/champ.md) : Son nom au-dessus, une aide dessous. L'erreur prend la place de l'aide.
+- [Le message](../../../fiches/se-reperer/message.md) : Ce qui vient de se passer, puis quoi faire. Un cadre, une icône, des mots.
+- [L'état vide](../../../fiches/se-reperer/etat-vide.md) : Rien à montrer, mais toujours quelque chose à faire. Une petite Scène, une phrase, une suite.
+- [Le statut](../../../fiches/se-reperer/statut.md) : Un mot, toujours. La couleur aide, et le jaune ne marque que ce qui attend un geste.
+- [La table et le menu de l'espace guide](../../../fiches/se-reperer/table-et-menu.md) : Le vert dit où l'on est, la table dit l'essentiel, le jaune dit ce qui attend.
 
 ## Son Registre
 

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace guide : une balade et ses réservations</title>
+<link rel="stylesheet" href="../../sorties/css/valeurs.css">
+<link rel="stylesheet" href="../../composants/base.css">
+<link rel="stylesheet" href="../../composants/page.css">
+<link rel="stylesheet" href="../../composants/icones.css">
+<link rel="stylesheet" href="../../composants/bouton.css">
+<link rel="stylesheet" href="../../composants/statut.css">
+<link rel="stylesheet" href="../../composants/champ.css">
+<link rel="stylesheet" href="../../composants/table-et-menu.css">
+<link rel="stylesheet" href="../../composants/filtres.css">
+</head>
+<body class="bel bel-espace-guide">
+<!-- morceau: guide-menu, ici: Balades -->
+<nav class="bel-menu" aria-label="Espace guide">
+  <span class="bel-menu__logo"><img src="../../assets/logo/logo.webp" alt="Balade EcoLogique" width="164" height="48"></span>
+  <a href="../../modeles/espace-guide-balades/index.html" aria-current="page"><span class="bel-icone" style="--icone: url(../../assets/icones/trees.svg)"></span>Balades</a>
+  <a href="../../modeles/espace-guide-reservations/index.html"><span class="bel-icone" style="--icone: url(../../assets/icones/clipboard-list.svg)"></span>Réservations</a>
+  <a href="#"><span class="bel-icone" style="--icone: url(../../assets/icones/users.svg)"></span>Guides</a>
+  <a href="#"><span class="bel-icone" style="--icone: url(../../assets/icones/gift.svg)"></span>Bons cadeaux</a>
+  <a class="bel-menu__fin" href="../../modeles/accueil/index.html"><span class="bel-icone" style="--icone: url(../../assets/icones/external-link.svg)"></span>Voir le site public</a>
+</nav>
+<!-- /morceau -->
+<main id="contenu" tabindex="-1">
+<div class="bel-pile bel-pile--serree">
+  <a class="bel-lien bel-lien--seul bel-retour" href="../espace-guide-balades/index.html"><span class="bel-icone" style="--icone: url(../../assets/icones/arrow-left.svg)"></span>Balades</a>
+  <h1 class="bel-titre">Initiation à la cueillette des champignons</h1>
+  <p>Samedi 23 janvier, 14h, <a class="bel-lien" href="#">parking des Juteauderies</a></p>
+  <p class="bel-chiffres"><span><b>6/12</b> places prises</span><span><b>0/6</b> présents</span><span><b>2</b> confirmées</span><span><b>1</b> à confirmer</span><span><b>1</b> annulée</span></p>
+</div>
+<div class="bel-colonnes" style="column-gap: var(--espace-24); margin-top: var(--espace-16)">
+  <div class="bel-colonnes__contenu bel-pile bel-pile--serree">
+    <div class="bel-champ"><label for="qui">Rechercher un nom ou un e-mail</label><span class="bel-champ__recherche"><input id="qui" type="search"><span class="bel-icone" style="--icone: url(../../assets/icones/search.svg)"></span></span></div>
+    <table class="bel-table">
+      <caption>Réservations</caption>
+      <thead><tr><th scope="col">Personne qui réserve</th><th scope="col">Participants</th><th scope="col">Statut</th><th scope="col" class="bel-table__nombre">Paiement</th></tr></thead>
+      <tbody>
+<tr class="bel-table__groupe"><th colspan="4" scope="colgroup">Attendues, 3</th></tr><tr><th scope="row">Nadia Modèle<small>nadia@example.com</small></th><td data-titre="Participants :">Nadia Modèle, Hugo Modèle</td><td><button type="button" class="bel-statut bel-statut--bon" aria-label="Confirmée, changer le statut">Confirmée</button></td><td class="bel-table__nombre">Payé 50 €</td></tr>
+<tr><th scope="row">Inès Fictive<small>ines@example.com</small></th><td data-titre="Participants :">Inès Fictive, Paul Fictif</td><td><button type="button" class="bel-statut bel-statut--bon" aria-label="Confirmée, changer le statut">Confirmée</button></td><td class="bel-table__nombre">50 €</td></tr>
+<tr><th scope="row">Claire Exemple<small>claire@example.com</small></th><td data-titre="Participants :">Claire Exemple, Tom Exemple</td><td><button type="button" class="bel-statut bel-statut--a-vous" aria-label="À confirmer, changer le statut">À confirmer</button></td><td class="bel-table__nombre">50 €</td></tr>
+<tr class="bel-table__groupe"><th colspan="4" scope="colgroup">Liste d'attente, 1</th></tr><tr><th scope="row">Lucie Démo<small>lucie@example.com</small></th><td data-titre="Participants :">Lucie Démo, Marc Démo, Anna Test</td><td><button type="button" class="bel-statut" aria-label="Liste d'attente, changer le statut">Liste d'attente</button></td><td class="bel-table__nombre">80 €</td></tr>
+<tr class="bel-table__groupe"><th colspan="4" scope="colgroup">Annulées, 1</th></tr><tr><th scope="row">Louis Test<small>louis@example.com</small></th><td data-titre="Participants :">Louis Test</td><td><button type="button" class="bel-statut bel-statut--fini" aria-label="Annulée, changer le statut">Annulée</button></td><td class="bel-table__nombre"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="bel-colonnes__cote bel-bloc bel-pile bel-pile--serree" style="flex-basis: 21rem" aria-label="La balade">
+    <h2>La balade</h2>
+    <p class="bel-actions" style="column-gap: var(--espace-8)"><a class="bel-bouton bel-bouton--vert" href="#">Modifier</a><button class="bel-bouton bel-bouton--second" type="button">Dupliquer</button></p>
+    <dl class="bel-pile bel-pile--serree">
+      <div><dt class="bel-mention">Guide</dt><dd>Vera Lorenzetti</dd></div>
+      <div><dt class="bel-mention">Durée</dt><dd>2h30, facile</dd></div>
+      <div><dt class="bel-mention">Capacité</dt><dd>12 places</dd></div>
+      <div><dt class="bel-mention">Tarifs</dt><dd>Adulte 30 €, enfant ou étudiant 20 €</dd></div>
+      <div><dt class="bel-mention">État</dt><dd><span class="bel-statut bel-statut--bon">Publiée</span></dd></div>
+    </dl>
+    <p style="border-top: 1px solid var(--couleur-filet); padding-top: var(--espace-8)"><button class="bel-lien bel-lien--seul" type="button" style="border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--couleur-erreur); text-decoration: underline; cursor: pointer">Annuler la balade</button></p>
+  </aside>
+</div>
+</main>
+</body>
+</html>
