@@ -60,6 +60,25 @@ test('une zone à toucher trop petite est refusée, un lien dans sa phrase et un
   assert.doesNotMatch(output, /px : (notre adresse|Case haute|Lien étendu)/)
 })
 
+test('une date ou un prix en texte courant sous 7:1 est refusé ; l’ovale, un choix et la date d’un article sont admis', () => {
+  const design = new Repository({ forSite: true })
+  addPoster(design)
+  design.replace('modeles/essai/index.html', '</head>', '<link rel="stylesheet" href="../../composants/base.css"><style>.vert { color: var(--couleur-vert) }</style></head>')
+  design.replace(
+    'modeles/essai/index.html',
+    '</h1>',
+    `</h1><p class="vert">Aussi samedi 6 février</p><p class="vert">Dès 1er mars</p><p class="vert">Adulte 30&nbsp;€</p><p class="vert bel-pratique">Parking des Juteauderies</p>
+    <p class="vert">Une balade</p><p>Dimanche 7 février, 20 €</p><p class="vert" style="font-size: 24px">Lundi 8 février</p>
+    <p class="vert">Écrit <time>le 12 janvier 2027</time></p><p class="vert bel-ovale">40 €</p><button class="vert" type="button" aria-pressed="false" style="min-width: 48px; min-height: 48px">50 €</button>`,
+  )
+  assert.equal(design.run('generer').code, 0)
+
+  const { code, output } = design.run('verifier', '--controles', 'site', '--pages', 'modeles/essai')
+  assert.equal(code, 1, output)
+  for (const text of ['Aussi samedi 6 février', 'Dès 1er mars', 'Adulte 30 €', 'Parking des Juteauderies']) assert.match(output, new RegExp(`info pratique « ${text} » : contraste de 6,53, il en faut 7`), output)
+  assert.equal(output.match(/info pratique/g)?.length, 4, output)
+})
+
 test('sur un téléphone, un texte à 200 % coupé, un menu qu’Échap ne ferme pas et un ordre du clavier inversé sont refusés', () => {
   const design = new Repository({ forSite: true })
   addPoster(design)

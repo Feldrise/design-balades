@@ -24,7 +24,7 @@ Un filet fin sépare les rangées, dans un seul bloc blanc.
 
 ## Variantes et états
 
-- **Plusieurs dates** : « Aussi samedi 6 février », avec un lien par date, sous l'heure. Au-delà de trois, « et 4 autres dates ».
+- **Plusieurs dates** : « Aussi samedi 6 février », avec un lien par date, à l'encre souligné de vert, sous l'heure. Au-delà de trois, « et 4 autres dates ».
 - **Plus que 3 places** : écrit en ocre, à partir de trois places et moins.
 - **Complet, liste d'attente** : écrit en rouge. La rangée s'ouvre quand même.
 - **Au survol**, le titre se souligne.

@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { type Browser, type BrowserContext, chromium, type Page } from 'playwright'
+import { contrast, hexOf, isLarge, ratioText, thresholdOf } from '../lib/contrast.ts'
 import type { Control } from '../lib/controls.ts'
 import { filesIn, read } from '../lib/repo.ts'
 import { fileOf, serve } from '../lib/server.ts'
@@ -142,6 +143,43 @@ const cut = (page: Page) =>
     return errors
   }, WRONG)
 
+/** A date, an hour or a price written in words. A place cannot be told from other words: only one marked `bel-pratique` is judged. */
+const PRACTICAL = String.raw`\b\d{1,2}(er)?\s(janv|févr|mars|avril|mai|juin|juil|août|sept|oct|nov|déc)|\b\d{1,2}\s?h(\s?\d\d)?\b|\d\s?€`
+/** The oval, whose price is written again in ink; a choice to press, which is no text; the day an article was published. */
+const NOT_PRACTICAL = `.bel-ovale, [aria-pressed], time, ${WRONG}`
+
+/** The practical information that is not dark enough: axe only knows the threshold of ordinary text. */
+async function tooPale(page: Page): Promise<string[]> {
+  const written = await page.evaluate(
+    ([practical, not]) => {
+      const pattern = new RegExp(practical, 'i')
+      const nodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+      const found: { text: string; color: string; background: string; size: number; bold: boolean }[] = []
+      while (nodes.nextNode()) {
+        const element = nodes.currentNode.parentElement
+        const text = nodes.currentNode.nodeValue?.replace(/\s+/g, ' ').trim() ?? ''
+        if (!element || !text || !(pattern.test(text) || element.closest('.bel-pratique')) || element.closest(`script, style, ${not}`) || !element.checkVisibility()) continue
+        let background = 'rgb(255, 255, 255)'
+        for (let at: Element | null = element; at; at = at.parentElement) {
+          const color = getComputedStyle(at).backgroundColor
+          if (color === 'rgba(0, 0, 0, 0)') continue
+          background = color
+          break
+        }
+        const style = getComputedStyle(element)
+        found.push({ text, color: style.color, background, size: Number.parseFloat(style.fontSize), bold: Number(style.fontWeight) >= 700 })
+      }
+      return found
+    },
+    [PRACTICAL, NOT_PRACTICAL] as const,
+  )
+  return written.flatMap(({ text, color, background, size, bold }) => {
+    const ratio = contrast(hexOf(color), hexOf(background))
+    const needed = thresholdOf({ large: isLarge(size, bold), practical: true })
+    return ratio < needed ? [`info pratique « ${text.slice(0, 40)} » : contraste de ${ratioText(ratio)}, il en faut ${String(needed).replace('.', ',')}`] : []
+  })
+}
+
 /** In the header, the keyboard goes as the eye reads: line by line, from left to right. */
 const readingOrder = (page: Page) =>
   page.evaluate(() => {
@@ -198,7 +236,7 @@ async function judge(context: BrowserContext, origin: string, { address, screens
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
     // At the end of the page, where a bar that sticks to the bottom hides nothing: axe takes what it covers for a small target.
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
-    for (const error of new Set([...(await violations(page)), ...(await measured(page)), ...(await readingOrder(page)), ...(await menuCloses(page))])) onScreens.set(error, [...(onScreens.get(error) ?? []), name])
+    for (const error of new Set([...(await violations(page)), ...(await measured(page)), ...(await tooPale(page)), ...(await readingOrder(page)), ...(await menuCloses(page))])) onScreens.set(error, [...(onScreens.get(error) ?? []), name])
   }
   // Text twice as large, as a browser setting gives it, on every screen: a phone is where the room runs out.
   await page.addStyleTag({ content: 'html { font-size: 200% !important }' })

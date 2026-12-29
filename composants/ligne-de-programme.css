@@ -65,7 +65,7 @@
 .bel-programme p {
   margin: 0;
 }
-/* « Aussi le 6 février » : d'autres liens, au-dessus de celui de la rangée. */
+/* « Aussi le 6 février » : d'autres liens, au-dessus de celui de la rangée. Une date reste à l'encre ; le trait vert dit le lien. */
 .bel-programme__aussi {
   color: var(--couleur-texte-second);
   font-size: var(--texte-16);
@@ -76,8 +76,10 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--page-cible);
-  color: var(--couleur-vert);
+  color: var(--couleur-encre);
   font-weight: 700;
+  text-decoration-color: var(--couleur-vert);
+  text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 .bel-programme__prix {

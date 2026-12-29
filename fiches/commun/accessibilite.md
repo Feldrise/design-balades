@@ -18,6 +18,7 @@ Le jaune sur l'ovale ne convient qu'en grands caractères. C'est pourquoi le pri
 ## À l'écran
 
 - **Au clavier** : tout s'atteint avec la touche Tab, dans l'ordre de lecture. Un contour d'encre montre où l'on est.
+- **Dates, lieux et prix** : à l'encre, même dans un lien. Seul le trait du lien reste vert. La vérification refuse une date, une heure ou un prix trop pâle. Elle ne reconnaît pas un lieu : le relire, ou le marquer `bel-pratique`. La date de parution d'un article s'écrit dans un `<time>` : ce n'est pas une info pratique.
 - **À 200 %** : agrandir le texte ne coupe rien et ne cache rien.
 - **Sans la couleur** : « Complet » s'écrit, il ne se devine pas à un rouge.
 - **Sans mouvement** : si la personne le demande à son appareil, rien ne bouge.

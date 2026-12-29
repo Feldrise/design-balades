@@ -127,6 +127,12 @@
 .bel-lien:hover {
   text-decoration-thickness: 2px;
 }
+/* Un lien sur une date, un lieu ou un prix : à l'encre, pour tenir 7:1 ; le trait vert dit le lien. */
+.bel-lien--pratique {
+  color: var(--couleur-encre);
+  text-decoration-color: var(--couleur-vert);
+  text-decoration-thickness: 2px;
+}
 /* Un lien seul sur sa ligne se touche facilement. */
 .bel-lien--seul {
   display: inline-flex;
