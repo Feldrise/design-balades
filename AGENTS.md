@@ -4,7 +4,7 @@ Ce dépôt porte le design system de Balade EcoLogique : valeurs, Fiches, Modèl
 
 **Pour produire quelque chose** (écran, e-mail, affiche, texte), charger le skill [`design-balades`](skills/design-balades/SKILL.md). La suite de ce fichier sert à **faire évoluer le design system**.
 
-**Ce dépôt est public** : rien de `gestion-balades` ni aucune donnée de participant n'y entre, issues comprises.
+**Ce dépôt est public** : rien de `gestion-balades` ni aucune donnée de participant n'y entre, avis publiés et issues compris. Les trois guides (Val Fortina, Vera Lorenzetti, Valentin Legendre) y sont nommés : ce ne sont pas des participants.
 
 ## Références
 

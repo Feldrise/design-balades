@@ -62,4 +62,4 @@ On ne sait ni ce qui manque, ni quoi faire.
 
 ## Rien d'inventé
 
-Ni avis, ni chiffre, ni nombre de places inventé. Un avis cite sa source : « Stefania P., avis Google ». « Plus que 3 places » s'écrit seulement s'il en reste trois.
+Ni avis, ni chiffre, ni nombre de places inventé. Un avis cite sa source : « [Prénom et initiale], avis Google ». « Plus que 3 places » s'écrit seulement s'il en reste trois.

@@ -13,7 +13,7 @@ Entendre quelqu'un qui est venu. Un avis précis vaut mieux qu'une note.
 
 ## De quoi c'est fait
 
-La citation entre guillemets français, puis le prénom, l'initiale du nom et la source : « Stefania P., avis Google ». Pas de carte, pas de grand guillemet en décor.
+La citation entre guillemets français, puis le prénom, l'initiale du nom et la source : « [Prénom et initiale], avis Google ». Pas de carte, pas de grand guillemet en décor.
 
 ## Variantes et états
 
@@ -31,7 +31,7 @@ On peut raccourcir un avis à une phrase entière, sans en changer le sens. Une 
 
 - **Rien d'inventé** (Bloquant) : ni avis, ni note, ni nombre de clients. La source est toujours écrite.
 - On ne corrige pas les mots de la personne.
-- Un Modèle reprend un avis déjà publié, ou n'en montre pas.
+- **Aucun vrai avis dans ce dépôt**, qui est public : les exemples et les Modèles gardent un texte entre crochets, « Exemple à remplacer ». Une production le remplace par un avis déjà publié, ou n'en montre pas.
 
 ## À faire et à éviter
 
