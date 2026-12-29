@@ -8,6 +8,8 @@ export interface Context {
   base?: string
   /** The tests named by the person. */
   tests: string[]
+  /** The pages of the site to visit, all of them when empty: `commun/bouton`. */
+  pages: string[]
   /** For a check of a Support. */
   checkout?: Checkout
 }

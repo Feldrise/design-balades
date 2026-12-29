@@ -14,8 +14,9 @@ const env = () => ({ ...process.env, GIT_DIR: undefined, GIT_WORK_TREE: undefine
 export class Folder {
   readonly path: string
   /** Removed after the test that made it, or at the very end when several tests start from it. */
-  constructor(name: string, { shared = false } = {}) {
-    this.path = mkdtempSync(join(tmpdir(), `bel-${name}-`))
+  constructor(name: string, { shared = false, inside = tmpdir() } = {}) {
+    mkdirSync(inside, { recursive: true })
+    this.path = mkdtempSync(join(inside, `bel-${name}-`))
     const remove = () => rmSync(this.path, { recursive: true, force: true })
     if (shared) process.once('exit', remove)
     else after(remove)
@@ -69,8 +70,9 @@ function modelRepository(): Folder {
 }
 
 export class Repository extends Folder {
-  constructor() {
-    super('design')
+  /** `forSite`: under this repository, as the site only reads packages that are under its root. */
+  constructor({ forSite = false } = {}) {
+    super('design', forSite ? { inside: join(ROOT, '.essais') } : {})
     execFileSync('cp', ['-a', `${modelRepository().path}/.`, this.path])
   }
   /** `pnpm <command>`, in this copy. */

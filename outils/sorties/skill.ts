@@ -20,11 +20,14 @@ const families = (rules: Rule[]) => [...new Set(rules.map((rule) => rule.family)
 const blocking = (rules: Rule[]) =>
   ['', '## Bloquant', ...families(rules.filter((rule) => rule.level === 'Bloquant')).flatMap(({ family, rules }) => ['', `### ${family}`, '', ...rules.map((rule) => `- ${rule.text}`)]), ''].join('\n')
 
-/** Each rule on one line, with only what the reviewer does to judge it. */
+/** The links of a rule are written from the folder of its Fiche. */
+const unlinked = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+
+/** Each rule on one line: what the reviewer does to judge it, or the rule itself when it says no more. */
 function checklist(rules: Rule[]): string {
   const line = (rule: Rule) => {
     const check = /_Vérifier : (.+)_$/.exec(rule.text)?.[1]
-    return `- [ ] **${rule.name}**${check ? ` ${check.charAt(0).toUpperCase()}${check.slice(1)}` : ''}`
+    return `- [ ] ${check ? `**${rule.name}** ${check.charAt(0).toUpperCase()}${check.slice(1)}` : unlinked(rule.text)}`
   }
   const level = (name: Rule['level'], title: string) => ['', `**${title}**`, '', ...rules.filter((rule) => rule.level === name).map(line)]
   return [...level('Bloquant', 'Bloquant : un seul écart suffit pour « à corriger »'), ...level('Conseil', 'Conseil : un écart se signale, sauf si sa raison est écrite'), ''].join('\n')

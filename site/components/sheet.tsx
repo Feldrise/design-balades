@@ -64,7 +64,7 @@ function Judged({ sheet, name, value, caption }: { sheet: Sheet; name: keyof typ
   return (
     <figure className={`jugement jugement--${name}`}>
       {/* A wrong example is a picture of a mistake: nobody has to walk through it. */}
-      <div className="exemple" inert aria-hidden={wrong || undefined}>
+      <div className="exemple" inert={wrong} aria-hidden={wrong || undefined}>
         <Html content={exampleHtml(sheet, value)} />
       </div>
       <figcaption>

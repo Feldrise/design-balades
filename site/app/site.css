@@ -25,7 +25,8 @@ main:focus {
   margin-inline: auto;
   padding-inline: var(--espace-24);
 }
-a {
+/* A link drawn as an element keeps the colour of the element. */
+a:where(:not([class*="bel-"])) {
   color: var(--couleur-vert);
   text-underline-offset: 3px;
 }
@@ -717,7 +718,14 @@ h2.bel-titre {
 }
 .modele figcaption {
   display: grid;
-  padding-top: var(--espace-12);
+  justify-items: start;
+  padding-top: var(--espace-4);
+}
+.modele figcaption a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
 }
 
 @media (max-width: 56rem) {

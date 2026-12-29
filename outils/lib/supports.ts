@@ -34,6 +34,8 @@ export interface Support {
   }
   /** What to weigh, compared to a `seuil` of the values. Shown, never blocking. */
   weights?(path: string): { label: string; bytes: number; limit: string }[]
+  /** Why something could not be weighed, if so. */
+  unweighed?(path: string): string | undefined
 }
 
 export interface Checkout {

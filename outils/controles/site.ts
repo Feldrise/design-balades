@@ -86,6 +86,7 @@ async function judge(context: BrowserContext, origin: string, { address, screens
     if (response.status() >= 400) errors.push(`fichier absent, ${new URL(response.url()).pathname}`)
   })
   page.on('pageerror', (error) => errors.push(`erreur JavaScript, ${error.message}`))
+  const onScreens = new Map<string, string[]>()
   for (const [index, { name, ...size }] of screens.entries()) {
     await page.setViewportSize(size)
     if (index === 0) {
@@ -93,9 +94,10 @@ async function judge(context: BrowserContext, origin: string, { address, screens
       await page.addScriptTag({ content: read('node_modules/axe-core/axe.min.js') })
     }
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
-    const found = [...(await violations(page)), ...(await measured(page))]
-    errors.push(...found.map((error) => `${error} (${name})`))
+    for (const error of new Set([...(await violations(page)), ...(await measured(page))])) onScreens.set(error, [...(onScreens.get(error) ?? []), name])
   }
+  // The screen is only told when it matters.
+  for (const [error, names] of onScreens) errors.push(names.length === screens.length ? error : `${error} (${names.join(', ')})`)
   // Text twice as large, as a browser setting gives it, on the last and largest screen.
   await page.addStyleTag({ content: 'html { font-size: 200% !important }' })
   const wider = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
@@ -156,7 +158,7 @@ export const control: Control = {
   of: 'dépôt',
   fullOnly: true,
   heavy: true,
-  async run() {
+  async run({ pages: wanted }) {
     await build()
     const pages = filesIn('site/out')
       .map((path) => path.slice('site/out/'.length))
@@ -167,7 +169,9 @@ export const control: Control = {
     const browser = await chromium.launch()
     try {
       const models = new Map(readModels().models.map((model) => [model.path, model]))
-      const visits = pages.map((page): Visit => {
+      const visited = pages.filter((page) => wanted.length === 0 || wanted.includes(page.replace(/\/index\.html$/, '')))
+      if (visited.length < wanted.length) errors.push(`page inconnue parmi ${wanted.join(', ')}`)
+      const visits = visited.map((page): Visit => {
         const model = models.get(page)
         const own = model && { name: 'Modèle', width: model.largeur, height: model.hauteur }
         return { address: `${base}/${page.replace(/index\.html$/, '')}`, screens: own ? [...(model.telephone ? SCREENS.slice(0, 1) : []), own] : SCREENS }
@@ -190,7 +194,7 @@ export const control: Control = {
       return {
         errors,
         notes: [
-          `${pages.length} pages, sur un téléphone et sur un grand écran`,
+          `${visited.length} pages visitées sur ${pages.length}, sur un téléphone et sur un grand écran`,
           `les plus lourdes, sans compression : ${heaviest.map(([address, bytes]) => `${address} ${Math.round(bytes / 1000)} Ko`).join(', ')}${limit?.type === 'number' ? ` (seuil d’une page web : ${limit.value} Ko)` : ''}`,
         ],
       }

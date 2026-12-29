@@ -1,6 +1,6 @@
 ---
 titre: Les couleurs
-resume: Leurs rôles, leurs contrastes, et ce qu'elles deviennent sur le papier.
+resume: Leurs rôles, et ce qu'elles deviennent sur le papier.
 type: texte
 ordre: 4
 ---
@@ -8,6 +8,8 @@ ordre: 4
 Chaque couleur a un rôle. On la choisit pour ce qu'elle veut dire, pas parce qu'elle va bien.
 
 <!-- valeurs: couleur -->
+
+Les paires qui se lisent bien ensemble sont dans la Fiche [L'accessibilité](../commun/accessibilite.md).
 
 ## Le jaune veut dire « à vous »
 

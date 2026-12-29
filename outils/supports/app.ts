@@ -45,6 +45,7 @@ export const support: Support = {
       return files.length > 0 ? run(files) : []
     },
   },
+  unweighed: (path) => (existsSync(join(path, 'build/web')) ? undefined : 'première visite non mesurée : construire d’abord l’app web'),
   weights: (path) => [
     ...firstVisit(path),
     ...filesIn('assets/images', path).map((file) => ({ label: file, bytes: statSync(join(path, file)).size, limit: 'photo' })),

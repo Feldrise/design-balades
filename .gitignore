@@ -1,4 +1,5 @@
 node_modules/
+/.essais/
 /site/.next/
 /site/out/
 /site/public/

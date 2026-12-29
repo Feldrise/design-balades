@@ -48,23 +48,23 @@ Des chemins, jamais un résumé :
 
 **Conseil : un écart se signale, sauf si sa raison est écrite**
 
-- [ ] **Un seul bouton jaune**
-- [ ] **Pas de dégradé ni de halo.**
-- [ ] **Pas de surtitre**
-- [ ] **Pas de mot coloré**
-- [ ] **Pas d'icône dans une pastille**
+- [ ] **Un seul bouton jaune** par écran.
+- [ ] **Pas de dégradé ni de halo.** La seule ombre est celle du bouton jaune.
+- [ ] **Pas de surtitre** en capitales espacées au-dessus d'un titre.
+- [ ] **Pas de mot coloré** au milieu d'un titre.
+- [ ] **Pas d'icône dans une pastille** colorée, ni d'émoji à la place d'une icône.
 - [ ] **Pas de carte dans une carte.**
-- [ ] **Pas de flèche collée**
-- [ ] **Pas de barre colorée**
-- [ ] **Pas de fondu**
+- [ ] **Pas de flèche collée** à un libellé.
+- [ ] **Pas de barre colorée** sur le côté d'un encart.
+- [ ] **Pas de fondu** à l'apparition de chaque bloc.
 - [ ] **Le vert et les feuilles qui remplissent.**
-- [ ] **La forêt sans personne ni sujet**
-- [ ] **Le kraft, l'aquarelle et l'écriture manuscrite**
-- [ ] **Les mots tout faits**
-- [ ] **Le ton coupable**
+- [ ] **La forêt sans personne ni sujet**, et la planète dans les mains.
+- [ ] **Le kraft, l'aquarelle et l'écriture manuscrite** qui veulent dire « nature ».
+- [ ] **Les mots tout faits** : « reconnectez-vous », « ressourcez-vous », « magie », « parenthèse », « écoresponsable ».
+- [ ] **Le ton coupable** ou catastrophé.
 - [ ] **Le Personnage qui ne regarde rien.**
-- [ ] **Les seuils de poids et d'encre**
-- [ ] **Une Loupe**
+- [ ] **Les seuils de poids et d'encre** de la Fiche La sobriété, en chiffres.
+- [ ] **Une Loupe** au plus par Support, et une affiche sur cinq.
 
 <!-- liste:fin -->
 

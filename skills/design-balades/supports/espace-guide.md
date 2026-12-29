@@ -20,7 +20,7 @@ Une affiche, une publication ou un panneau suivent Montrer. Un écran, un e-mail
 - [Notre personnalité et nos principes](../../../fiches/identite/personnalite.md) : Curieux, contrasté, sobre. Trois mots et trois principes, qui départagent deux propositions.
 - [Les quatre Signatures](../../../fiches/identite/signatures.md) : Les quatre traits qui nous font reconnaître même quand le logo est caché.
 - [Une marque, deux Registres](../../../fiches/identite/registres.md) : Montrer arrête le regard, Se repérer aide à trouver et à faire. Les deux partagent tout, sauf la mise en page.
-- [Les couleurs](../../../fiches/identite/couleurs.md) : Leurs rôles, leurs contrastes, et ce qu'elles deviennent sur le papier.
+- [Les couleurs](../../../fiches/identite/couleurs.md) : Leurs rôles, et ce qu'elles deviennent sur le papier.
 - [Polices et mesures](../../../fiches/identite/polices-et-mesures.md) : Deux polices, huit tailles de texte, huit espaces, trois arrondis, et le mouvement.
 - [La place d'un guide et d'un partenaire](../../../fiches/identite/guide-et-partenaire.md) : Où vont un nom, un portrait et un logo à côté de la marque.
 - [La sobriété, en chiffres](../../../fiches/identite/sobriete.md) : Les poids et l'encre à ne pas dépasser, et comment les mesurer.

@@ -12,7 +12,8 @@ copies, puis lance ses tests.
   --complet     toutes les suites, le site construit, l’accessibilité dans un navigateur
   --tests       les tests à lancer en plus : « valeurs » ici, « test/a_test.dart » dans l’app, « pkg/x » dans l’API
   --base        le commit ou la branche d’où partent les changements (défaut : la branche principale)
-  --controles   ces contrôles seulement`
+  --controles   ces contrôles seulement
+  --pages       pour le contrôle « site », ces pages seulement : « commun/bouton,montrer/affiche-balade »`
 
 const list = (text: string | undefined) => (text ?? '').split(',').filter(Boolean)
 
@@ -51,6 +52,7 @@ export const command: CommandLine = {
         tests: { type: 'string' },
         base: { type: 'string' },
         controles: { type: 'string' },
+        pages: { type: 'string' },
         aide: { type: 'boolean', default: false },
       },
     })
@@ -66,7 +68,7 @@ export const command: CommandLine = {
     if (unknown.length > 0) throw new Refusal(`Contrôle inconnu : ${unknown.join(', ')}. Connus : ${controls.map((control) => control.name).join(', ')}.`)
 
     const checkouts = await Promise.all(positionals.map(recognise))
-    const context: Context = { full: values.complet, base: values.base, tests: list(values.tests) }
+    const context: Context = { full: values.complet, base: values.base, tests: list(values.tests), pages: list(values.pages) }
     const chosen = controls.filter((control) => (wanted.length > 0 ? wanted.includes(control.name) : context.full || !control.fullOnly))
     const tasks = chosen.flatMap((control): Task[] => {
       const heavy = control.heavy ?? false
