@@ -26,7 +26,7 @@ Chaque pose est un fichier, dans `assets/personnages/`, avec sa petite fiche à 
 | Pose | Quand |
 |---|---|
 | `loupe` | Un petit sujet, [Le grand regard](../montrer/principes.md) où elle est géante, une confirmation, un [Paysage](../se-reperer/paysage.md) sans photo |
-| `dos` | Un grand sujet, au loin, ou les mots de La phrase |
+| `dos` | Un grand sujet, au loin, les mots de La phrase, ou le titre d'une balade sans photo, en haut de sa page |
 | `assis` | Posé sur un titre ou un bloc |
 | `couche` | Posé sur le haut d'une liste |
 

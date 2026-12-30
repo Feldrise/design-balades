@@ -25,7 +25,7 @@ Un sujet net, à sa place dans son milieu, à la lumière du jour quand c'est po
 | **En grand** | Dans [La photo entière](../montrer/principes.md), jusqu'aux bords |
 | **Portrait** | Un guide, dans l'app, la newsletter ou une publication |
 
-Si la photo d'une balade manque ou ne se charge pas, son [Paysage](../se-reperer/paysage.md) montre un Personnage à la place. Ailleurs, le bloc garde sa place, sur le fond clair, avec le titre lisible.
+Si la photo d'une balade manque ou ne se charge pas, son [Paysage](../se-reperer/paysage.md) montre un Personnage à la place. Sur la page d'une balade sans photo, le Personnage de la Colline montre le titre, de dos, au lieu de regarder la photo. Ailleurs, le bloc garde sa place, sur le fond clair, avec le titre lisible.
 
 ## Accessibilité
 
