@@ -61,7 +61,7 @@ export function readValues(): { values: Value[]; errors: string[] } {
       if (type === 'color') {
         const hex = String(token.$value).toUpperCase()
         if (!/^#[0-9A-F]{6}$/.test(hex)) {
-          errors.push(`${common.name} : « ${token.$value} » n’est pas une couleur du type #0B6D14.`)
+          errors.push(`${common.name} : « ${token.$value} » n’est pas une couleur du type #0E4B33.`)
           continue
         }
         if (!extension.usage || !extension.eviter || !extension.contraste)

@@ -46,7 +46,7 @@ L'éditeur ne propose que nos couleurs, nos polices et nos tailles. Ce qu'on voi
 
 ## Règles
 
-- **Un seul bouton jaune** par écran.
+- **Le moins de boutons jaunes possible** : un seul par écran suffit le plus souvent.
 - Une Scène par page, en haut. Pas dans un article.
 - Une photo de champignon ou de plante renvoie vers un guide (Bloquant).
 - 1 Mo au plus par page.

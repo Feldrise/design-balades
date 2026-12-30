@@ -86,7 +86,9 @@ export function Values({ family }: { family: string }) {
 }
 
 export function Contrasts() {
-  const pairs = VALUES.flatMap((value) => (value.contrastes ?? []).map((pair) => ({ value, pair, background: valueNamed(pair.sur) })))
+  // Background by background: the question is what can be written on it.
+  const place = (name: string) => VALUES.findIndex((value) => value.nom === name)
+  const pairs = VALUES.flatMap((value) => (value.contrastes ?? []).map((pair) => ({ value, pair, background: valueNamed(pair.sur) }))).sort((a, b) => place(a.pair.sur) - place(b.pair.sur))
   return (
     <ul className="contrastes" data-pagefind-weight="0.3">
       {pairs.map(({ value, pair, background }) => (

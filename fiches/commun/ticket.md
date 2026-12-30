@@ -13,6 +13,8 @@ Il range les informations pratiques d'une réservation, toujours dans le même o
 
 ## De quoi c'est fait
 
+Un aplat vanille, en deux parties :
+
 1. **Le haut** : la date d'abord, en titre, puis l'heure, le lieu et le guide.
 2. **La perforation** : un trait en pointillé et deux encoches.
 3. **La souche** : les tarifs, le total et l'action.
@@ -36,7 +38,7 @@ Il range les informations pratiques d'une réservation, toujours dans le même o
 
 ## Règles
 
-- **Seulement pour ce qui se réserve.** Une rangée du programme n'est pas un Ticket, un encart d'aide non plus.
+- **Seulement pour ce qui se réserve.** Un [Paysage](../se-reperer/paysage.md) n'est pas un Ticket, un encart d'aide non plus.
 - L'[ovale du prix](ovale-du-prix.md) y a sa place, une fois, et le prix est répété à l'encre (Bloquant).
 - Aucun Ticket dans l'espace guide.
 - Un Ticket ne contient pas d'autre bloc.

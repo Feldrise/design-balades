@@ -109,7 +109,7 @@
   justify-content: center;
   padding: 3cqw;
   border-left: 3px dashed var(--couleur-avertissement);
-  background: var(--couleur-ticket);
+  background: var(--couleur-vanille);
   font-size: 2.2cqw;
   text-align: center;
 }

@@ -6,7 +6,7 @@
   min-height: 68px;
   padding: var(--espace-8) var(--espace-16);
   border-radius: 50%;
-  background: var(--couleur-ovale);
+  background: var(--couleur-vert);
   color: var(--couleur-jaune);
   font: 900 var(--texte-26) / 1 var(--police-texte);
   text-align: center;

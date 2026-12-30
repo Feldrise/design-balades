@@ -1,6 +1,6 @@
 ---
 titre: Le Bouton
-resume: Le jaune cerné d'encre dit « à vous ». Un seul par écran.
+resume: Le jaune cerné d'encre dit « à vous ». Le moins possible, chacun pour un vrai geste.
 type: element
 ordre: 7
 ---
@@ -21,7 +21,7 @@ Il déclenche une action. Le jaune montre celle qu'on attend de la personne : r�
 
 | Variante | Pour |
 |---|---|
-| **Jaune** | L'action principale, une seule par écran |
+| **Jaune** | L'action principale |
 | **Blanc à contour vert** | Les autres actions, dont « Offrir un bon cadeau » et « Réserver » dans un en-tête |
 | **Vert** | L'action principale de l'espace guide, où le jaune montre ce qui attend |
 
@@ -45,7 +45,8 @@ Dans un e-mail, le bouton est une cellule de tableau, avec son contour d'encre e
 ## Règles
 
 - **Le jaune, pour « à vous »** (Bloquant). Il ne sert ni à décorer, ni à fermer une fenêtre.
-- Un seul bouton jaune par écran.
+- Le moins de boutons jaunes possible, le plus souvent un seul par écran. Dans la newsletter, chaque balade peut avoir le sien.
+- **Toujours son contour d'encre** : sans lui, le jaune se perd sur la menthe et sur la vanille.
 - Un verbe précis. Jamais « Valider » ni « En savoir plus » seuls.
 - Pas de flèche collée au libellé.
 

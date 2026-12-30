@@ -24,6 +24,16 @@ test('le skill mène chaque Support à ses seules Fiches', () => {
   assert.doesNotMatch(mail, /fiches\/commun\/icones\.md/)
 })
 
+test('à l’accueil et au programme, chaque balade se lit dans l’ordre : quand, quoi, où et avec qui, combien', () => {
+  const design = new Repository()
+  for (const name of ['accueil', 'programme']) {
+    const page = design.read(`modeles/${name}/index.html`)
+    const walks = [...(/<ul class="bel-paysages">([^]*?)<\/ul>/.exec(page)?.[1] ?? '').matchAll(/<li[^>]*>([^]*?)<\/li>/g)].map((match) => (match[1] ?? '').replace(/<[^>]+>/g, ' ').replaceAll('&nbsp;', ' ').replace(/\s+/g, ' ').trim())
+    assert.ok(walks.length >= 4, name)
+    for (const walk of walks) assert.match(walk, /^\S+ \d+ \S+ \d+h(\d\d)? dure \d+h(\d\d)? .+ [Aa]vec .+ dès \d+ € (\d+ places|Plus que \d places?|Complet, liste d'attente)$/, name)
+  }
+})
+
 test('un Modèle qui écrit une couleur à lui, appelle un fichier absent ou charge un site extérieur est refusé', () => {
   const design = new Repository()
   addPoster(design)

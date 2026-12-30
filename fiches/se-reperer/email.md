@@ -65,7 +65,7 @@ L'en-tête (1) et le pied (7) sont **écrits une seule fois** pour les six e-mai
 - **Titres en Lato ou Arial, en gras.** Pas de Zilla Slab : une messagerie ne la charge pas.
 - **Tableaux et styles sur chaque élément**, valeurs en dur. Ni variable, ni feuille de style, ni image de fond.
 - Tout texte écrit par une personne s'affiche tel quel : l'API l'échappe.
-- Pas d'encart à barre latérale, d'émoji d'alerte, de menthe ni de « balade écologique ».
+- Pas d'encart à barre latérale, d'émoji d'alerte ni de « balade écologique ».
 - L'objet dit le fait et la date : « C'est réservé, à samedi 23 janvier ».
 - 250 Ko au plus, images comprises.
 - Ni pixel de suivi, ni image chargée d'un autre site.

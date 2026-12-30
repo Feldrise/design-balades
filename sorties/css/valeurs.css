@@ -5,28 +5,24 @@
  */
 
 :root {
+  /* Menthe */
+  --couleur-menthe: #5BBA84;
+  /* Vanille */
+  --couleur-vanille: #F7DFA8;
   /* Vert */
-  --couleur-vert: #0B6D14;
+  --couleur-vert: #0E4B33;
   /* Encre */
-  --couleur-encre: #1C2A1E;
+  --couleur-encre: #0A1F14;
   /* Texte second */
   --couleur-texte-second: #4C5A4F;
   /* Jaune, « à vous » */
   --couleur-jaune: #FFCB00;
-  /* Ovale du prix, en aplat */
-  --couleur-ovale: #0C7D16;
-  /* Ticket */
-  --couleur-ticket: #FFF3C4;
   /* Fond de page */
-  --couleur-fond: #EFF4EC;
+  --couleur-fond: #EDF6F0;
   /* Surface */
   --couleur-surface: #FFFFFF;
   /* Filet */
-  --couleur-filet: #D9E2D7;
-  /* Rose, petites surfaces */
-  --couleur-rose: #FFBAB6;
-  /* Bleu, petites surfaces */
-  --couleur-bleu: #37DBFF;
+  --couleur-filet: #D3E3D8;
   /* Erreur, complet */
   --couleur-erreur: #B3000C;
   /* Avertissement */

@@ -51,7 +51,7 @@ Sur un téléphone, la date passe au-dessus de sa balade.
 
 ## Règles
 
-- **Un seul bouton jaune**, pour la prochaine balade. Le second est blanc à contour vert.
+- **Le moins de boutons jaunes possible**, et chacun pour réserver une balade. Ici, un seul, pour la prochaine ; le second est blanc à contour vert.
 - **Lato, sinon Arial**, titres compris. Zilla Slab ne vit que dans l'image d'en-tête.
 - **500 Ko au plus**, images comprises (Conseil).
 - **Un sujet qui se mange renvoie vers un guide** (Bloquant).
@@ -63,4 +63,4 @@ Sur un téléphone, la date passe au-dessus de sa balade.
 On sait ce qui vient, et quoi faire.
 
 <!-- a-eviter: un-bouton-partout -->
-Trois jaunes de suite : plus rien ne ressort, et le prix a disparu.
+Des boutons partout, et le prix a disparu : on ne sait plus ce qu'on réserve.

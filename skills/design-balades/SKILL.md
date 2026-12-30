@@ -75,8 +75,7 @@ Une règle **Bloquante** n'a pas d'exception. On s'écarte d'un **Conseil** en d
 - **Logo intact.** Ni redessiné, ni recoloré, ni déformé, ni découpé. _Vérifier : comparer avec le fichier de référence._
 - **Notre nom.** « Balade EcoLogique », avec ses deux majuscules. _Vérifier : chercher « écologique » dans les textes._
 - **Nos valeurs seulement.** Aucune couleur, police ou taille hors du fichier de valeurs. Les affiches règlent leurs tailles dans leurs Modèles. _Vérifier : la commande de vérification._
-- **Le jaune, pour « à vous ».** Il ne sert qu'à ce qui attend un geste : réserver, offrir, payer, confirmer. _Vérifier : pointer chaque jaune et dire quel geste il attend._
-- **Rose et bleu.** Jamais en texte sur un fond clair. _Vérifier : la commande de vérification et l'œil._
+- **Le jaune, pour « à vous ».** Il ne sert qu'à ce qui attend un geste : réserver, offrir, payer, confirmer. Il est toujours cerné d'encre. _Vérifier : pointer chaque jaune, dire quel geste il attend et voir son contour._
 
 <!-- bloquantes:fin -->
 

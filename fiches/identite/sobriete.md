@@ -5,7 +5,7 @@ type: texte
 ordre: 7
 ---
 
-Peu de choses, et chacune a une raison : cela vaut aussi pour ce qu'on ne voit pas. Un e-mail léger s'ouvre depuis un sentier. Une affiche blanche demande peu d'encre.
+Peu de choses, et chacune a une raison : cela vaut aussi pour ce qu'on ne voit pas. Un e-mail léger s'ouvre depuis un sentier. Être sobre, c'est tenir **une seule idée par image**, pas laisser du blanc.
 
 <!-- valeurs: seuil -->
 
@@ -15,5 +15,5 @@ Ce sont des **Conseils**. On peut les dépasser en disant pourquoi, mais on les 
 
 - **Une photo** : la réduire à la taille où elle s'affiche, puis l'enregistrer en WebP. Garder l'original à part, en pleine taille.
 - **Un e-mail** : une seule petite image, et tout ce qui compte écrit en texte.
-- **Une affiche** : un fond blanc. La Loupe, toute verte, demande environ trois fois plus d'encre.
+- **Une affiche** : la couleur demande de l'encre, et l'export dit combien. Une affiche toute en couleur s'imprime en petite série, et sert surtout aux écrans.
 - **Un panneau** : pas de date, pour qu'il resserve.

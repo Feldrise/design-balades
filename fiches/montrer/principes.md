@@ -1,6 +1,6 @@
 ---
 titre: Montrer, en bref
-resume: Une idée par image, un fond blanc, le vivant qui entre par les bords et quelqu'un qui le regarde.
+resume: Une seule idée par image, un grand aplat de couleur, le vivant qui entre par les bords et quelqu'un qui le regarde.
 type: texte
 ordre: 1
 ---
@@ -9,12 +9,14 @@ Montrer arrête le regard : une affiche, une publication, une story, un panneau,
 
 ## Le modèle courant
 
-1. **Un fond blanc.**
+1. **Un grand aplat de couleur** : la menthe, la vanille ou le vert, souvent fermé par une [Colline](../commun/colline.md). Le blanc reste permis, il n'est plus la règle.
 2. **Le vivant, détouré, entre par les bords.** Il peut être coupé.
 3. **Un [Personnage](../commun/personnages.md) le regarde** ou le montre, posé dans la composition.
-4. **Un grand titre vert**, en Zilla Slab.
+4. **Un grand titre**, en Zilla Slab : vert ou à l'encre sur un fond clair, à l'encre sur la menthe, blanc ou vanille sur le vert.
 5. **La date et le lieu à l'encre**, lisibles de loin.
 6. **Le jaune cerné d'encre pour réserver**, et rien d'autre.
+
+**Sobre veut dire une seule idée**, pas du blanc.
 
 ## La Loupe, rare
 

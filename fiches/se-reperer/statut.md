@@ -27,6 +27,8 @@ Un ou deux mots en gras, dans leur couleur, sans fond ni pastille. Un seul a un 
 
 **Le jaune dépend de qui regarde.** Dans l'app, une réservation n'est jaune que lorsque la personne peut confirmer : avant, elle est « Réservée, à confirmer », à l'encre. Dans l'espace guide, « À confirmer » est jaune.
 
+**Dans un [Paysage](paysage.md)**, qui a sa propre couleur, les places se lisent dans une étiquette : blanche pour « Plus que 3 places », à contour pour « Complet ».
+
 **Si le statut peut changer**, c'est un bouton de 44 px dans l'espace guide : son nom dit « À confirmer, changer le statut ».
 
 ## Accessibilité
