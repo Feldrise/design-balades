@@ -176,7 +176,7 @@
 .bel-paysage__ou .bel-paysage__aussi {
   grid-row: 3;
 }
-.bel-paysage__ou p + p {
+.bel-paysage__ou p:not(.bel-pratique) {
   margin-top: var(--espace-4);
 }
 /* Un lien à part, au-dessus de celui de la carte. */
