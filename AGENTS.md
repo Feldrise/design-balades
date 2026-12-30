@@ -26,7 +26,7 @@ Node 24 et pnpm. `pnpm install`, et une fois par machine `pnpm exec playwright i
 | `pnpm bel extension` | Construit l'extension WordPress et son archive, dans `wordpress/construit/` |
 | `pnpm bel exporter <Modèle>` | Sort une affiche en PDF CMJN (Ghostscript requis), une publication en PNG, dans `productions/` |
 | `pnpm bel qr <adresse> <fichier>` | Écrit le QR code d'une affiche |
-| `pnpm bel newsletter` | Refait les images de la newsletter, avant `pnpm generer` |
+| `pnpm bel newsletter` | Refait les images de la newsletter, avant `pnpm generer`. Avec `<photo> <couleur> <pose>` : l’image d’une seule balade, dans `productions/newsletter/` |
 | `pnpm bel icone <nom>` | Ajoute une icône Lucide à `assets/icones/` |
 
 Avec l'API en mode complet, donner `TEST_DATABASE_URL` : sans elle, ses tests Postgres sont sautés et la vérification échoue. En mode rapide, elle le signale par un ⚠.

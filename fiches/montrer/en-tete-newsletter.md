@@ -13,7 +13,7 @@ Faire reconnaître la newsletter dès qu'elle s'ouvre, puis laisser la place au 
 
 ## De quoi c'est fait
 
-Une seule image, deux fois plus large que haute : le titre du mois, une espèce du moment, un [Personnage](../commun/personnages.md) qui la regarde, et deux [Collines](../commun/colline.md). C'est la mise en page [Les découpes](principes.md). Le titre peut être en Zilla Slab, puisqu'il est dans l'image.
+Une seule image, deux fois plus large que haute : le titre du mois, une espèce du moment, un [Personnage](../commun/personnages.md) qui la regarde, et deux [Collines](../commun/colline.md). La seconde est blanche, comme le bonjour qui suit. C'est la mise en page [Les découpes](principes.md). Le titre peut être en Zilla Slab, puisqu'il est dans l'image.
 
 Pour changer de mois, modifier `modeles/en-tete-newsletter/index.html`, puis lancer `pnpm bel newsletter`. L'image arrive dans `modeles/newsletter/`, au double de sa largeur pour rester nette.
 
