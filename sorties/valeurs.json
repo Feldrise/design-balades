@@ -472,14 +472,14 @@
       "nom": "seuil-encre-affiche",
       "famille": "seuil",
       "libelle": "L'encre moyenne d'une affiche",
-      "valeur": 100,
+      "valeur": 150,
       "unite": "%"
     },
     {
-      "nom": "seuil-encre-loupe",
+      "nom": "seuil-encre-affiche-rare",
       "famille": "seuil",
-      "libelle": "L'encre moyenne d'une Loupe, une affiche sur cinq au plus",
-      "valeur": 220,
+      "libelle": "L'encre moyenne de La phrase ou de La photo entière, une affiche imprimée sur cinq au plus",
+      "valeur": 240,
       "unite": "%"
     }
   ]

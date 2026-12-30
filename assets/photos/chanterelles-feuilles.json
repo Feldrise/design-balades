@@ -1,6 +1,7 @@
 {
   "alt": "Chanterelles dans les feuilles mortes",
   "espece": "Chanterelles",
+  "comestible": true,
   "detouree": false,
   "auteur": null,
   "lieu": null,

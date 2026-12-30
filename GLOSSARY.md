@@ -50,9 +50,9 @@ _Avoid_ : Vague, courbe, découpe
 Une balade présentée par sa photo, une Colline et un aplat qui porte ses informations.
 _Avoid_ : Carte, vignette, ligne de programme
 
-**Loupe** :
-La composition rare où un Personnage porte une loupe géante qui montre une photo.
-_Avoid_ : Zoom, médaillon
+**Mise en page** :
+Une des cinq façons de composer un visuel de Montrer, choisie d'après la photo : Les découpes, Plein champ, Le grand regard, La photo entière, La phrase.
+_Avoid_ : Gabarit, variante, Loupe (l'ancienne composition, remplacée par Le grand regard)
 
 **Croquis** :
 Un dessin provisoire de Personnage, fait par un agent, publiable tant que le dessin de l'illustratrice n'est pas livré.

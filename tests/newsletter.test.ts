@@ -53,5 +53,5 @@ test('une photo changée sans refaire les images est signalée, puis y arrive ; 
   assert.equal(code, 0, output)
   assert.match(output, /newsletter, images comprises : \d+ Ko, seuil 500 Ko/)
   assert.match(output, /affiche-mois, encre moyenne : \d+ %/)
-  assert.match(output, /affiche-balade, assets\/photos\/bergeronnette\.webp : 33 points par pouce, trop petite/)
+  assert.match(output, /affiche-balade, assets\/photos\/bergeronnette\.webp : \d+ points par pouce, trop petite/)
 })

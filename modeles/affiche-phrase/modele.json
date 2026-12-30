@@ -1,0 +1,9 @@
+{
+  "titre": "La phrase, en affiche",
+  "resume": "Les mots font l’image, avec ou sans photo.",
+  "rare": true,
+  "support": "affiche",
+  "largeur": 990,
+  "hauteur": 1400,
+  "papier": [297, 420]
+}
