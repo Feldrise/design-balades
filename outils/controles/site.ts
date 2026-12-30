@@ -14,6 +14,8 @@ const SCREENS = [
   { name: 'téléphone', width: 390, height: 844 },
   { name: 'grand écran', width: 1280, height: 900 },
 ]
+/** The narrowest screen, 1280 px zoomed to 400 % (WCAG 1.4.10): only for a page read on a phone. */
+const NARROW = 320
 const AT_ONCE = 4
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 /** What shows a mistake on purpose. */
@@ -101,7 +103,23 @@ const measured = (page: Page) =>
     return errors
   })
 
-/** With a larger text: a page wider than the screen, and words that leave their box or are cut by it. */
+/** In a grid of Paysages, one compares along a line: each information is as high as the same one of the card beside. */
+const misaligned = (page: Page) =>
+  page.evaluate((wrong) => {
+    const parts = ['quand', 'titre', 'ou > .bel-pratique', 'ou > p:not(.bel-pratique, .bel-paysage__aussi)', 'aussi', 'combien'].map((part) => `.bel-paysage__${part}`)
+    const topOf = (element: Element) => element.getBoundingClientRect().top
+    const said = (element: Element) => element.textContent?.replace(/\s+/g, ' ').trim().slice(0, 40)
+    return [...document.querySelectorAll('.bel-paysage')].flatMap((card) => {
+      const before = card.previousElementSibling
+      if (!before || Math.abs(topOf(before) - topOf(card)) > 1 || card.closest(wrong)) return []
+      return parts.flatMap((part) => {
+        const [there, here] = [before.querySelector(part), card.querySelector(part)]
+        return there && here && Math.abs(topOf(there) - topOf(here)) > 1 ? [`cartes voisines : « ${said(here)} » n’est pas à la hauteur de « ${said(there)} »`] : []
+      })
+    })
+  }, WRONG)
+
+/** With a larger text or on the narrowest screen: a page wider than the screen, and words that leave their box or are cut by it. */
 const cut = (page: Page) =>
   page.evaluate((wrong) => {
     const errors: string[] = []
@@ -236,7 +254,12 @@ async function judge(context: BrowserContext, origin: string, { address, screens
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
     // At the end of the page, where a bar that sticks to the bottom hides nothing: axe takes what it covers for a small target.
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
-    for (const error of new Set([...(await violations(page)), ...(await measured(page)), ...(await tooPale(page)), ...(await readingOrder(page)), ...(await menuCloses(page))])) onScreens.set(error, [...(onScreens.get(error) ?? []), name])
+    for (const error of new Set([...(await violations(page)), ...(await measured(page)), ...(await misaligned(page)), ...(await tooPale(page)), ...(await readingOrder(page)), ...(await menuCloses(page))])) onScreens.set(error, [...(onScreens.get(error) ?? []), name])
+  }
+  const phone = screens.find(({ width }) => width < 600)
+  if (phone) {
+    await page.setViewportSize({ width: NARROW, height: phone.height })
+    for (const error of new Set(await cut(page))) errors.push(`à ${NARROW} px, ${error}`)
   }
   // Text twice as large, as a browser setting gives it, on every screen: a phone is where the room runs out.
   await page.addStyleTag({ content: 'html { font-size: 200% !important }' })

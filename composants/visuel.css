@@ -1,23 +1,33 @@
-/* Fiches : fiches/montrer/. La mise en page des affiches, publications, stories et en-têtes de newsletter.
+/* Fiches : fiches/montrer/. Les affiches, publications, stories et en-têtes de newsletter, en cinq mises en page.
    Tout est en cqw, un centième de la largeur du visuel : il garde ses proportions sur un écran comme sur une A3.
-   Un Modèle ne porte que son contenu, et au besoin quatre réglages pour poser une photo : --haut, --x, --y, --tourne. */
+   Un visuel a une mise en page (--decoupes, --plein-champ, --grand-regard, --photo-entiere, --phrase) et un format
+   (--affiche, --publication, --story, --en-tete). Un Modèle ne porte que son contenu, et des réglages de place :
+   --haut, --x, --y et --tourne pour une image, --haut et --relief pour une Colline. L'ordre du HTML dit qui passe devant.
+   À charger après colline.css, qui porte les courbes. */
 body:has(> .bel-visuel) {
   margin: 0;
   background: var(--couleur-surface);
 }
 .bel-visuel {
+  --aplat: var(--couleur-vanille);
+  --titre: var(--couleur-vert);
+  /* La couleur des infos, sur l'aplat du bas. */
+  --infos: var(--couleur-encre);
+  --sol: var(--couleur-menthe);
   container-type: inline-size;
   position: relative;
+  isolation: isolate;
   width: 100vw;
   overflow: hidden;
-  background: var(--couleur-surface);
+  background: var(--aplat);
 }
-.bel-visuel__cadre {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  height: 100%;
+/* L'aplat dépasse la coupe : il couvre le fond perdu d'un imprimé. */
+.bel-visuel::before {
+  position: absolute;
+  z-index: -1;
+  inset: -2cqw;
+  background: var(--aplat);
+  content: "";
 }
 .bel-visuel p,
 .bel-visuel ul {
@@ -30,53 +40,113 @@ body:has(> .bel-visuel) {
   max-width: none;
 }
 .bel-visuel .bel-titre {
-  position: relative;
-  color: var(--couleur-vert);
-  letter-spacing: -0.02em;
-  line-height: 0.95;
-  text-wrap: wrap;
-}
-.bel-visuel__vivant {
   position: absolute;
+  top: var(--marge);
+  left: var(--marge);
+  color: var(--titre);
+  font-size: var(--corps);
+  letter-spacing: -0.025em;
+  line-height: 0.88;
+  white-space: nowrap;
+}
+
+/* Le vivant et le Personnage, posés depuis le bas : à droite, ou à gauche avec « --gauche ». */
+.bel-visuel__vivant,
+.bel-visuel__personnage {
+  position: absolute;
+  right: var(--x);
+  bottom: var(--y);
   height: var(--haut);
   rotate: var(--tourne, 0deg);
 }
-/* Le vivant entre par un bord, et le dépasse : la photo couvre alors le fond perdu. */
-.bel-visuel__vivant--droite {
-  right: var(--x);
-  bottom: var(--y);
-}
-.bel-visuel__vivant--gauche {
-  top: var(--y);
+.bel-visuel__vivant--gauche,
+.bel-visuel__personnage {
+  right: auto;
   left: var(--x);
 }
-.bel-visuel__personnage {
-  position: relative;
-  flex: 0 1 auto;
-  min-height: 0;
+
+/* Une Colline et son aplat, jusqu'au bas du visuel. Sa couleur : --teinte. */
+.bel-visuel__colline {
+  position: absolute;
+  right: -2cqw;
+  bottom: -2cqw;
+  left: -2cqw;
+  height: calc(var(--haut) + 2cqw);
 }
+.bel-visuel__colline::before,
+.bel-visuel__colline::after {
+  position: absolute;
+  inset: 0;
+  background: var(--teinte);
+  content: "";
+}
+.bel-visuel__colline::before {
+  bottom: auto;
+  height: var(--relief, 15cqw);
+  clip-path: var(--courbe, var(--colline-page));
+}
+/* Le bas de la courbe est plein : l'aplat la recouvre un peu, et aucun trait n'apparaît entre les deux. */
+.bel-visuel__colline::after {
+  top: calc(0.85 * var(--relief, 15cqw));
+}
+.bel-visuel__soleil {
+  position: absolute;
+  right: var(--x);
+  bottom: var(--y);
+  width: var(--haut);
+  height: var(--haut);
+  border-radius: 50%;
+  background: var(--couleur-fond);
+}
+
+/* Le logo reste intact : sur une couleur, il a son étiquette blanche. */
 .bel-visuel__logo {
   position: absolute;
-  height: 8cqw;
+  top: var(--marge);
+  right: var(--marge);
+  box-sizing: content-box !important;
+  height: 6.4cqw;
+  padding: 1.6cqw 2.2cqw;
+  border-radius: 2cqw;
+  background: var(--couleur-surface);
 }
-/* Date, lieu et prix : à l'encre, et assez grands pour être lus de loin. */
-.bel-visuel__infos {
-  position: relative;
-  color: var(--couleur-encre);
+
+.bel-visuel__bas > .bel-visuel__logo {
+  position: static;
+  justify-self: start;
+}
+
+/* Quand, où, avec qui, combien, et le geste : toujours en bas, sur un seul aplat. */
+.bel-visuel__bas {
+  position: absolute;
+  right: var(--marge);
+  bottom: var(--marge);
+  left: var(--marge);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2.4cqw;
+  color: var(--infos);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
+}
+/* Chaque texte porte la couleur de son aplat : elle ne se voit pas, et un contraste se mesure sans deviner. */
+.bel-visuel__bas > p:not(.bel-reserver) {
+  justify-self: start;
+  background: var(--sol);
 }
 .bel-visuel__date {
+  grid-column: 1 / -1;
   font-family: var(--police-titre);
   font-variant-numeric: lining-nums;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   line-height: 1;
 }
 
 /* Le jaune cerné d'encre, pour réserver. */
 .bel-reserver {
-  position: relative;
   display: flex;
+  flex: none;
   align-items: center;
   border: 0.45cqw solid var(--couleur-encre);
   border-radius: 2cqw;
@@ -87,7 +157,7 @@ body:has(> .bel-visuel) {
 }
 .bel-reserver__qr {
   flex: none;
-  width: 18cqw;
+  width: 17cqw;
 }
 .bel-reserver__geste {
   font-family: var(--police-titre);
@@ -97,173 +167,202 @@ body:has(> .bel-visuel) {
 .bel-visuel__partenaire {
   display: flex;
   align-items: center;
+  grid-column: 1 / -1;
   gap: 2cqw;
-  margin-top: 2.5cqw !important;
   font-size: 2cqw;
 }
 .bel-visuel__partenaire img {
   height: 5cqw;
 }
 
+/* 1. Les découpes, par défaut : un animal dans un paysage de Collines. */
+.bel-visuel--decoupes {
+  --infos: var(--couleur-surface);
+  --sol: var(--couleur-vert);
+}
+/* 2. Plein champ : un animal immense, qui passe devant le titre. */
+.bel-visuel--plein-champ {
+  --aplat: var(--couleur-menthe);
+  --titre: var(--couleur-encre);
+  --sol: var(--couleur-surface);
+}
+/* 3. Le grand regard : un Personnage géant, et la photo dans sa loupe. */
+.bel-visuel--grand-regard {
+  --titre: var(--couleur-encre);
+}
+.bel-visuel--grand-regard .bel-titre {
+  top: auto;
+  bottom: var(--titre-bas);
+}
+/* La loupe de la pose a son centre à 81,43 % de la largeur du dessin, et à 41,9 % de sa largeur sous son haut.
+   La photo se centre dessus, plus grande, et la recouvre. */
+.bel-visuel__regard {
+  --large: 172cqw;
+  --lentille: 58cqw;
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--large);
+}
+.bel-visuel__regard > img:first-child {
+  width: 100%;
+}
+.bel-visuel__lentille {
+  position: absolute;
+  top: calc(0.419 * var(--large) - var(--lentille) / 2);
+  left: calc(0.8143 * var(--large) - var(--lentille) / 2);
+  width: var(--lentille);
+  height: var(--lentille);
+  border: 2.9cqw solid var(--couleur-encre);
+  border-radius: 50%;
+  background: var(--couleur-encre);
+  object-fit: cover;
+  object-position: var(--cadre, center);
+}
+/* 4. La photo entière : elle occupe tout, le titre va sur sa partie unie. */
+.bel-visuel--photo-entiere {
+  --aplat: var(--couleur-encre);
+  --titre: var(--couleur-menthe);
+}
+/* 5. La phrase : les mots font l'image, une couleur par ligne. */
+.bel-visuel--phrase {
+  --aplat: var(--couleur-vert);
+  --titre: var(--couleur-surface);
+}
+.bel-visuel--phrase .bel-titre {
+  line-height: 0.78;
+}
+.bel-visuel--phrase .bel-titre span {
+  display: block;
+}
+.bel-visuel--phrase .bel-titre span:nth-child(2) {
+  color: var(--couleur-menthe);
+}
+.bel-visuel--phrase .bel-titre span:nth-child(3) {
+  color: var(--couleur-vanille);
+}
+
 /* Une affiche A3 : 297 × 420 mm. Un centième de la largeur vaut 2,97 mm, soit 8,4 points. */
 .bel-visuel--affiche {
+  --marge: 6cqw;
+  --corps: 19cqw;
   aspect-ratio: 297 / 420;
 }
+.bel-visuel--affiche .bel-titre--long {
+  --corps: 14.5cqw;
+}
+.bel-visuel--affiche.bel-visuel--plein-champ .bel-titre {
+  --corps: 21.5cqw;
+
+  top: 13cqw;
+}
+.bel-visuel--affiche.bel-visuel--grand-regard .bel-titre {
+  --corps: 15.5cqw;
+  --titre-bas: 40cqw;
+}
+.bel-visuel--affiche.bel-visuel--phrase .bel-titre {
+  --corps: 31cqw;
+
+  top: 15cqw;
+}
+.bel-visuel--affiche.bel-visuel--photo-entiere .bel-titre {
+  --corps: 17cqw;
+
+  top: 14.5cqw;
+}
+.bel-visuel--affiche .bel-visuel__bas {
+  font-size: 3cqw;
+}
+.bel-visuel--affiche .bel-visuel__date {
+  font-size: 7cqw;
+}
 .bel-visuel--affiche .bel-reserver {
-  gap: 2.4cqw;
-  padding: 1.4cqw 2.6cqw 1.4cqw 1.4cqw;
-  font-size: 2.3cqw;
+  gap: 2cqw;
+  padding: 1.3cqw 2.2cqw 1.3cqw 1.3cqw;
+  font-size: 2.25cqw;
 }
 .bel-visuel--affiche .bel-reserver__geste {
-  margin-bottom: 1cqw;
+  margin-bottom: 0.8cqw;
   font-size: 4.2cqw;
 }
 
-.bel-affiche-balade .bel-visuel__cadre {
-  padding: 26cqw 7cqw 6.5cqw;
-}
-.bel-affiche-balade .bel-titre {
-  font-size: 15.4cqw;
-}
-.bel-affiche-balade .bel-titre--long {
-  font-size: 11.6cqw;
-}
-.bel-affiche-balade .bel-visuel__personnage {
-  height: 28cqw;
-  margin: auto 0;
-  /* Un titre plus long rapetisse le Personnage, il ne pousse pas la date hors de l'affiche. */
-  flex-shrink: 1;
-}
-.bel-affiche-balade .bel-visuel__logo {
-  top: 7cqw;
-  right: 7cqw;
-}
-.bel-affiche-balade .bel-visuel__infos {
-  margin-bottom: 3cqw;
-  font-size: 3.3cqw;
-}
-.bel-affiche-balade .bel-visuel__date {
-  margin-bottom: 1.4cqw;
-  font-size: 7cqw;
-}
-
-.bel-affiche-mois .bel-visuel__cadre {
-  padding: 9cqw 7cqw 6.5cqw;
-}
-.bel-affiche-mois .bel-titre {
-  font-size: 14cqw;
-}
-.bel-affiche-mois .bel-visuel__personnage {
-  height: 21cqw;
-  margin: 2cqw 0 0 38cqw;
-  flex: none;
-}
+/* Le mois : une rangée par balade. */
 .bel-mois {
-  position: relative;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: space-evenly;
-  width: 100%;
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 1.6cqw;
+  margin-bottom: 7cqw !important;
+  background: var(--couleur-menthe);
+  color: var(--couleur-encre);
 }
 .bel-mois li {
   display: grid;
-  grid-template-columns: 15cqw 1fr;
+  grid-template-columns: 13cqw 1fr;
   align-items: center;
 }
 .bel-mois__jour {
-  color: var(--couleur-encre);
-  font: 700 10.4cqw / 1 var(--police-titre);
+  font: 700 9.6cqw / 1 var(--police-titre);
   font-variant-numeric: lining-nums;
   letter-spacing: -0.02em;
 }
-.bel-affiche-mois .bel-mois__balade {
-  font-size: 4.5cqw;
+.bel-mois .bel-mois__balade {
+  position: static;
+  color: inherit;
+  font-size: 4.1cqw;
   line-height: 1.05;
   letter-spacing: -0.01em;
 }
-.bel-mois .bel-visuel__infos {
-  font-size: 2.6cqw;
-}
-.bel-mois__lieu {
-  font-weight: 400;
-}
-.bel-visuel__bas {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-.bel-visuel__bas .bel-visuel__logo {
-  position: static;
-  height: 7cqw;
-}
-.bel-visuel__bas .bel-reserver__qr {
-  width: 16cqw;
+.bel-mois__infos {
+  font-size: 2.35cqw;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 /* Une publication, 1080 × 1350. Lue sur un téléphone de 390 px : 4,2cqw y font 16 px. */
 .bel-visuel--publication {
+  --marge: 6cqw;
+  --corps: 17cqw;
   aspect-ratio: 1080 / 1350;
 }
-.bel-visuel--publication .bel-visuel__cadre {
-  padding: 8cqw 7cqw;
+.bel-visuel--publication.bel-visuel--plein-champ .bel-titre {
+  --corps: 21cqw;
 }
-.bel-visuel--publication .bel-titre {
-  font-size: 15.5cqw;
+.bel-visuel--publication.bel-visuel--grand-regard .bel-titre {
+  --corps: 14.5cqw;
+  --titre-bas: 34cqw;
 }
-.bel-visuel--publication .bel-visuel__personnage {
-  height: 27cqw;
-  margin: auto 0;
+.bel-visuel--publication.bel-visuel--phrase .bel-titre {
+  --corps: 31cqw;
 }
-.bel-visuel--publication .bel-visuel__infos,
-.bel-visuel--story .bel-visuel__infos {
-  font-size: 4.3cqw;
+.bel-visuel:is(.bel-visuel--publication, .bel-visuel--story) .bel-visuel__bas {
+  font-size: 4.2cqw;
 }
-.bel-visuel--publication .bel-visuel__date,
-.bel-visuel--story .bel-visuel__date {
-  margin-bottom: 1.6cqw;
-  font-size: 6.4cqw;
+.bel-visuel:is(.bel-visuel--publication, .bel-visuel--story) .bel-visuel__date {
+  font-size: 7cqw;
 }
-.bel-visuel--publication .bel-reserver,
-.bel-visuel--story .bel-reserver {
-  margin-top: 3cqw;
-  padding: 2cqw 3.4cqw;
+.bel-visuel:is(.bel-visuel--publication, .bel-visuel--story) .bel-reserver {
+  padding: 1.8cqw 3cqw;
   font-size: 4.4cqw;
 }
 
 /* Une story, 1080 × 1920. Instagram et Facebook couvrent le haut et le bas : aucun texte n'y va. */
 .bel-visuel--story {
+  --marge: 7cqw;
+  --corps: 14.5cqw;
   aspect-ratio: 1080 / 1920;
 }
-.bel-visuel--story .bel-visuel__cadre {
-  padding: 26cqw 8cqw 32cqw;
-}
 .bel-visuel--story .bel-titre {
-  margin-bottom: 5cqw;
-  font-size: 17cqw;
+  top: 25cqw;
 }
-.bel-visuel--story .bel-visuel__personnage {
-  position: absolute;
-  bottom: 8cqw;
-  left: 6cqw;
-  height: 36cqw;
+.bel-visuel--story .bel-visuel__bas {
+  bottom: 33cqw;
+  grid-template-columns: auto;
+  justify-items: start;
 }
 
 /* L'en-tête de la newsletter, 660 × 330 : la largeur d'un e-mail MailPoet. */
 .bel-visuel--en-tete {
+  --marge: 4cqw;
+  --corps: 10.5cqw;
   aspect-ratio: 2 / 1;
-}
-.bel-visuel--en-tete .bel-visuel__cadre {
-  padding: 5cqw 3cqw 0;
-}
-.bel-visuel--en-tete .bel-titre {
-  font-size: 10cqw;
-}
-.bel-visuel--en-tete .bel-visuel__personnage {
-  position: absolute;
-  bottom: 1cqw;
-  left: 36cqw;
-  height: 19cqw;
 }

@@ -24,7 +24,7 @@ Une balade gratuite n'a pas d'ovale : on écrit « Gratuit » à l'encre.
 
 ## Accessibilité
 
-Le jaune sur l'ovale ne tient qu'en grands caractères, à partir de 24 px. Il n'est donc **jamais le seul endroit où lire le prix**. Un lecteur d'écran lit « dès 20 € », en une fois.
+Pour un prix, le jaune sur l'ovale ne tient qu'en grands caractères, à partir de 24 px. Il n'est donc **jamais le seul endroit où lire le prix**. Un lecteur d'écran lit « dès 20 € », en une fois.
 
 ## Règles
 

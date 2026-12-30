@@ -17,9 +17,9 @@ defined('ABSPATH') || exit;
 
 const RESERVER = 'https://balades.baladeecologique.com/balades';
 const COMPOSITIONS = array(
-	'ouverture-cerf'          => 'Scène d’ouverture, le cerf',
-	'ouverture-bergeronnette' => 'Scène d’ouverture, la bergeronnette',
-	'ouverture-chanterelle'   => 'Scène d’ouverture, la chanterelle',
+	'ouverture-cerf'          => 'Haut de page avec Colline, le cerf',
+	'ouverture-bergeronnette' => 'Haut de page avec Colline, la bergeronnette',
+	'ouverture-chanterelle'   => 'Haut de page avec Colline, la chanterelle',
 	'bouton'                  => 'Bouton jaune, l’action de la page',
 	'ticket'                  => 'Ticket, une balade à annoncer',
 	'cartes'                  => 'Trois cartes',
@@ -164,7 +164,7 @@ add_filter(
 		$styles = array(
 			'core/button'    => array(
 				array('name' => 'fill', 'label' => 'Blanc à contour vert', 'isDefault' => true),
-				array('name' => 'jaune', 'label' => 'Jaune, « à vous » : un seul par page'),
+				array('name' => 'jaune', 'label' => 'Jaune, « à vous » : pour un vrai geste'),
 			),
 			'core/image'     => array(),
 			'core/quote'     => array(),
@@ -230,13 +230,13 @@ add_action(
 // Le thème demande ses polices à Google avant même ses styles.
 add_filter('wp_resource_hints', fn(array $adresses) => array_filter($adresses, fn($adresse) => !is_string($adresse) || false === strpos($adresse, 'fonts.googleapis.com')));
 
-/** Une page qui commence par une Scène d'ouverture : la Scène porte le titre et prend toute la largeur. */
-function a_une_ouverture(): bool {
-	return is_singular() && false !== strpos((string) get_post_field('post_content', get_queried_object_id()), 'bel-ouverture');
+/** Une page qui commence par un haut de page avec Colline : il porte le titre et va d'un bord à l'autre. */
+function a_un_haut(): bool {
+	return is_singular() && false !== strpos((string) get_post_field('post_content', get_queried_object_id()), 'bel-haut');
 }
-add_filter('body_class', fn(array $classes) => a_une_ouverture() ? array_merge($classes, array('bel-avec-ouverture')) : $classes);
-add_filter('astra_page_layout', fn($place) => a_une_ouverture() ? 'no-sidebar' : $place);
-add_filter('astra_the_title_enabled', fn($montre) => a_une_ouverture() ? false : $montre);
+add_filter('body_class', fn(array $classes) => a_un_haut() ? array_merge($classes, array('bel-avec-haut')) : $classes);
+add_filter('astra_page_layout', fn($place) => a_un_haut() ? 'no-sidebar' : $place);
+add_filter('astra_the_title_enabled', fn($montre) => a_un_haut() ? false : $montre);
 
 /** « Réserver », en blanc, à la fin du menu principal, sur un grand écran comme dans le menu d'un téléphone. */
 function avec_reserver(string $menu): string {

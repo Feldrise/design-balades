@@ -17,3 +17,11 @@ body {
 .is-root-container > .bel-ticket.wp-block-group {
   margin-left: 0 !important;
 }
+/* Il centre aussi ce qui dépasse : le haut de page, lui, part du bord. */
+.is-root-container > .bel-haut.wp-block-group {
+  margin-left: calc(50% - 50vw) !important;
+}
+/* L'éditeur garde les espaces d'un titre : équilibré, il y ajoute une ligne vide. */
+.is-root-container .bel-haut h1 {
+  text-wrap: wrap;
+}

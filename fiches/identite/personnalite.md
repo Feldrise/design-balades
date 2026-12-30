@@ -13,7 +13,7 @@ Balade EcoLogique est un collectif de guides nature indépendants. Il fait compr
 |---|---|---|
 | **Curieux** | C'est la base : on s'approche, on regarde, on cherche. | La carte postale, qu'on regarde sans rien y chercher. |
 | **Contrasté** | Mettre deux choses face à face fait réfléchir. | La composition où tout a le même poids. |
-| **Sobre** | Peu de choses, et des supports légers à fabriquer. Sobre ne veut dire ni terne, ni triste : l'humour des Personnages reste. | Le remplissage et le gaspillage. |
+| **Sobre** | Une seule idée par image, et des supports légers à fabriquer. Sobre ne veut dire ni blanc, ni terne, ni triste : la couleur et l'humour des Personnages restent. | Le remplissage et le gaspillage. |
 
 ## Trois principes
 

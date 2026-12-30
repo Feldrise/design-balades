@@ -1,5 +1,6 @@
 /* Fiche : fiches/se-reperer/bon-cadeau.md. Le bon se dessine à toute largeur : ses mesures suivent la sienne (cqw), pour que
-   l'aperçu de l'app et le PDF aient la même forme. Sur une A4, il fait 186 mm de large. */
+   l'aperçu de l'app et le PDF aient la même forme. Sur une A4, il fait 186 mm de large.
+   La face est un paysage de Collines, fait des éléments de visuel.css, à charger avant, avec colline.css. */
 .bel-bon {
   container-type: inline-size;
   position: relative;
@@ -12,14 +13,6 @@
   line-height: 1.35;
   text-align: left;
 }
-.bel-bon::after {
-  position: absolute;
-  inset: 0;
-  border: 4px solid var(--couleur-vert);
-  border-radius: inherit;
-  content: "";
-  pointer-events: none;
-}
 .bel-bon p {
   margin: 0;
 }
@@ -27,24 +20,64 @@
   --titre: 10.6cqw;
   --pour: 3cqw;
   --message: 2.5cqw;
-  --scene: 30cqw;
+  --scene: 27cqw;
   --texte: 42cqw;
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 60cqw;
   padding: 4cqw 0 0 4.4cqw;
+  overflow: hidden;
+  background: var(--couleur-menthe);
 }
+/* Le décor dépend de la hauteur de la Scène seule : il rapetisse avec elle. Il ne monte jamais jusqu'au texte. */
+.bel-bon__face > .bel-visuel__soleil {
+  --haut: calc(0.86 * var(--scene));
+  --x: 1.4cqw;
+  --y: 5cqw;
+}
+.bel-bon__loin {
+  --teinte: var(--couleur-vanille);
+  --haut: 10.5cqw;
+  --relief: 7cqw;
+  --courbe: var(--colline-montante);
+}
+.bel-bon__pres {
+  --teinte: var(--couleur-vert);
+  --haut: 5.5cqw;
+  --relief: 4.5cqw;
+}
+/* Le vivant est coupé par la perforation. */
+.bel-bon__face > .bel-visuel__vivant {
+  --haut: var(--scene);
+  --x: calc(-0.1 * var(--scene));
+  --y: 2.4cqw;
+  scale: -1 1;
+}
+.bel-bon__face > .bel-visuel__personnage {
+  --haut: calc(0.42 * var(--scene));
+  --x: 42cqw;
+  --y: 3cqw;
+}
+/* Le logo reste intact, sur son étiquette blanche. */
 .bel-bon__logo {
-  width: 23cqw;
+  position: relative;
+  box-sizing: content-box;
+  align-self: flex-start;
+  width: 19cqw;
   height: auto;
+  padding: 1.1cqw 1.5cqw;
+  border-radius: 1.4cqw;
+  background: var(--couleur-surface);
 }
 .bel-bon .bel-bon__titre {
   margin: 1.6cqw 0;
-  color: var(--couleur-vert);
+  position: relative;
   font: 700 var(--titre) / 1 var(--police-titre);
 }
 .bel-bon__pour,
 .bel-bon__message {
+  position: relative;
   padding-right: 4cqw;
   overflow-wrap: anywhere;
 }
@@ -56,18 +89,12 @@
   margin-top: 1cqw;
   font-size: var(--message);
 }
-/* Le code à gauche, la Scène à droite, posés sur le même bas. */
-.bel-bon__bas {
-  display: flex;
-  gap: 1.6cqw;
-  align-items: flex-end;
-  margin-top: auto;
-}
+/* Le code, en bas à gauche : son cadre jaune se pose sur les Collines, son titre reste au-dessus d'elles. */
 .bel-bon__saisir {
   position: relative;
-  z-index: 1;
-  flex: none;
-  padding-bottom: 5cqw;
+  align-self: flex-start;
+  margin-top: auto !important;
+  padding: 1cqw 0 5cqw;
   font-size: 2.3cqw;
 }
 .bel-bon__saisir span {
@@ -84,23 +111,6 @@
   font-weight: 900;
   white-space: nowrap;
 }
-.bel-bon__personnage {
-  flex: none;
-  width: auto;
-  height: calc(var(--scene) * 0.42);
-}
-/* Le vivant est coupé par la perforation ; il ne prend jamais de place au texte. */
-.bel-bon__vivant {
-  flex: none;
-  width: auto;
-  height: var(--scene);
-  margin-top: calc(-1 * var(--scene));
-  margin-right: -30cqw;
-  scale: -1 1;
-}
-.bel-bon__face {
-  overflow: hidden;
-}
 .bel-bon__souche {
   display: flex;
   flex-direction: column;
@@ -109,7 +119,7 @@
   justify-content: center;
   padding: 3cqw;
   border-left: 3px dashed var(--couleur-avertissement);
-  background: var(--couleur-ticket);
+  background: var(--couleur-vanille);
   font-size: 2.2cqw;
   text-align: center;
 }
@@ -124,7 +134,7 @@
   --titre: 6.4cqw;
   --pour: 2.3cqw;
   --message: 1.95cqw;
-  --scene: 15cqw;
+  --scene: 13cqw;
   --texte: none;
 }
 

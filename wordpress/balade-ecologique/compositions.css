@@ -5,20 +5,43 @@
   width: 100%;
   max-width: none;
 }
-:is(.bel-guide, .bel-ticket, .bel-ticket__ligne).wp-block-group {
+:is(.bel-haut, .bel-guide, .bel-ticket, .bel-ticket__ligne).wp-block-group {
   padding: 0;
 }
 :is(.bel-guide__texte, .bel-ticket__haut, .bel-ticket__souche).wp-block-group {
   padding: var(--espace-24);
 }
-.bel-ouverture.wp-block-columns {
+/* Le haut de page : un aplat menthe d'un bord à l'autre, au-delà de la colonne du texte, fermé par une Colline. */
+.bel-haut.wp-block-group {
+  --hauteur-colline: clamp(36px, 4vw, 96px);
+  width: 100vw;
+  max-width: none !important;
+  margin: 0 0 var(--espace-32) calc(50% - 50vw) !important;
+}
+.bel-haut.wp-block-group::after {
+  display: block;
+  height: var(--hauteur-colline);
+  margin-top: calc(-0.7 * var(--hauteur-colline));
+  /* Son bas, plein, déborde sur ce qui suit : aucun trait n'apparaît entre les deux. */
+  margin-bottom: calc(-0.2 * var(--hauteur-colline));
+  background: var(--couleur-fond);
+  clip-path: var(--colline-page);
+  content: "";
+}
+.bel-haut .bel-ouverture.wp-block-columns {
+  position: relative;
+  z-index: 1;
   gap: var(--espace-16) var(--espace-48);
   align-items: flex-end !important;
-  margin: 0;
+  box-sizing: border-box;
+  /* Le thème la resserre à la largeur d'un texte. */
+  max-width: calc(var(--page-largeur) + 2 * var(--espace-24)) !important;
+  margin: 0 auto;
+  padding: var(--espace-24) var(--espace-24) 0;
 }
 .bel-ouverture .wp-block-column:first-child {
   align-self: center;
-  padding-block: var(--espace-48);
+  padding-block: var(--espace-24) calc(var(--espace-24) + var(--hauteur-colline));
 }
 .bel-ouverture h1 {
   margin: 0 0 var(--espace-16);
@@ -114,7 +137,7 @@
 
 @media (max-width: 50rem) {
   .bel-ouverture .wp-block-column:first-child {
-    padding-block: var(--espace-24) 0;
+    padding-block: 0;
   }
   .bel-ouverture p {
     font-size: var(--texte-17);

@@ -31,7 +31,7 @@ La manière dont un Support, ou une partie de Support, s'adresse aux gens : Mont
 _Avoid_ : Direction, style, thème, famille
 
 **Montrer** :
-Le Registre qui arrête le regard, avec une idée par image et une mise en page libre.
+Le Registre qui arrête le regard, avec une seule idée par image, sur un grand aplat de couleur ou une grande photo.
 _Avoid_ : Marketing, présentation, communication
 
 **Se repérer** :
@@ -42,9 +42,17 @@ _Avoid_ : Utilitaire, interface, partie site
 Un Personnage et le vivant réunis dans une image, là où le regard arrive.
 _Avoid_ : Illustration, visuel, bannière
 
-**Loupe** :
-La composition rare où un Personnage porte une loupe géante qui montre une photo.
-_Avoid_ : Zoom, médaillon
+**Colline** :
+Le bord découpé en courbe entre une image ou un aplat et la couleur qui suit ; la cinquième Signature.
+_Avoid_ : Vague, courbe, découpe
+
+**Paysage** :
+Une balade présentée par sa photo, une Colline et un aplat qui porte ses informations.
+_Avoid_ : Carte, vignette, ligne de programme
+
+**Mise en page** :
+Une des cinq façons de composer un visuel de Montrer, choisie d'après la photo : Les découpes, Plein champ, Le grand regard, La photo entière, La phrase.
+_Avoid_ : Gabarit, variante, Loupe (l'ancienne composition, remplacée par Le grand regard)
 
 **Croquis** :
 Un dessin provisoire de Personnage, fait par un agent, publiable tant que le dessin de l'illustratrice n'est pas livré.

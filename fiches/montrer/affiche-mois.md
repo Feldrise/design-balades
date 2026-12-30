@@ -13,8 +13,8 @@ Annoncer le programme d'un mois là où elle restera quelques semaines : une mé
 
 ## De quoi c'est fait
 
-1. **Le mois**, en grand titre vert.
-2. **Une [Scène](../commun/scene.md)**, avec une espèce du moment.
+1. **Le mois**, en très grand titre.
+2. **Une [Scène](../commun/scene.md)** posée sur une [Colline](../commun/colline.md), avec une espèce du moment. C'est la mise en page [Les découpes](principes.md).
 3. **Une rangée par balade** : le jour en grand, le nom, puis l'heure et le prix, puis le lieu et le guide.
 4. **Un seul QR code**, vers le programme, avec son adresse écrite.
 
@@ -22,7 +22,7 @@ Elle se fait comme [l'affiche d'une balade](affiche-balade.md) : copier `modeles
 
 ## Variantes et états
 
-De trois à cinq balades : les rangées se répartissent seules. Au-delà, faire deux affiches, ou n'annoncer que la première quinzaine. Une balade complète s'enlève à la réimpression.
+Trois ou quatre balades. Avec trois, baisser la Colline menthe et agrandir l'animal. Au-delà, faire deux affiches, ou n'annoncer que la première quinzaine. Une balade complète s'enlève à la réimpression.
 
 ## Accessibilité
 

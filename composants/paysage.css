@@ -1,0 +1,247 @@
+/* Fiche : fiches/se-reperer/paysage.md. Une balade : sa photo, une Colline, puis un aplat qui porte ses informations.
+   À charger après colline.css. Toute la carte se touche : le lien du titre s'étend sur elle. */
+.bel-paysages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  /* Entre deux lignes de cartes, l'espace est la marge des cartes : un écart de grille donnerait 24 px à une rangée vide. */
+  gap: 0 var(--espace-24);
+  margin: 0;
+  /* La marge de la dernière ligne ne compte pas ; page.css remet à zéro celles des listes. */
+  margin-bottom: calc(-1 * var(--espace-24)) !important;
+  padding: 0;
+  container-type: inline-size;
+  list-style: none;
+}
+/* Sept rangées, partagées par les cartes d'une même ligne : chaque partie est à la même hauteur de l'une à l'autre.
+   L'image, quand, quoi, puis le lieu, le guide et les autres dates, enfin combien. */
+.bel-paysage {
+  --marge: 20px;
+  --aplat: var(--couleur-vert);
+  --ciel: var(--couleur-vanille);
+  --lointain: var(--couleur-menthe);
+  --bord: var(--colline-montante);
+  position: relative;
+  display: grid;
+  grid-row: span 7;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-bottom: var(--espace-24);
+  overflow: hidden;
+  border-radius: var(--coin-bloc);
+  background: var(--aplat);
+  color: var(--couleur-surface);
+}
+/* La couleur suit la place dans la liste, et rien d'autre : vert, vanille, menthe, vanille. */
+.bel-paysage:nth-child(even) {
+  --aplat: var(--couleur-vanille);
+  --ciel: var(--couleur-menthe);
+  --lointain: var(--couleur-vert);
+  --bord: var(--colline-descendante);
+  color: var(--couleur-encre);
+}
+.bel-paysage:nth-child(4n + 3) {
+  --aplat: var(--couleur-menthe);
+  --lointain: var(--couleur-vert);
+  color: var(--couleur-encre);
+}
+.bel-paysage p {
+  margin: 0;
+}
+.bel-paysage > :not(.bel-paysage__image) {
+  margin-inline: var(--marge);
+}
+.bel-paysage__image {
+  position: relative;
+  height: 184px;
+  background: var(--ciel);
+}
+.bel-paysage__image::after {
+  position: absolute;
+  right: 0;
+  /* Son bas, plein, déborde sur l'aplat : aucun trait n'apparaît entre les deux. */
+  bottom: -8px;
+  left: 0;
+  height: 52px;
+  background: var(--aplat);
+  clip-path: var(--bord);
+  content: "";
+}
+.bel-paysage__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Sans photo : une colline de plus, au loin, et un Personnage qui se penche sur la date. */
+.bel-paysage__image--sans::before {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 96px;
+  background: var(--lointain);
+  clip-path: var(--colline-page);
+  content: "";
+}
+.bel-paysage__image--sans img {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  width: auto;
+  height: 116px;
+}
+
+/* 1. Quand : le jour en très grand, l'heure en face. */
+.bel-paysage__quand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-4) var(--espace-12);
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--espace-4);
+  line-height: 1.15;
+}
+.bel-paysage__date {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: var(--espace-8);
+  align-content: center;
+  font-size: var(--texte-16);
+  font-weight: 700;
+}
+.bel-paysage__date b {
+  grid-area: 1 / 1 / 3 / 2;
+  font: 700 var(--texte-46) / 1 var(--police-titre);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.02em;
+}
+.bel-paysage__heure b {
+  display: block;
+  font-size: var(--texte-20);
+}
+.bel-paysage__heure {
+  margin-left: auto !important;
+  font-size: var(--texte-14);
+  text-align: right;
+}
+
+/* 2. Quoi. */
+.bel-paysage__titre {
+  margin-block: var(--espace-12) var(--espace-8);
+  font: 700 var(--texte-26) / 1.12 var(--police-titre);
+  text-wrap: balance;
+}
+.bel-paysage__titre a {
+  color: inherit;
+  text-decoration: none;
+}
+.bel-paysage__titre a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.bel-paysage:hover .bel-paysage__titre a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+/* Le contour entoure la carte, sur le fond clair : il se voit quelle que soit la photo. */
+.bel-paysage:has(.bel-paysage__titre a:focus-visible) {
+  outline: 3px solid var(--couleur-encre);
+  outline-offset: 3px;
+}
+.bel-paysage:has(.bel-paysage__titre a:focus-visible) .bel-paysage__titre a {
+  outline: none;
+}
+
+/* 3. Où et avec qui, puis les autres dates : une rangée chacun, même absent. Un lieu sur deux lignes ne décale pas le guide. */
+.bel-paysage__ou {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  font-size: var(--texte-16);
+  line-height: 1.35;
+}
+.bel-paysage__ou p {
+  display: grid;
+  grid-row: 2;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--espace-8);
+  align-content: start;
+}
+.bel-paysage__ou .bel-pratique {
+  grid-row: 1;
+}
+.bel-paysage__ou .bel-paysage__aussi {
+  grid-row: 3;
+}
+.bel-paysage__ou p:not(.bel-pratique) {
+  margin-top: var(--espace-4);
+}
+/* Un lien à part, au-dessus de celui de la carte. */
+.bel-paysage__ou a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--page-cible);
+  color: inherit;
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.bel-paysage__ou a:focus-visible {
+  outline-color: currentColor;
+  outline-offset: 0;
+}
+.bel-paysage__aussi {
+  align-items: center;
+}
+
+/* 4. Combien, sous un trait, et les places en face. */
+.bel-paysage__combien {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-4) var(--espace-12);
+  align-content: flex-start;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--espace-16);
+  padding-block: var(--espace-12) var(--espace-16);
+  border-top: 1px solid currentColor;
+  font-size: var(--texte-16);
+}
+.bel-paysage__prix {
+  white-space: nowrap;
+}
+.bel-paysage__prix b {
+  font-size: var(--texte-26);
+  line-height: 1.1;
+}
+.bel-paysage__places--peu,
+.bel-paysage__places--complet {
+  padding: 2px var(--espace-8);
+  border: 2px solid currentColor;
+  border-radius: var(--coin-vignette);
+  font-weight: 700;
+}
+.bel-paysage__places--peu {
+  border-color: var(--couleur-surface);
+  background: var(--couleur-surface);
+  color: var(--couleur-encre);
+}
+
+/* Avec un texte agrandi, la date tient sur une ligne et l'heure passe dessous ; un mot trop long se coupe avec un tiret. */
+@container (max-width: 16rem) {
+  .bel-paysage__date {
+    display: block;
+  }
+  .bel-paysage__heure {
+    margin-left: 0 !important;
+    text-align: left;
+  }
+  .bel-paysage__titre {
+    hyphens: auto;
+  }
+}

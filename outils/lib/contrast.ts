@@ -22,7 +22,7 @@ export const isLarge = (pixels: number, bold: boolean) => pixels >= 24 || (bold 
 
 export const channels = (hex: string) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16)) as [number, number, number]
 
-/** « rgb(11, 109, 20) », as a browser computes it, to « #0b6d14 ». */
+/** « rgb(14, 75, 51) », as a browser computes it, to « #0e4b33 ». */
 export const hexOf = (color: string) => `#${(color.match(/[\d.]+/g) ?? []).slice(0, 3).map((part) => Math.round(Number(part)).toString(16).padStart(2, '0')).join('')}`
 
 function luminance(hex: string) {

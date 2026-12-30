@@ -37,7 +37,7 @@ Un bloc blanc, un contour et une icône dans la couleur du message. Un titre cou
 
 - **Aucun faux succès** (Bloquant). « C'est réservé » s'affiche quand le serveur l'a dit.
 - Le problème, puis la solution. Ni code d'erreur, ni point d'exclamation, ni accusation.
-- Pas de barre colorée sur le côté, pas d'émoji, pas de fond rose.
+- Pas de barre colorée sur le côté, pas d'émoji, pas de fond de couleur.
 - Pas de jaune : il est réservé à l'action.
 - Un message à la fois.
 

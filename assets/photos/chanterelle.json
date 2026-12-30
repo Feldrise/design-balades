@@ -1,6 +1,7 @@
 {
   "alt": "Chanterelle au chapeau ondulé, au pied jaune",
   "espece": "Chanterelle",
+  "comestible": true,
   "detouree": true,
   "auteur": null,
   "lieu": null,

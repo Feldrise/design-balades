@@ -57,6 +57,18 @@ test('une Fiche incomplète est refusée : rubrique, exemple, lien ou valeur rec
   assert.match(output, /commun\/logo\.md : valeur recopiée, #0B6D14/)
 })
 
+test('un nom de valeur qui n’existe pas, ou plus, est refusé dans un élément, un exemple et un Modèle', () => {
+  const design = new Repository()
+  design.replace('composants/ticket.css', 'var(--couleur-vanille)', 'var(--couleur-ticket)')
+  design.replace('exemples/commun/bouton/principal.html', '<button', '<button style="color: var(--couleur-rose)"')
+  design.replace('modeles/accueil/index.html', '<main', '<main style="gap: var(--espace-15)"')
+  const { code, output } = verify(design)
+  assert.equal(code, 1)
+  assert.match(output, /composants\/ticket\.css:\d+ : valeur inconnue, --couleur-ticket/)
+  assert.match(output, /bouton\/principal\.html:1 : valeur inconnue, --couleur-rose/)
+  assert.match(output, /modeles\/accueil\/index\.html:\d+ : valeur inconnue, --espace-15/)
+})
+
 test('un élément n’entre dans l’inventaire que si deux Supports s’en servent', () => {
   const design = new Repository()
   design.replace('fiches/inventaire.json', '"supports": ["app", "bon-cadeau"]}', '"supports": ["app"]}')

@@ -8,7 +8,7 @@
 .bel-ticket__souche {
   position: relative;
   padding: var(--espace-24);
-  background: var(--couleur-ticket);
+  background: var(--couleur-vanille);
 }
 .bel-ticket__haut {
   border-radius: var(--coin-bloc) var(--coin-bloc) 0 0;

@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="../../composants/icones.css">
 <link rel="stylesheet" href="../../composants/champ.css">
 <link rel="stylesheet" href="../../composants/scene.css">
-<link rel="stylesheet" href="../../composants/ligne-de-programme.css">
+<link rel="stylesheet" href="../../composants/colline.css">
+<link rel="stylesheet" href="../../composants/paysage.css">
 <link rel="stylesheet" href="../../composants/filtres.css">
 <link rel="stylesheet" href="../../composants/statut.css">
 </head>
@@ -33,14 +34,17 @@
 </header>
 <!-- /morceau -->
 <main id="contenu" tabindex="-1">
-<div class="bel-largeur">
-  <div class="bel-ouverture">
+<div class="bel-haut">
+  <div class="bel-largeur bel-ouverture">
     <div class="bel-ouverture__texte">
       <h1 class="bel-titre">Le programme des balades</h1>
       <p class="bel-chapeau">Petits groupes de 8 à 10 personnes, dès 6 ans, avec un guide naturaliste. Choisissez une date, on s'occupe du reste.</p>
     </div>
     <div class="bel-scene" style="--vivant: 190px"><img class="bel-scene__personnage" src="../../assets/personnages/couche.svg" alt=""><img class="bel-scene__vivant" src="../../assets/photos/bergeronnette.webp" alt=""></div>
   </div>
+  <div class="bel-colline"></div>
+</div>
+<div class="bel-largeur">
   <div class="bel-colonnes">
     <details class="bel-colonnes__cote bel-bloc bel-filtres-replies" style="padding: 0" open><summary>Choisir un lieu, une date, un guide<span class="bel-icone" style="--icone: url(../../assets/icones/chevron-down.svg)"></span></summary>
     <div class="bel-filtres">
@@ -58,37 +62,73 @@
     </div></details>
     <section class="bel-colonnes__contenu" aria-labelledby="liste">
 <div class="bel-partie__tete"><h2 class="bel-titre" id="liste">Tout janvier</h2><b aria-live="polite">4 balades</b></div>
-<ul class="bel-programme">
-<li>
-  <p class="bel-programme__date">samedi <b>16</b> janvier</p>
-  <img class="bel-programme__photo" src="../../assets/photos/cynorrhodons.webp" alt="" loading="lazy">
-  <div><h3 class="bel-programme__titre"><a href="../balade/index.html">Les petits fruits du bocage</a></h3><p>Concoret, avec Val Fortina</p><p>14h30, pendant 1h30</p></div>
-  <p class="bel-programme__prix"><b>dès 15 €</b> <span class="bel-mention">8 places</span></p>
-  <span class="bel-icone" style="--icone: url(../../assets/icones/chevron-right.svg)"></span>
+<ul class="bel-paysages">
+<li class="bel-paysage">
+  <div class="bel-paysage__image"><img src="../../assets/photos/cynorrhodons.webp" alt="" loading="lazy"></div>
+  <div class="bel-paysage__quand"><p class="bel-paysage__date">samedi <b>16</b> janvier</p><p class="bel-paysage__heure"><b>14h30</b> dure 1h30</p></div>
+  <h3 class="bel-paysage__titre"><a href="../balade/index.html">Les petits fruits du bocage</a></h3>
+  <div class="bel-paysage__ou">
+    <p class="bel-pratique"><span class="bel-icone" style="--icone: url(../../assets/icones/map-pin.svg)"></span>Concoret</p>
+    <p><span class="bel-icone" style="--icone: url(../../assets/icones/user.svg)"></span><span><span class="bel-invisible">Avec </span>Val Fortina</span></p>
+  </div>
+  <div class="bel-paysage__combien"><p class="bel-paysage__prix">dès <b>15&nbsp;€</b></p><p>8 places</p></div>
 </li>
-<li>
-  <p class="bel-programme__date">samedi <b>23</b> janvier</p>
-  <img class="bel-programme__photo" src="../../assets/photos/chanterelles-feuilles.webp" alt="" loading="lazy">
-  <div><h3 class="bel-programme__titre"><a href="../balade/index.html">Initiation à la cueillette des champignons</a></h3><p>Forêt domaniale de Rennes, avec Vera Lorenzetti</p><p>14h, pendant 2h30</p><p class="bel-programme__aussi">Aussi <a href="#">samedi 6 février</a></p></div>
-  <p class="bel-programme__prix"><b>dès 20 €</b> <span class="bel-statut bel-statut--bientot">Plus que 3 places</span></p>
-  <span class="bel-icone" style="--icone: url(../../assets/icones/chevron-right.svg)"></span>
+<li class="bel-paysage">
+  <div class="bel-paysage__image"><img src="../../assets/photos/chanterelles-feuilles.webp" alt="" loading="lazy"></div>
+  <div class="bel-paysage__quand"><p class="bel-paysage__date">samedi <b>23</b> janvier</p><p class="bel-paysage__heure"><b>14h</b> dure 2h30</p></div>
+  <h3 class="bel-paysage__titre"><a href="../balade/index.html">Initiation à la cueillette des champignons</a></h3>
+  <div class="bel-paysage__ou">
+    <p class="bel-pratique"><span class="bel-icone" style="--icone: url(../../assets/icones/map-pin.svg)"></span>Forêt domaniale de Rennes</p>
+    <p><span class="bel-icone" style="--icone: url(../../assets/icones/user.svg)"></span><span><span class="bel-invisible">Avec </span>Vera Lorenzetti</span></p>
+    <p class="bel-paysage__aussi"><span class="bel-icone" style="--icone: url(../../assets/icones/calendar.svg)"></span><span>Aussi <a href="#">samedi 6 février</a></span></p>
+  </div>
+  <div class="bel-paysage__combien"><p class="bel-paysage__prix">dès <b>20&nbsp;€</b></p><p class="bel-paysage__places--peu">Plus que 3 places</p></div>
 </li>
-<li>
-  <p class="bel-programme__date">dimanche <b>24</b> janvier</p>
-  <img class="bel-programme__photo" src="../../assets/photos/bergeronnette-gayeulles.webp" alt="" loading="lazy">
-  <div><h3 class="bel-programme__titre"><a href="../balade/index.html">L'opéra des oiseaux aux Gayeulles</a></h3><p>Parc des Gayeulles, avec Valentin Legendre</p><p>9h, pendant 2h</p></div>
-  <p class="bel-programme__prix"><b>dès 7 €</b> <span class="bel-mention">8 places</span></p>
-  <span class="bel-icone" style="--icone: url(../../assets/icones/chevron-right.svg)"></span>
+<li class="bel-paysage">
+  <div class="bel-paysage__image"><img src="../../assets/photos/bergeronnette-gayeulles.webp" alt="" loading="lazy"></div>
+  <div class="bel-paysage__quand"><p class="bel-paysage__date">dimanche <b>24</b> janvier</p><p class="bel-paysage__heure"><b>9h</b> dure 2h</p></div>
+  <h3 class="bel-paysage__titre"><a href="../balade/index.html">L'opéra des oiseaux aux Gayeulles</a></h3>
+  <div class="bel-paysage__ou">
+    <p class="bel-pratique"><span class="bel-icone" style="--icone: url(../../assets/icones/map-pin.svg)"></span>Parc des Gayeulles</p>
+    <p><span class="bel-icone" style="--icone: url(../../assets/icones/user.svg)"></span><span><span class="bel-invisible">Avec </span>Valentin Legendre</span></p>
+  </div>
+  <div class="bel-paysage__combien"><p class="bel-paysage__prix">dès <b>7&nbsp;€</b></p><p>8 places</p></div>
 </li>
-<li>
-  <p class="bel-programme__date">samedi <b>30</b> janvier</p>
-  <img class="bel-programme__photo" src="../../assets/photos/salamandre.webp" alt="" loading="lazy">
-  <div><h3 class="bel-programme__titre"><a href="../balade/index.html">Les vrais monstres de la nuit</a></h3><p>Paimpont, avec Val Fortina</p><p>18h, pendant 1h30</p></div>
-  <p class="bel-programme__prix"><b>dès 15 €</b> <span class="bel-statut bel-statut--fini">Complet, liste d'attente</span></p>
-  <span class="bel-icone" style="--icone: url(../../assets/icones/chevron-right.svg)"></span>
+<li class="bel-paysage">
+  <div class="bel-paysage__image"><img src="../../assets/photos/salamandre.webp" alt="" loading="lazy"></div>
+  <div class="bel-paysage__quand"><p class="bel-paysage__date">samedi <b>30</b> janvier</p><p class="bel-paysage__heure"><b>18h</b> dure 1h30</p></div>
+  <h3 class="bel-paysage__titre"><a href="../balade/index.html">Les vrais monstres de la nuit</a></h3>
+  <div class="bel-paysage__ou">
+    <p class="bel-pratique"><span class="bel-icone" style="--icone: url(../../assets/icones/map-pin.svg)"></span>Paimpont</p>
+    <p><span class="bel-icone" style="--icone: url(../../assets/icones/user.svg)"></span><span><span class="bel-invisible">Avec </span>Val Fortina</span></p>
+  </div>
+  <div class="bel-paysage__combien"><p class="bel-paysage__prix">dès <b>15&nbsp;€</b></p><p class="bel-paysage__places--complet">Complet, liste d'attente</p></div>
 </li>
 </ul>
-<p style="margin-top: var(--espace-16)"><a class="bel-lien bel-lien--seul" href="#">Voir février, 3 balades</a></p>
+<div class="bel-partie bel-partie__tete"><h2 class="bel-titre">Début février</h2><b>2 balades</b></div>
+<ul class="bel-paysages">
+<li class="bel-paysage">
+  <div class="bel-paysage__image bel-paysage__image--sans"><img class="bel-retourne" src="../../assets/personnages/loupe.svg" alt=""></div>
+  <div class="bel-paysage__quand"><p class="bel-paysage__date">samedi <b>6</b> février</p><p class="bel-paysage__heure"><b>14h</b> dure 2h</p></div>
+  <h3 class="bel-paysage__titre"><a href="../balade/index.html">Reconnaître les arbres en hiver, à leurs bourgeons et à leur écorce</a></h3>
+  <div class="bel-paysage__ou">
+    <p class="bel-pratique"><span class="bel-icone" style="--icone: url(../../assets/icones/map-pin.svg)"></span>Parc des Gayeulles</p>
+    <p><span class="bel-icone" style="--icone: url(../../assets/icones/user.svg)"></span><span><span class="bel-invisible">Avec </span>Vera Lorenzetti</span></p>
+  </div>
+  <div class="bel-paysage__combien"><p class="bel-paysage__prix">dès <b>12&nbsp;€</b></p><p>10 places</p></div>
+</li>
+<li class="bel-paysage">
+  <div class="bel-paysage__image"><img src="../../assets/photos/cerf-lisiere.webp" alt="" loading="lazy"></div>
+  <div class="bel-paysage__quand"><p class="bel-paysage__date">dimanche <b>14</b> février</p><p class="bel-paysage__heure"><b>9h30</b> dure 2h</p></div>
+  <h3 class="bel-paysage__titre"><a href="../balade/index.html">Le cerf, seigneur discret de la lisière</a></h3>
+  <div class="bel-paysage__ou">
+    <p class="bel-pratique"><span class="bel-icone" style="--icone: url(../../assets/icones/map-pin.svg)"></span>Paimpont</p>
+    <p><span class="bel-icone" style="--icone: url(../../assets/icones/user.svg)"></span><span><span class="bel-invisible">Avec </span>Valentin Legendre</span></p>
+  </div>
+  <div class="bel-paysage__combien"><p class="bel-paysage__prix">dès <b>7&nbsp;€</b></p><p>9 places</p></div>
+</li>
+</ul>
+<p style="margin-top: var(--espace-16)"><a class="bel-lien bel-lien--seul" href="#">Voir tout février</a></p>
     </section>
   </div>
 </div>

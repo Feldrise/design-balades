@@ -13,10 +13,12 @@ Rappeler une balade à des personnes qui nous suivent déjà, dans les jours qui
 
 ## De quoi c'est fait
 
+La mise en page est [Les découpes](principes.md), en plus haut.
+
 1. **Une phrase**, très grande.
 2. **La date, la balade, le guide, le lieu et le prix.**
-3. **Le geste, en jaune** : « Réserver : touchez le lien ».
-4. **Le vivant et un Personnage**, en bas.
+3. **Le geste, en jaune** : « Touchez le lien ».
+4. **Le vivant et un Personnage**, entre la phrase et la date, posés sur une Colline.
 
 Copier `modeles/story` dans `productions/`, changer le contenu, puis `pnpm bel exporter productions/<nom>` : un PNG de 1080 × 1920.
 

@@ -6,32 +6,74 @@
   ],
   "valeurs": [
     {
+      "nom": "couleur-menthe",
+      "famille": "couleur",
+      "libelle": "Menthe",
+      "hex": "#5BBA84",
+      "cmjn": [64, 1, 60, 2],
+      "imprime": "#64B685",
+      "usage": "Les grands aplats : un haut de page, une affiche, un Paysage. Seule l'encre s'y écrit.",
+      "eviter": "Un texte blanc, qui ne s'y lit pas. Un texte menthe sur un fond clair. Un aplat qui coupe une page en deux.",
+      "contrastes": [
+        {
+          "sur": "couleur-vert",
+          "pour": "grand",
+          "rapport": 4.24,
+          "seuil": 3
+        }
+      ]
+    },
+    {
+      "nom": "couleur-vanille",
+      "famille": "couleur",
+      "libelle": "Vanille",
+      "hex": "#F7DFA8",
+      "cmjn": [6, 13, 41, 0],
+      "imprime": "#F4DEA9",
+      "usage": "La seconde couleur : le Ticket et sa souche, un Paysage, un fond d'affiche. En texte, seulement sur le vert.",
+      "eviter": "Un bouton ou un signal : c'est le rôle du jaune, qui lui ressemble de loin.",
+      "contrastes": [
+        {
+          "sur": "couleur-vert",
+          "pour": "courant",
+          "rapport": 7.75,
+          "seuil": 4.5
+        }
+      ]
+    },
+    {
       "nom": "couleur-vert",
       "famille": "couleur",
       "libelle": "Vert",
-      "hex": "#0B6D14",
-      "cmjn": [77, 0, 100, 46],
-      "imprime": "#2C732F",
-      "usage": "La couleur de la maison : titres des affiches, liens, icônes, pied de page, menu de l'espace guide.",
-      "eviter": "Une bande au milieu d'une page, ou un remplissage « nature ».",
+      "hex": "#0E4B33",
+      "cmjn": [92, 25, 85, 62],
+      "imprime": "#0E4D34",
+      "usage": "Les titres et les liens sur un fond clair, le pied de page, le menu de l'espace guide, l'ovale du prix, un Paysage.",
+      "eviter": "Un texte courant sur la menthe : seul un grand titre s'y lit.",
       "contrastes": [
         {
           "sur": "couleur-surface",
           "pour": "courant",
-          "rapport": 6.53,
+          "rapport": 10.13,
           "seuil": 4.5
         },
         {
           "sur": "couleur-fond",
           "pour": "courant",
-          "rapport": 5.86,
+          "rapport": 9.18,
           "seuil": 4.5
         },
         {
-          "sur": "couleur-ticket",
+          "sur": "couleur-vanille",
           "pour": "courant",
-          "rapport": 5.87,
+          "rapport": 7.75,
           "seuil": 4.5
+        },
+        {
+          "sur": "couleur-menthe",
+          "pour": "grand",
+          "rapport": 4.24,
+          "seuil": 3
         }
       ]
     },
@@ -39,47 +81,41 @@
       "nom": "couleur-encre",
       "famille": "couleur",
       "libelle": "Encre",
-      "hex": "#1C2A1E",
-      "cmjn": [71, 34, 78, 92],
-      "imprime": "#212C22",
-      "usage": "Le texte, la date, le lieu et le prix, le contour du bouton jaune.",
-      "eviter": "Des filets noirs pour séparer : l'espace suffit.",
+      "hex": "#0A1F14",
+      "cmjn": [81, 23, 75, 97],
+      "imprime": "#15241D",
+      "usage": "Le texte, la date, le lieu et le prix, le contour du bouton jaune. Le seul texte courant permis sur la menthe.",
+      "eviter": "Un texte sur le vert. Des filets noirs pour séparer : l'espace suffit.",
       "contrastes": [
         {
           "sur": "couleur-surface",
           "pour": "pratique",
-          "rapport": 15,
+          "rapport": 17.22,
           "seuil": 7
         },
         {
           "sur": "couleur-fond",
           "pour": "pratique",
-          "rapport": 13.45,
+          "rapport": 15.62,
           "seuil": 7
         },
         {
-          "sur": "couleur-ticket",
+          "sur": "couleur-vanille",
           "pour": "pratique",
-          "rapport": 13.48,
+          "rapport": 13.18,
+          "seuil": 7
+        },
+        {
+          "sur": "couleur-menthe",
+          "pour": "pratique",
+          "rapport": 7.22,
           "seuil": 7
         },
         {
           "sur": "couleur-jaune",
           "pour": "pratique",
-          "rapport": 9.85,
+          "rapport": 11.31,
           "seuil": 7
-        },
-        {
-          "sur": "couleur-rose",
-          "pour": "courant",
-          "rapport": 9.25,
-          "seuil": 4.5
-        },
-        {
-          "sur": "couleur-bleu",
-          "pour": "courant",
-          "rapport": 9.1,
-          "seuil": 4.5
         }
       ]
     },
@@ -91,7 +127,7 @@
       "cmjn": [72, 49, 64, 38],
       "imprime": "#4C5A4F",
       "usage": "Une aide, une légende, une mention, le contour d'un champ.",
-      "eviter": "La date, le lieu ou le prix : ils restent à l'encre.",
+      "eviter": "La date, le lieu ou le prix : ils restent à l'encre. Un texte sur la menthe.",
       "contrastes": [
         {
           "sur": "couleur-surface",
@@ -102,13 +138,13 @@
         {
           "sur": "couleur-fond",
           "pour": "courant",
-          "rapport": 6.52,
+          "rapport": 6.6,
           "seuil": 4.5
         },
         {
-          "sur": "couleur-ticket",
+          "sur": "couleur-vanille",
           "pour": "courant",
-          "rapport": 6.54,
+          "rapport": 5.57,
           "seuil": 4.5
         }
       ]
@@ -120,48 +156,26 @@
       "hex": "#FFCB00",
       "cmjn": [3, 20, 94, 1],
       "imprime": "#F8CA1B",
-      "usage": "Ce qui attend un geste de la personne : réserver, offrir, payer, confirmer. Toujours cerné d'encre sur un bouton.",
+      "usage": "Ce qui attend un geste de la personne : réserver, offrir, payer, confirmer. Toujours cerné d'encre : sans son contour, il se perd sur la menthe et sur la vanille.",
       "eviter": "Un décor, un fond de page, un texte sur fond clair.",
       "contrastes": [
         {
-          "sur": "couleur-ovale",
-          "pour": "grand",
-          "rapport": 3.48,
-          "seuil": 3
+          "sur": "couleur-vert",
+          "pour": "pratique-grand",
+          "rapport": 6.65,
+          "seuil": 4.5
         }
       ]
-    },
-    {
-      "nom": "couleur-ovale",
-      "famille": "couleur",
-      "libelle": "Ovale du prix, en aplat",
-      "hex": "#0C7D16",
-      "cmjn": [78, 0, 100, 33],
-      "imprime": "#2F8334",
-      "usage": "Le fond de l'ovale du prix, et rien d'autre.",
-      "eviter": "Un dégradé, un bouton, un texte.",
-      "contrastes": []
-    },
-    {
-      "nom": "couleur-ticket",
-      "famille": "couleur",
-      "libelle": "Ticket",
-      "hex": "#FFF3C4",
-      "cmjn": [3, 4, 30, 0],
-      "imprime": "#FBF0C5",
-      "usage": "Le fond du Ticket et de sa souche.",
-      "eviter": "Un fond de page, ou un encart qui n'est pas un Ticket.",
-      "contrastes": []
     },
     {
       "nom": "couleur-fond",
       "famille": "couleur",
       "libelle": "Fond de page",
-      "hex": "#EFF4EC",
-      "cmjn": [7, 4, 9, 0],
-      "imprime": "#F1F2EC",
+      "hex": "#EDF6F0",
+      "cmjn": [7, 3, 7, 0],
+      "imprime": "#F0F2EF",
       "usage": "Le fond des pages de Se repérer, sous les blocs blancs.",
-      "eviter": "Le fond d'une affiche courante, qui est blanc.",
+      "eviter": "Le fond d'une affiche : il est trop pâle pour arrêter le regard.",
       "contrastes": []
     },
     {
@@ -171,20 +185,14 @@
       "hex": "#FFFFFF",
       "cmjn": [0, 0, 0, 0],
       "imprime": "#FFFFFF",
-      "usage": "Les blocs posés sur le fond, le fond d'une affiche, le texte sur le vert.",
-      "eviter": "Une carte dans une carte.",
+      "usage": "Les blocs posés sur le fond, l'étiquette du logo, le texte sur le vert.",
+      "eviter": "Un texte sur la menthe ou sur la vanille. Une carte dans une carte.",
       "contrastes": [
         {
           "sur": "couleur-vert",
-          "pour": "courant",
-          "rapport": 6.53,
-          "seuil": 4.5
-        },
-        {
-          "sur": "couleur-ovale",
-          "pour": "courant",
-          "rapport": 5.3,
-          "seuil": 4.5
+          "pour": "pratique",
+          "rapport": 10.13,
+          "seuil": 7
         }
       ]
     },
@@ -192,33 +200,11 @@
       "nom": "couleur-filet",
       "famille": "couleur",
       "libelle": "Filet",
-      "hex": "#D9E2D7",
-      "cmjn": [18, 8, 18, 0],
-      "imprime": "#DBE1D7",
+      "hex": "#D3E3D8",
+      "cmjn": [20, 6, 18, 0],
+      "imprime": "#D5E1D8",
       "usage": "Le trait fin entre les rangées d'une liste ou d'une table, seulement.",
       "eviter": "Le contour d'un champ ou d'un bouton : il ne se voit pas assez.",
-      "contrastes": []
-    },
-    {
-      "nom": "couleur-rose",
-      "famille": "couleur",
-      "libelle": "Rose, petites surfaces",
-      "hex": "#FFBAB6",
-      "cmjn": [2, 35, 23, 0],
-      "imprime": "#F3BBB7",
-      "usage": "Une petite surface pour une vraie comparaison ou une curiosité.",
-      "eviter": "Un texte sur fond clair, une erreur, un fond de page ou de bloc entier.",
-      "contrastes": []
-    },
-    {
-      "nom": "couleur-bleu",
-      "famille": "couleur",
-      "libelle": "Bleu, petites surfaces",
-      "hex": "#37DBFF",
-      "cmjn": [56, 0, 9, 0],
-      "imprime": "#71C9E5",
-      "usage": "Une petite surface pour une vraie comparaison ou une curiosité.",
-      "eviter": "Un texte sur fond clair, un lien, un fond de page ou de bloc entier.",
       "contrastes": []
     },
     {
@@ -229,7 +215,7 @@
       "cmjn": [0, 98, 98, 23],
       "imprime": "#BD2823",
       "usage": "Le texte d'une erreur, « Complet », « Annulée ». Toujours avec le mot.",
-      "eviter": "Un aplat, ou une alerte sans texte.",
+      "eviter": "Un aplat, ou une alerte sans texte. Un texte sur la menthe ou sur le vert.",
       "contrastes": [
         {
           "sur": "couleur-surface",
@@ -240,13 +226,13 @@
         {
           "sur": "couleur-fond",
           "pour": "courant",
-          "rapport": 6.44,
+          "rapport": 6.51,
           "seuil": 4.5
         },
         {
-          "sur": "couleur-ticket",
+          "sur": "couleur-vanille",
           "pour": "courant",
-          "rapport": 6.45,
+          "rapport": 5.5,
           "seuil": 4.5
         }
       ]
@@ -259,7 +245,7 @@
       "cmjn": [6, 31, 100, 68],
       "imprime": "#6F591A",
       "usage": "« Plus que 3 places », « à payer », la perforation du Ticket.",
-      "eviter": "Une information ordinaire.",
+      "eviter": "Une information ordinaire. Un texte sur la menthe ou sur le vert.",
       "contrastes": [
         {
           "sur": "couleur-surface",
@@ -270,13 +256,13 @@
         {
           "sur": "couleur-fond",
           "pour": "courant",
-          "rapport": 6.64,
+          "rapport": 6.72,
           "seuil": 4.5
         },
         {
-          "sur": "couleur-ticket",
+          "sur": "couleur-vanille",
           "pour": "courant",
-          "rapport": 6.66,
+          "rapport": 5.67,
           "seuil": 4.5
         }
       ]
@@ -486,14 +472,14 @@
       "nom": "seuil-encre-affiche",
       "famille": "seuil",
       "libelle": "L'encre moyenne d'une affiche",
-      "valeur": 100,
+      "valeur": 150,
       "unite": "%"
     },
     {
-      "nom": "seuil-encre-loupe",
+      "nom": "seuil-encre-affiche-rare",
       "famille": "seuil",
-      "libelle": "L'encre moyenne d'une Loupe, une affiche sur cinq au plus",
-      "valeur": 220,
+      "libelle": "L'encre moyenne de La phrase ou de La photo entière, une affiche imprimée sur cinq au plus",
+      "valeur": 240,
       "unite": "%"
     }
   ]

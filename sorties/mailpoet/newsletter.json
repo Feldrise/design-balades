@@ -31,7 +31,7 @@
           },
           "styles": {
             "block": {
-              "backgroundColor": "#EFF4EC"
+              "backgroundColor": "#EDF6F0"
             }
           },
           "blocks": [
@@ -174,7 +174,7 @@
                   "styles": {
                     "block": {
                       "backgroundColor": "transparent",
-                      "height": "16px"
+                      "height": "24px"
                     }
                   }
                 }
@@ -192,7 +192,7 @@
           },
           "styles": {
             "block": {
-              "backgroundColor": "#FFFFFF"
+              "backgroundColor": "#0E4B33"
             }
           },
           "blocks": [
@@ -212,13 +212,46 @@
                 {
                   "type": "image",
                   "link": "https://balades.baladeecologique.com/balades",
-                  "src": "https://design.baladeecologique.com/modeles/newsletter/cynorrhodons.jpg",
+                  "src": "https://design.baladeecologique.com/modeles/newsletter/cynorrhodons-vert-loupe.jpg",
                   "alt": "Cynorrhodons rouges sur un églantier",
                   "fullWidth": true,
                   "width": "660px",
-                  "height": "330px",
+                  "height": "360px",
                   "styles": {
                     "block": {
+                      "textAlign": "left"
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "<p><span style=\"color: #FFFFFF\"><strong>samedi <span style=\"font-size: 46px; line-height: 1\">16</span> janvier</strong></span><br><span style=\"color: #FFFFFF\"><strong>14h30, dure 1h30</strong></span></p>"
+                },
+                {
+                  "type": "text",
+                  "text": "<h2><strong><span style=\"color: #FFFFFF\">Les petits fruits du bocage</span></strong></h2><p><span style=\"color: #FFFFFF\">Lesquels se mangent, et lesquels se laissent aux oiseaux ? On les apprend sur place, avec une personne qui les connaît : une photo ne suffit pas.</span></p>"
+                },
+                {
+                  "type": "text",
+                  "text": "<p><span style=\"color: #FFFFFF\"><strong>Concoret</strong><br>avec Val Fortina<br><strong>dès 15 €</strong></span></p>"
+                },
+                {
+                  "type": "button",
+                  "text": "Réserver le 16 janvier",
+                  "url": "https://balades.baladeecologique.com/balades",
+                  "styles": {
+                    "block": {
+                      "backgroundColor": "#FFCB00",
+                      "borderColor": "#0A1F14",
+                      "borderWidth": "2px",
+                      "borderRadius": "10px",
+                      "borderStyle": "solid",
+                      "width": "240px",
+                      "lineHeight": "48px",
+                      "fontColor": "#0A1F14",
+                      "fontFamily": "Lato",
+                      "fontSize": "17px",
+                      "fontWeight": "bold",
                       "textAlign": "left"
                     }
                   }
@@ -228,32 +261,255 @@
                   "styles": {
                     "block": {
                       "backgroundColor": "transparent",
-                      "height": "8px"
+                      "height": "32px"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "orientation": "horizontal",
+          "columnLayout": false,
+          "image": {
+            "src": null,
+            "display": "scale"
+          },
+          "styles": {
+            "block": {
+              "backgroundColor": "#F7DFA8"
+            }
+          },
+          "blocks": [
+            {
+              "type": "container",
+              "orientation": "vertical",
+              "image": {
+                "src": null,
+                "display": "scale"
+              },
+              "styles": {
+                "block": {
+                  "backgroundColor": "transparent"
+                }
+              },
+              "blocks": [
+                {
+                  "type": "image",
+                  "link": "https://balades.baladeecologique.com/balades",
+                  "src": "https://design.baladeecologique.com/modeles/newsletter/chanterelles-feuilles-vanille-couche-gauche.jpg",
+                  "alt": "Chanterelles dans les feuilles mortes",
+                  "fullWidth": true,
+                  "width": "660px",
+                  "height": "360px",
+                  "styles": {
+                    "block": {
+                      "textAlign": "left"
                     }
                   }
                 },
                 {
                   "type": "text",
-                  "text": "<h2><strong>Samedi 16 janvier, 14 h 30</strong></h2><h3><strong><a href=\"https://balades.baladeecologique.com/balades\" style=\"display: inline-block; padding: 11px 0\">Les petits fruits du bocage</a></strong></h3><p>Concoret, avec Val Fortina<br><strong>Dès 15 €</strong></p>"
+                  "text": "<p><strong>samedi <span style=\"font-size: 46px; line-height: 1\">23</span> janvier</strong><br><strong>14h, dure 2h30</strong></p>"
                 },
                 {
                   "type": "text",
-                  "text": "<p>Lesquels se mangent, et lesquels se laissent aux oiseaux ? On les apprend sur place, avec une personne qui les connaît : une photo ne suffit pas.</p>"
+                  "text": "<h2><strong>La cueillette des champignons</strong></h2><p>Chercher, regarder dessous, sentir, et laisser ce qu’on ne connaît pas. La guide vérifie chaque récolte avec vous.</p>"
+                },
+                {
+                  "type": "text",
+                  "text": "<p><strong>Forêt domaniale de Rennes</strong><br>avec Vera Lorenzetti<br><strong>dès 20 €</strong></p>"
                 },
                 {
                   "type": "button",
-                  "text": "Réserver cette balade",
+                  "text": "Réserver le 23 janvier",
                   "url": "https://balades.baladeecologique.com/balades",
                   "styles": {
                     "block": {
                       "backgroundColor": "#FFCB00",
-                      "borderColor": "#1C2A1E",
+                      "borderColor": "#0A1F14",
                       "borderWidth": "2px",
                       "borderRadius": "10px",
                       "borderStyle": "solid",
                       "width": "240px",
                       "lineHeight": "48px",
-                      "fontColor": "#1C2A1E",
+                      "fontColor": "#0A1F14",
+                      "fontFamily": "Lato",
+                      "fontSize": "17px",
+                      "fontWeight": "bold",
+                      "textAlign": "left"
+                    }
+                  }
+                },
+                {
+                  "type": "spacer",
+                  "styles": {
+                    "block": {
+                      "backgroundColor": "transparent",
+                      "height": "32px"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "orientation": "horizontal",
+          "columnLayout": false,
+          "image": {
+            "src": null,
+            "display": "scale"
+          },
+          "styles": {
+            "block": {
+              "backgroundColor": "#5BBA84"
+            }
+          },
+          "blocks": [
+            {
+              "type": "container",
+              "orientation": "vertical",
+              "image": {
+                "src": null,
+                "display": "scale"
+              },
+              "styles": {
+                "block": {
+                  "backgroundColor": "transparent"
+                }
+              },
+              "blocks": [
+                {
+                  "type": "image",
+                  "link": "https://balades.baladeecologique.com/balades",
+                  "src": "https://design.baladeecologique.com/modeles/newsletter/bergeronnette-gayeulles-menthe-dos-gauche.jpg",
+                  "alt": "Bergeronnette posée sur un poteau, au bord de l'eau",
+                  "fullWidth": true,
+                  "width": "660px",
+                  "height": "360px",
+                  "styles": {
+                    "block": {
+                      "textAlign": "left"
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "<p><strong>dimanche <span style=\"font-size: 46px; line-height: 1\">24</span> janvier</strong><br><strong>9h, dure 2h</strong></p>"
+                },
+                {
+                  "type": "text",
+                  "text": "<h2><strong>L’opéra des oiseaux</strong></h2><p>En hiver, les arbres sont nus et les oiseaux se voient mieux. On s’arrête, on écoute, puis on cherche qui chante.</p>"
+                },
+                {
+                  "type": "text",
+                  "text": "<p><strong>Parc des Gayeulles, à Rennes</strong><br>avec Valentin Legendre<br><strong>dès 7 €</strong></p>"
+                },
+                {
+                  "type": "button",
+                  "text": "Réserver le 24 janvier",
+                  "url": "https://balades.baladeecologique.com/balades",
+                  "styles": {
+                    "block": {
+                      "backgroundColor": "#FFCB00",
+                      "borderColor": "#0A1F14",
+                      "borderWidth": "2px",
+                      "borderRadius": "10px",
+                      "borderStyle": "solid",
+                      "width": "240px",
+                      "lineHeight": "48px",
+                      "fontColor": "#0A1F14",
+                      "fontFamily": "Lato",
+                      "fontSize": "17px",
+                      "fontWeight": "bold",
+                      "textAlign": "left"
+                    }
+                  }
+                },
+                {
+                  "type": "spacer",
+                  "styles": {
+                    "block": {
+                      "backgroundColor": "transparent",
+                      "height": "32px"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "orientation": "horizontal",
+          "columnLayout": false,
+          "image": {
+            "src": null,
+            "display": "scale"
+          },
+          "styles": {
+            "block": {
+              "backgroundColor": "#F7DFA8"
+            }
+          },
+          "blocks": [
+            {
+              "type": "container",
+              "orientation": "vertical",
+              "image": {
+                "src": null,
+                "display": "scale"
+              },
+              "styles": {
+                "block": {
+                  "backgroundColor": "transparent"
+                }
+              },
+              "blocks": [
+                {
+                  "type": "image",
+                  "link": "https://balades.baladeecologique.com/balades",
+                  "src": "https://design.baladeecologique.com/modeles/newsletter/salamandre-vanille-assis-gauche.jpg",
+                  "alt": "Salamandre tachetée sur un chemin, la nuit",
+                  "fullWidth": true,
+                  "width": "660px",
+                  "height": "360px",
+                  "styles": {
+                    "block": {
+                      "textAlign": "left"
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "<p><strong>samedi <span style=\"font-size: 46px; line-height: 1\">30</span> janvier</strong><br><strong>18h, dure 1h30</strong></p>"
+                },
+                {
+                  "type": "text",
+                  "text": "<h2><strong>Les vrais monstres de la nuit</strong></h2><p>La salamandre tachetée sort quand il fait noir et humide. À la lampe, sans la toucher, on la regarde traverser le chemin.</p>"
+                },
+                {
+                  "type": "text",
+                  "text": "<p><strong>Paimpont</strong><br>avec Val Fortina<br><strong>dès 15 €</strong></p>"
+                },
+                {
+                  "type": "button",
+                  "text": "Réserver le 30 janvier",
+                  "url": "https://balades.baladeecologique.com/balades",
+                  "styles": {
+                    "block": {
+                      "backgroundColor": "#FFCB00",
+                      "borderColor": "#0A1F14",
+                      "borderWidth": "2px",
+                      "borderRadius": "10px",
+                      "borderStyle": "solid",
+                      "width": "240px",
+                      "lineHeight": "48px",
+                      "fontColor": "#0A1F14",
                       "fontFamily": "Lato",
                       "fontSize": "17px",
                       "fontWeight": "bold",
@@ -302,343 +558,14 @@
               },
               "blocks": [
                 {
-                  "type": "text",
-                  "text": "<h2><strong>Ensuite</strong></h2>"
+                  "type": "spacer",
+                  "styles": {
+                    "block": {
+                      "backgroundColor": "transparent",
+                      "height": "24px"
+                    }
+                  }
                 },
-                {
-                  "type": "divider",
-                  "styles": {
-                    "block": {
-                      "backgroundColor": "transparent",
-                      "padding": "12px",
-                      "borderStyle": "solid",
-                      "borderWidth": "1px",
-                      "borderColor": "#D9E2D7"
-                    }
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "container",
-          "orientation": "horizontal",
-          "columnLayout": "1_2",
-          "image": {
-            "src": null,
-            "display": "scale"
-          },
-          "styles": {
-            "block": {
-              "backgroundColor": "#FFFFFF"
-            }
-          },
-          "blocks": [
-            {
-              "type": "container",
-              "orientation": "vertical",
-              "image": {
-                "src": null,
-                "display": "scale"
-              },
-              "styles": {
-                "block": {
-                  "backgroundColor": "transparent"
-                }
-              },
-              "blocks": [
-                {
-                  "type": "text",
-                  "text": "<h3><strong style=\"display: inline-block; padding-top: 11px\">Samedi 23, 14 h</strong></h3>"
-                }
-              ]
-            },
-            {
-              "type": "container",
-              "orientation": "vertical",
-              "image": {
-                "src": null,
-                "display": "scale"
-              },
-              "styles": {
-                "block": {
-                  "backgroundColor": "transparent"
-                }
-              },
-              "blocks": [
-                {
-                  "type": "text",
-                  "text": "<h3><strong><a href=\"https://balades.baladeecologique.com/balades\" style=\"display: inline-block; padding: 11px 0\">La cueillette des champignons</a></strong></h3><p>Forêt domaniale de Rennes, avec Vera Lorenzetti<br><strong>Dès 20 €</strong></p>"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "container",
-          "orientation": "horizontal",
-          "columnLayout": false,
-          "image": {
-            "src": null,
-            "display": "scale"
-          },
-          "styles": {
-            "block": {
-              "backgroundColor": "#FFFFFF"
-            }
-          },
-          "blocks": [
-            {
-              "type": "container",
-              "orientation": "vertical",
-              "image": {
-                "src": null,
-                "display": "scale"
-              },
-              "styles": {
-                "block": {
-                  "backgroundColor": "transparent"
-                }
-              },
-              "blocks": [
-                {
-                  "type": "divider",
-                  "styles": {
-                    "block": {
-                      "backgroundColor": "transparent",
-                      "padding": "12px",
-                      "borderStyle": "solid",
-                      "borderWidth": "1px",
-                      "borderColor": "#D9E2D7"
-                    }
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "container",
-          "orientation": "horizontal",
-          "columnLayout": "1_2",
-          "image": {
-            "src": null,
-            "display": "scale"
-          },
-          "styles": {
-            "block": {
-              "backgroundColor": "#FFFFFF"
-            }
-          },
-          "blocks": [
-            {
-              "type": "container",
-              "orientation": "vertical",
-              "image": {
-                "src": null,
-                "display": "scale"
-              },
-              "styles": {
-                "block": {
-                  "backgroundColor": "transparent"
-                }
-              },
-              "blocks": [
-                {
-                  "type": "text",
-                  "text": "<h3><strong style=\"display: inline-block; padding-top: 11px\">Dimanche 24, 9 h</strong></h3>"
-                }
-              ]
-            },
-            {
-              "type": "container",
-              "orientation": "vertical",
-              "image": {
-                "src": null,
-                "display": "scale"
-              },
-              "styles": {
-                "block": {
-                  "backgroundColor": "transparent"
-                }
-              },
-              "blocks": [
-                {
-                  "type": "text",
-                  "text": "<h3><strong><a href=\"https://balades.baladeecologique.com/balades\" style=\"display: inline-block; padding: 11px 0\">L’opéra des oiseaux</a></strong></h3><p>Parc des Gayeulles, à Rennes, avec Valentin Legendre<br><strong>Dès 7 €</strong></p>"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "container",
-          "orientation": "horizontal",
-          "columnLayout": false,
-          "image": {
-            "src": null,
-            "display": "scale"
-          },
-          "styles": {
-            "block": {
-              "backgroundColor": "#FFFFFF"
-            }
-          },
-          "blocks": [
-            {
-              "type": "container",
-              "orientation": "vertical",
-              "image": {
-                "src": null,
-                "display": "scale"
-              },
-              "styles": {
-                "block": {
-                  "backgroundColor": "transparent"
-                }
-              },
-              "blocks": [
-                {
-                  "type": "divider",
-                  "styles": {
-                    "block": {
-                      "backgroundColor": "transparent",
-                      "padding": "12px",
-                      "borderStyle": "solid",
-                      "borderWidth": "1px",
-                      "borderColor": "#D9E2D7"
-                    }
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "container",
-          "orientation": "horizontal",
-          "columnLayout": "1_2",
-          "image": {
-            "src": null,
-            "display": "scale"
-          },
-          "styles": {
-            "block": {
-              "backgroundColor": "#FFFFFF"
-            }
-          },
-          "blocks": [
-            {
-              "type": "container",
-              "orientation": "vertical",
-              "image": {
-                "src": null,
-                "display": "scale"
-              },
-              "styles": {
-                "block": {
-                  "backgroundColor": "transparent"
-                }
-              },
-              "blocks": [
-                {
-                  "type": "text",
-                  "text": "<h3><strong style=\"display: inline-block; padding-top: 11px\">Samedi 30, 18 h</strong></h3>"
-                }
-              ]
-            },
-            {
-              "type": "container",
-              "orientation": "vertical",
-              "image": {
-                "src": null,
-                "display": "scale"
-              },
-              "styles": {
-                "block": {
-                  "backgroundColor": "transparent"
-                }
-              },
-              "blocks": [
-                {
-                  "type": "text",
-                  "text": "<h3><strong><a href=\"https://balades.baladeecologique.com/balades\" style=\"display: inline-block; padding: 11px 0\">Les vrais monstres de la nuit</a></strong></h3><p>Paimpont, avec Val Fortina<br><strong>Dès 15 €</strong></p>"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "container",
-          "orientation": "horizontal",
-          "columnLayout": false,
-          "image": {
-            "src": null,
-            "display": "scale"
-          },
-          "styles": {
-            "block": {
-              "backgroundColor": "#FFFFFF"
-            }
-          },
-          "blocks": [
-            {
-              "type": "container",
-              "orientation": "vertical",
-              "image": {
-                "src": null,
-                "display": "scale"
-              },
-              "styles": {
-                "block": {
-                  "backgroundColor": "transparent"
-                }
-              },
-              "blocks": [
-                {
-                  "type": "divider",
-                  "styles": {
-                    "block": {
-                      "backgroundColor": "transparent",
-                      "padding": "12px",
-                      "borderStyle": "solid",
-                      "borderWidth": "1px",
-                      "borderColor": "#D9E2D7"
-                    }
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "container",
-          "orientation": "horizontal",
-          "columnLayout": false,
-          "image": {
-            "src": null,
-            "display": "scale"
-          },
-          "styles": {
-            "block": {
-              "backgroundColor": "#FFFFFF"
-            }
-          },
-          "blocks": [
-            {
-              "type": "container",
-              "orientation": "vertical",
-              "image": {
-                "src": null,
-                "display": "scale"
-              },
-              "styles": {
-                "block": {
-                  "backgroundColor": "transparent"
-                }
-              },
-              "blocks": [
                 {
                   "type": "button",
                   "text": "Voir toutes les balades",
@@ -646,13 +573,13 @@
                   "styles": {
                     "block": {
                       "backgroundColor": "#FFFFFF",
-                      "borderColor": "#0B6D14",
+                      "borderColor": "#0E4B33",
                       "borderWidth": "2px",
                       "borderRadius": "10px",
                       "borderStyle": "solid",
                       "width": "240px",
                       "lineHeight": "48px",
-                      "fontColor": "#0B6D14",
+                      "fontColor": "#0E4B33",
                       "fontFamily": "Lato",
                       "fontSize": "17px",
                       "fontWeight": "bold",
@@ -665,7 +592,7 @@
                   "styles": {
                     "block": {
                       "backgroundColor": "transparent",
-                      "height": "32px"
+                      "height": "24px"
                     }
                   }
                 }
@@ -683,7 +610,7 @@
           },
           "styles": {
             "block": {
-              "backgroundColor": "#EFF4EC"
+              "backgroundColor": "#EDF6F0"
             }
           },
           "blocks": [
@@ -723,7 +650,7 @@
           },
           "styles": {
             "block": {
-              "backgroundColor": "#EFF4EC"
+              "backgroundColor": "#EDF6F0"
             }
           },
           "blocks": [
@@ -787,7 +714,7 @@
           },
           "styles": {
             "block": {
-              "backgroundColor": "#EFF4EC"
+              "backgroundColor": "#EDF6F0"
             }
           },
           "blocks": [
@@ -827,7 +754,103 @@
           },
           "styles": {
             "block": {
-              "backgroundColor": "#0B6D14"
+              "backgroundColor": "#EDF6F0"
+            }
+          },
+          "blocks": [
+            {
+              "type": "container",
+              "orientation": "vertical",
+              "image": {
+                "src": null,
+                "display": "scale"
+              },
+              "styles": {
+                "block": {
+                  "backgroundColor": "transparent"
+                }
+              },
+              "blocks": [
+                {
+                  "type": "text",
+                  "text": "<h2><strong>Une balade à offrir</strong></h2><p>Vous choisissez le montant, la personne choisit la date. Le bon arrive par e-mail, prêt à imprimer, et reste valable 12 mois.</p>"
+                },
+                {
+                  "type": "button",
+                  "text": "Offrir un bon cadeau",
+                  "url": "https://balades.baladeecologique.com/bon-cadeau",
+                  "styles": {
+                    "block": {
+                      "backgroundColor": "#FFFFFF",
+                      "borderColor": "#0E4B33",
+                      "borderWidth": "2px",
+                      "borderRadius": "10px",
+                      "borderStyle": "solid",
+                      "width": "240px",
+                      "lineHeight": "48px",
+                      "fontColor": "#0E4B33",
+                      "fontFamily": "Lato",
+                      "fontSize": "17px",
+                      "fontWeight": "bold",
+                      "textAlign": "left"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "orientation": "horizontal",
+          "columnLayout": false,
+          "image": {
+            "src": null,
+            "display": "scale"
+          },
+          "styles": {
+            "block": {
+              "backgroundColor": "#EDF6F0"
+            }
+          },
+          "blocks": [
+            {
+              "type": "container",
+              "orientation": "vertical",
+              "image": {
+                "src": null,
+                "display": "scale"
+              },
+              "styles": {
+                "block": {
+                  "backgroundColor": "transparent"
+                }
+              },
+              "blocks": [
+                {
+                  "type": "spacer",
+                  "styles": {
+                    "block": {
+                      "backgroundColor": "transparent",
+                      "height": "24px"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "orientation": "horizontal",
+          "columnLayout": false,
+          "image": {
+            "src": null,
+            "display": "scale"
+          },
+          "styles": {
+            "block": {
+              "backgroundColor": "#0E4B33"
             }
           },
           "blocks": [
@@ -889,38 +912,38 @@
     },
     "globalStyles": {
       "text": {
-        "fontColor": "#1C2A1E",
+        "fontColor": "#0A1F14",
         "fontFamily": "Lato",
         "fontSize": "16px",
         "lineHeight": "1.6"
       },
       "h1": {
-        "fontColor": "#1C2A1E",
+        "fontColor": "#0A1F14",
         "fontFamily": "Lato",
         "fontSize": "35px",
         "lineHeight": "1.2"
       },
       "h2": {
-        "fontColor": "#1C2A1E",
+        "fontColor": "#0A1F14",
         "fontFamily": "Lato",
         "fontSize": "26px",
         "lineHeight": "1.2"
       },
       "h3": {
-        "fontColor": "#1C2A1E",
+        "fontColor": "#0A1F14",
         "fontFamily": "Lato",
         "fontSize": "20px",
         "lineHeight": "1.2"
       },
       "link": {
-        "fontColor": "#0B6D14",
+        "fontColor": "#0E4B33",
         "textDecoration": "underline"
       },
       "wrapper": {
         "backgroundColor": "#FFFFFF"
       },
       "body": {
-        "backgroundColor": "#EFF4EC"
+        "backgroundColor": "#EDF6F0"
       }
     },
     "blockDefaults": {
@@ -928,13 +951,13 @@
         "styles": {
           "block": {
             "backgroundColor": "#FFCB00",
-            "borderColor": "#1C2A1E",
+            "borderColor": "#0A1F14",
             "borderWidth": "2px",
             "borderRadius": "10px",
             "borderStyle": "solid",
             "width": "240px",
             "lineHeight": "48px",
-            "fontColor": "#1C2A1E",
+            "fontColor": "#0A1F14",
             "fontFamily": "Lato",
             "fontSize": "17px",
             "fontWeight": "bold",
@@ -949,7 +972,7 @@
             "padding": "12px",
             "borderStyle": "solid",
             "borderWidth": "1px",
-            "borderColor": "#D9E2D7"
+            "borderColor": "#D3E3D8"
           }
         }
       }

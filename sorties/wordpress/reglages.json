@@ -9,14 +9,24 @@
     "color": {
       "palette": [
         {
+          "slug": "couleur-menthe",
+          "name": "Menthe",
+          "color": "#5BBA84"
+        },
+        {
+          "slug": "couleur-vanille",
+          "name": "Vanille",
+          "color": "#F7DFA8"
+        },
+        {
           "slug": "couleur-vert",
           "name": "Vert",
-          "color": "#0B6D14"
+          "color": "#0E4B33"
         },
         {
           "slug": "couleur-encre",
           "name": "Encre",
-          "color": "#1C2A1E"
+          "color": "#0A1F14"
         },
         {
           "slug": "couleur-texte-second",
@@ -29,19 +39,9 @@
           "color": "#FFCB00"
         },
         {
-          "slug": "couleur-ovale",
-          "name": "Ovale du prix, en aplat",
-          "color": "#0C7D16"
-        },
-        {
-          "slug": "couleur-ticket",
-          "name": "Ticket",
-          "color": "#FFF3C4"
-        },
-        {
           "slug": "couleur-fond",
           "name": "Fond de page",
-          "color": "#EFF4EC"
+          "color": "#EDF6F0"
         },
         {
           "slug": "couleur-surface",
@@ -51,17 +51,7 @@
         {
           "slug": "couleur-filet",
           "name": "Filet",
-          "color": "#D9E2D7"
-        },
-        {
-          "slug": "couleur-rose",
-          "name": "Rose, petites surfaces",
-          "color": "#FFBAB6"
-        },
-        {
-          "slug": "couleur-bleu",
-          "name": "Bleu, petites surfaces",
-          "color": "#37DBFF"
+          "color": "#D3E3D8"
         },
         {
           "slug": "couleur-erreur",

@@ -1,13 +1,13 @@
 // Couvre : site/ outils/lib/site.ts outils/lib/server.ts outils/lib/sheets.ts outils/controles/site.ts outils/sorties/json.ts composants/
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { addPoster, Repository } from './aide.ts'
+import { addPoster, Repository, valueOf } from './aide.ts'
 
 test('le site montre une valeur changée et une Fiche ajoutée, et refuse une image sans texte', () => {
   const design = new Repository({ forSite: true })
   addPoster(design)
-  // The green becomes the one of the oval, whose print is known (design-balades#8).
-  design.replace('valeurs/balade.tokens.json', '"#0B6D14"', '"#0C7D16"')
+  // A green whose print is known (design-balades#8), on a colour that no contrast holds.
+  design.replace('valeurs/balade.tokens.json', valueOf(design, 'filet'), '#0C7D16')
   design.write('exemples/montrer/flyer/bon.html', '<img src="../../../assets/photos/cerf.webp" width="100" height="100">\n')
   assert.equal(design.run('generer').code, 0)
 
@@ -20,9 +20,9 @@ test('le site montre une valeur changée et une Fiche ajoutée, et refuse une im
   assert.match(page, /Personnes et réservations inventées/)
   assert.match(page, /href="\/design-balades\/modeles\/essai\/index\.html"/)
   const colors = design.read('site/out/identite/couleurs/index.html')
-  assert.match(colors, /<h3 id="couleur-vert">/)
-  assert.equal(colors.match(/<code>#0C7D16<\/code>/g)?.length, 2)
-  assert.equal(colors.match(/style="background:#2F8334"/g)?.length, 2)
+  assert.match(colors, /<h3 id="couleur-filet">/)
+  assert.equal(colors.match(/<code>#0C7D16<\/code>/g)?.length, 1)
+  assert.equal(colors.match(/style="background:#2F8334"/g)?.length, 1)
 
   assert.equal(code, 1, output)
   assert.match(output, /image-alt[^\n]*\/design-balades\/montrer\/flyer\//)
@@ -63,19 +63,19 @@ test('une zone à toucher trop petite est refusée, un lien dans sa phrase et un
 test('une date ou un prix en texte courant sous 7:1 est refusé ; l’ovale, un choix et la date d’un article sont admis', () => {
   const design = new Repository({ forSite: true })
   addPoster(design)
-  design.replace('modeles/essai/index.html', '</head>', '<link rel="stylesheet" href="../../composants/base.css"><style>.vert { color: var(--couleur-vert) }</style></head>')
+  design.replace('modeles/essai/index.html', '</head>', '<link rel="stylesheet" href="../../composants/base.css"><style>.pale { color: var(--couleur-avertissement); background: var(--couleur-fond) }</style></head>')
   design.replace(
     'modeles/essai/index.html',
     '</h1>',
-    `</h1><p class="vert">Aussi samedi 6 février</p><p class="vert">Dès 1er mars</p><p class="vert">Adulte 30&nbsp;€</p><p class="vert bel-pratique">Parking des Juteauderies</p>
-    <p class="vert">Une balade</p><p>Dimanche 7 février, 20 €</p><p class="vert" style="font-size: 24px">Lundi 8 février</p>
-    <p class="vert">Écrit <time>le 12 janvier 2027</time></p><p class="vert bel-ovale">40 €</p><button class="vert" type="button" aria-pressed="false" style="min-width: 48px; min-height: 48px">50 €</button>`,
+    `</h1><p class="pale">Aussi samedi 6 février</p><p class="pale">Dès 1er mars</p><p class="pale">Adulte 30&nbsp;€</p><p class="pale bel-pratique">Parking des Juteauderies</p>
+    <p class="pale">Une balade</p><p>Dimanche 7 février, 20 €</p><p class="pale" style="font-size: 24px">Lundi 8 février</p>
+    <p class="pale">Écrit <time>le 12 janvier 2027</time></p><p class="pale bel-ovale">40 €</p><button class="pale" type="button" aria-pressed="false" style="min-width: 48px; min-height: 48px">50 €</button>`,
   )
   assert.equal(design.run('generer').code, 0)
 
   const { code, output } = design.run('verifier', '--controles', 'site', '--pages', 'modeles/essai')
   assert.equal(code, 1, output)
-  for (const text of ['Aussi samedi 6 février', 'Dès 1er mars', 'Adulte 30 €', 'Parking des Juteauderies']) assert.match(output, new RegExp(`info pratique « ${text} » : contraste de 6,53, il en faut 7`), output)
+  for (const text of ['Aussi samedi 6 février', 'Dès 1er mars', 'Adulte 30 €', 'Parking des Juteauderies']) assert.match(output, new RegExp(`info pratique « ${text} » : contraste de 6,\\d\\d, il en faut 7`), output)
   assert.equal(output.match(/info pratique/g)?.length, 4, output)
 })
 
@@ -102,4 +102,43 @@ test('sur un téléphone, un texte à 200 % coupé, un menu qu’Échap ne ferme
   assert.match(output, /Échap ne ferme pas le menu/)
   assert.match(output, /l’en-tête ne suit pas l’ordre de lecture : Accueil/)
   assert.doesNotMatch(output, /« (Balades|Défilement) »/)
+})
+
+test('à 320 px de large, une page qui déborde est refusée, même si elle tient à 390 px', () => {
+  const design = new Repository({ forSite: true })
+  addPoster(design)
+  design.replace('modeles/essai/modele.json', '"hauteur": 420', '"hauteur": 420, "telephone": 844')
+  design.replace('modeles/essai/index.html', '</h1>', '</h1><p style="width: 340px">Une ligne large</p>')
+  assert.equal(design.run('generer').code, 0)
+
+  const { code, output } = design.run('verifier', '--controles', 'site', '--pages', 'modeles/essai')
+  assert.equal(code, 1, output)
+  assert.match(output, /à 320 px, déborde de \d+ px/)
+})
+
+test('d’une carte à l’autre, un lieu sur deux lignes, ou absent, ne décale ni le guide ni le prix ; une partie décalée est refusée', () => {
+  const design = new Repository({ forSite: true })
+  addPoster(design)
+  const card = (place: string, guide: string, style = '') => `<li class="bel-paysage">
+    <div class="bel-paysage__image"></div>
+    <div class="bel-paysage__quand"><p class="bel-paysage__date">samedi <b>16</b> janvier</p></div>
+    <h2 class="bel-paysage__titre"><a href="#s">Les petits fruits</a></h2>
+    <div class="bel-paysage__ou">${place && `<p class="bel-pratique"><span></span>${place}</p>`}<p style="${style}"><span></span><span>${guide}</span></p></div>
+    <div class="bel-paysage__combien"><p>8 places</p></div>
+  </li>`
+  const styles = ['base', 'colline', 'paysage'].map((name) => `<link rel="stylesheet" href="../../composants/${name}.css">`).join('')
+  design.replace('modeles/essai/modele.json', '"largeur": 297', '"largeur": 640')
+  design.replace('modeles/essai/index.html', '</head>', `${styles}</head>`)
+  const grid = (...cards: string[]) => `<ul class="bel-paysages" style="width: 530px; max-width: 100%">${cards.join('')}</ul>`
+  const level = grid(card('Forêt domaniale de Rennes, à Liffré', 'Vera'), card('Concoret', 'Valentin'))
+  const lower = grid(card('Paimpont', 'Vera'), card('Paimpont', 'Val', 'position: relative; top: 12px'))
+  const placeless = grid(card('Concoret', 'Vera'), card('', 'Valentin'))
+  design.replace('modeles/essai/index.html', '</h1>', `</h1><div id="s">${level}${placeless}${lower}</div>`)
+  assert.equal(design.run('generer').code, 0)
+
+  const { code, output } = design.run('verifier', '--controles', 'site', '--pages', 'modeles/essai')
+  assert.equal(code, 1, output)
+  assert.match(output, /cartes voisines : « Val » n’est pas à la hauteur de « Vera »/)
+  // The only fault: a place on two lines, or none, does not move the guide.
+  assert.equal(output.match(/^ {4}✖/gm)?.length, 1, output)
 })

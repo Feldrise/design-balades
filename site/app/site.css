@@ -26,8 +26,8 @@ main:focus {
   margin-inline: auto;
   padding-inline: var(--espace-24);
 }
-/* A link drawn as an element keeps the colour of the element. */
-a:where(:not([class*="bel-"])) {
+/* A link drawn as an element, or inside an example, keeps the colour of the element. */
+a:where(:not([class*="bel-"], .exemple *)) {
   color: var(--couleur-vert);
   text-underline-offset: 3px;
 }
@@ -389,7 +389,7 @@ h2.bel-titre {
   max-width: none;
 }
 .texte :is(h2, h3, h4),
-.fiche article h3 {
+.fiche article h3:where(:not(.exemple *)) {
   color: var(--couleur-encre);
   font-family: var(--police-titre);
   line-height: 1.2;
@@ -400,7 +400,7 @@ h2.bel-titre {
   font-size: var(--texte-26);
 }
 .texte h3,
-.fiche article h3 {
+.fiche article h3:where(:not(.exemple *)) {
   margin: var(--espace-32) 0 var(--espace-8);
   font-size: var(--texte-20);
 }

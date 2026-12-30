@@ -11,18 +11,44 @@ Arrêter le pouce sur Instagram ou Facebook, puis donner la date.
 
 <!-- modele: publication -->
 
+**Les découpes** est la mise en page par défaut. [Montrer, en bref](principes.md) dit quand prendre les autres.
+
 ## De quoi c'est fait
 
-1. **Une accroche** en trois lignes courtes. L'humour y est bienvenu.
-2. **Le vivant et un Personnage** qui le montre.
-3. **La date, la balade, le prix, le lieu et le guide.**
-4. **Le geste, en jaune** : « Réserver : lien en bio ». Une adresse ne se touche pas dans une image.
+1. **Une accroche** en deux ou trois lignes courtes. L'humour y est bienvenu.
+2. **Le vivant et un Personnage** qui le regarde, puis une Colline.
+3. **La date, la balade, le lieu, le guide et le prix**, sur un seul aplat.
+4. **Le geste, en jaune** : « Lien en bio ». Une adresse ne se touche pas dans une image.
 
-Copier `modeles/publication` dans `productions/`, changer le contenu, puis `pnpm bel exporter productions/<nom>` : un PNG de 1080 × 1350.
+Copier le Modèle choisi dans `productions/`, changer le contenu, puis `pnpm bel exporter productions/<nom>` : un PNG de 1080 × 1350. Les réglages sont ceux de [l'affiche](affiche-balade.md).
 
 ## Variantes et états
 
+### Plein champ
+
+<!-- modele: publication-plein-champ -->
+
+### Le grand regard
+
+<!-- modele: publication-grand-regard -->
+
+Une devinette lui va bien. La réponse va dans la légende, relue par un guide.
+
+### La photo entière
+
+<!-- modele: publication-photo-entiere -->
+
+### La phrase, sans photo
+
+<!-- modele: publication-phrase -->
+
+Le Personnage montre les mots : il regarde toujours quelque chose.
+
+### Dans toutes
+
 Pour décliner une affiche, reprendre sa photo et sa date, et changer le titre : l'affiche dit le nom de la balade, la publication donne envie. Le portrait du guide est permis, à la place du vivant.
+
+**À la suite**, varier les mises en page et les couleurs : deux publications voisines ne se ressemblent pas.
 
 Il n'y a pas de logo : le nom et la pastille du compte sont déjà au-dessus de l'image.
 

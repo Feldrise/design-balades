@@ -52,7 +52,7 @@ Une règle **Bloquante** n'a pas d'exception. On s'écarte d'un **Conseil** en d
 ### Accessibilité
 
 - **Contraste.** WCAG 2.2, niveau AA, partout : 4,5:1 pour un texte courant, 3:1 pour un grand texte (24 px, ou 18,7 px en gras) et pour ce qui se manipule. _Vérifier : la commande de vérification pour les valeurs, un outil de contraste pour un texte posé sur une photo._
-- **Infos pratiques.** Date, lieu et prix à 7:1 en texte courant, 4,5:1 en grand texte. Le prix de l'ovale est toujours répété à l'encre, dans le même Ticket ou à côté. _Vérifier : chercher le prix en encre sur chaque image de l'écran._
+- **Infos pratiques.** Date, lieu et prix à 7:1 en texte courant, 4,5:1 en grand texte. Le prix de l'ovale est toujours répété à l'encre, dans le même Ticket ou à côté. Dans Montrer, elles sont toujours sur un aplat, jamais sur une photo. _Vérifier : chercher le prix en encre sur chaque image de l'écran._
 - **Zone à toucher.** 44 px au moins, dans les deux sens. _Vérifier : mesurer le plus petit bouton sur un écran de 390 px._
 - **Taille du texte.** 16 px au moins pour un texte courant, 14 pour une mention, 13 dans les tables de l'espace guide. Tout reste utilisable quand le texte est agrandi à 200 %. _Vérifier : agrandir à 200 % et refaire le parcours._
 - **Taille imprimée.** 9 points au moins sur un document tenu en main, 18 points pour les infos pratiques d'une A3. QR code de 3 cm au moins, avec l'adresse écrite à côté. _Vérifier : mesurer sur le PDF à taille réelle._
@@ -75,8 +75,7 @@ Une règle **Bloquante** n'a pas d'exception. On s'écarte d'un **Conseil** en d
 - **Logo intact.** Ni redessiné, ni recoloré, ni déformé, ni découpé. _Vérifier : comparer avec le fichier de référence._
 - **Notre nom.** « Balade EcoLogique », avec ses deux majuscules. _Vérifier : chercher « écologique » dans les textes._
 - **Nos valeurs seulement.** Aucune couleur, police ou taille hors du fichier de valeurs. Les affiches règlent leurs tailles dans leurs Modèles. _Vérifier : la commande de vérification._
-- **Le jaune, pour « à vous ».** Il ne sert qu'à ce qui attend un geste : réserver, offrir, payer, confirmer. _Vérifier : pointer chaque jaune et dire quel geste il attend._
-- **Rose et bleu.** Jamais en texte sur un fond clair. _Vérifier : la commande de vérification et l'œil._
+- **Le jaune, pour « à vous ».** Il ne sert qu'à ce qui attend un geste : réserver, offrir, payer, confirmer. Il est toujours cerné d'encre. _Vérifier : pointer chaque jaune, dire quel geste il attend et voir son contour._
 
 <!-- bloquantes:fin -->
 

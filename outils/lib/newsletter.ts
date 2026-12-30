@@ -1,22 +1,36 @@
 // The newsletter of the month, from `modeles/newsletter/contenu.json`: the blocks of MailPoet's own editor (format read in
 // its version 5.48.0), and the same blocks drawn as a page, as its renderer does. One list of blocks makes both.
+import { colorAt, type Paysage, type PaysageColor, paysageFile, SIZE } from './paysage.ts'
 import { read, Refusal } from './repo.ts'
 import type { Value } from './values.ts'
 
 export const NEWSLETTER = 'modeles/newsletter'
 
-interface Photo {
-  photo: string
-  /** In px, as shown; the file is twice as large. */
-  cadrage: [number, number]
-}
-interface Ramble {
-  titre: string
-  lien: string
-  infos: string
-  prix: string
+interface Ramble extends Paysage {
   date: string
+  heure: string
+  titre: string
+  texte: string
+  lieu: string
+  guide: string
+  /** « dès 15 € », or « Complet ». */
+  prix: string
+  bouton: string
+  lien: string
+  /** Not in the file: given by `readContent`, from its place among all the balades of the newsletter. */
+  couleur: PaysageColor
 }
+interface Piece {
+  titre: string
+  texte: string
+  photo?: string
+  /** In px, as shown; the file is twice as large. */
+  cadrage?: [number, number]
+  lien?: string
+  bouton?: string
+}
+/** Their order is the one of the newsletter: a month may start with its news. */
+export type Part = { type: 'bonjour'; titre: string; texte: string } | { type: 'balades'; balades: Ramble[]; bouton: string } | { type: 'nouvelles'; nouvelles: Piece[] }
 export interface Content {
   sujet: string
   apercu: string
@@ -24,21 +38,37 @@ export interface Content {
   images: string
   programme: string
   enTete: { modele: string; alt: string }
-  bonjour: { titre: string; texte: string }
-  prochaine: Photo & Ramble & { texte: string; bouton: string }
-  ensuite: { titre: string; balades: Ramble[]; bouton: string }
-  guetter: Photo & { titre: string; texte: string }
+  parties: Part[]
   pied: { texte: string }
 }
 /** A price or an hour is never cut from its unit, nor a question from its mark. */
 const typeset = (text: string) => text.replace(/ (?=[€?!:;»]|h\b)/g, '\u00a0').replace(/(« |Dès )/g, (start) => `${start.trimEnd()}\u00a0`)
-export const readContent = () => JSON.parse(typeset(read(`${NEWSLETTER}/contenu.json`)).replace(/"\u00a0:/g, '":')) as Content
+const KINDS = ['bonjour', 'balades', 'nouvelles']
+export function readContent(): Content {
+  const content = JSON.parse(typeset(read(`${NEWSLETTER}/contenu.json`)).replace(/"\u00a0:/g, '":')) as Content
+  for (const { type } of content.parties) if (!KINDS.includes(type)) throw new Refusal(`${NEWSLETTER}/contenu.json : partie inconnue, ${type}. Au choix : ${KINDS.join(', ')}.`)
+  // Once for the images and for the blocks: news between two balades do not start the colours again.
+  for (const [place, ramble] of ramblesOf(content).entries()) ramble.couleur = colorAt(place)
+  return content
+}
+
+const ramblesOf = (content: Content) => content.parties.flatMap((part) => (part.type === 'balades' ? part.balades : []))
+const newsOf = (content: Content) => content.parties.flatMap((part) => (part.type === 'nouvelles' ? part.nouvelles : []))
 
 /** The images it shows, in formats that every mailbox reads: `pnpm bel newsletter` makes them. */
-export const imagesOf = (content: Content) => ({ logo: 'logo.png', header: 'en-tete.jpg', next: `${content.prochaine.photo}.jpg`, watch: `${content.guetter.photo}.jpg` })
+export const imagesOf = (content: Content) => ({
+  logo: 'logo.png',
+  header: 'en-tete.jpg',
+  rambles: ramblesOf(content),
+  photos: newsOf(content).flatMap(({ photo, cadrage = [180, 180] }) => (photo ? [{ photo, cadrage }] : [])),
+})
+/** The same, as a list of files. */
+export function filesOf(content: Content): string[] {
+  const { logo, header, rambles, photos } = imagesOf(content)
+  return [logo, header, ...rambles.map((ramble) => paysageFile(ramble, ramble.couleur)), ...photos.map(({ photo }) => `${photo}.jpg`)]
+}
 
-/** The width of a MailPoet e-mail, and its side margins. */
-const WIDTH = 660
+const WIDTH = SIZE[0]
 
 type Style = Record<string, string>
 type Block =
@@ -130,36 +160,50 @@ function blocksOf(content: Content, get: Get): Block[] {
   })
   const space = (height: string): Block => ({ type: 'spacer', styles: { block: { backgroundColor: 'transparent', height: get(height) } } })
   const button = (label: string, url: string, own: Style = {}): Block => ({ type: 'button', text: label, url, styles: { block: { ...blockDefaults.button.styles.block, ...own } } })
-  const rule: Block = { type: 'divider', styles: blockDefaults.divider.styles }
-  const { bonjour, prochaine, ensuite, guetter, pied } = content
-  const link = ({ lien, titre }: Ramble) => heading(3, `<a href="${lien}" style="${TALL}">${titre}</a>`)
+  /** The words of a flat colour: on the green they are white. MailPoet keeps the style of a span, and its editor shows it. */
+  const on = (color: PaysageColor) => (html: string) => (color === 'vert' ? `<span style="color: ${white}">${html}</span>` : html)
+
+  const ramble = (one: Ramble): Block => {
+    const color = one.couleur
+    const say = on(color)
+    // « samedi 16 janvier »: the day is what one looks for first.
+    const day = one.date.replace(/\d+/, (number) => `<span style="font-size: ${get('texte-46')}; line-height: 1">${number}</span>`)
+    return row(get(`couleur-${color}`), [
+      [
+        image(paysageFile(one, color), one.photo ? altOf(one.photo) : '', SIZE, one.lien, true),
+        text(`<p>${say(strong(day))}<br>${say(strong(one.heure))}</p>`),
+        text(`${heading(2, say(one.titre))}<p>${say(one.texte)}</p>`),
+        text(`<p>${say(`${strong(one.lieu)}<br>avec ${one.guide}<br>${strong(one.prix)}`)}</p>`),
+        button(one.bouton, one.lien),
+        space('espace-32'),
+      ],
+    ])
+  }
+  const news = ({ titre, texte, photo, cadrage = [180, 180], lien, bouton }: Piece): Block[] => {
+    const words = [text(`${heading(2, titre)}<p>${texte}</p>`), ...(lien && bouton ? [button(bouton, lien, { backgroundColor: paper, borderColor: green, fontColor: green })] : [])]
+    return [row(page, photo ? [[image(`${photo}.jpg`, altOf(photo), cadrage, '', false)], words] : [words], photo ? '1_2' : false), row(page, [[space('espace-24')]])]
+  }
+  const draw = (part: Part): Block[] => {
+    switch (part.type) {
+      case 'bonjour':
+        return [row(paper, [[space('espace-16'), text(`${heading(1, part.titre)}<p>${part.texte}</p>`), space('espace-24')]])]
+      case 'balades':
+        return [...part.balades.map(ramble), row(paper, [[space('espace-24'), button(part.bouton, content.programme, { backgroundColor: paper, borderColor: green, fontColor: green }), space('espace-24')]])]
+      case 'nouvelles':
+        return [row(page, [[space('espace-24')]]), ...part.nouvelles.flatMap(news)]
+    }
+  }
   return [
     row(page, [[space('espace-16'), image(images.logo, 'Balade EcoLogique', [160, 47], content.programme, false), space('espace-8')]]),
     row(paper, [[image(images.header, content.enTete.alt, [WIDTH, WIDTH / 2], content.programme, true)]]),
-    row(paper, [[space('espace-16'), text(`${heading(1, bonjour.titre)}<p>${bonjour.texte}</p>`), space('espace-16')]]),
-    row(paper, [
-      [
-        image(images.next, altOf(prochaine.photo), prochaine.cadrage, prochaine.lien, true),
-        space('espace-8'),
-        text(`${heading(2, prochaine.date)}${link(prochaine)}<p>${prochaine.infos}<br>${strong(prochaine.prix)}</p>`),
-        text(`<p>${prochaine.texte}</p>`),
-        button(prochaine.bouton, prochaine.lien),
-        space('espace-32'),
-      ],
-    ]),
-    row(paper, [[text(heading(2, ensuite.titre)), rule]]),
-    ...ensuite.balades.flatMap((ramble) => [row(paper, [[text(`<h3><strong style="display: inline-block; padding-top: 11px">${ramble.date}</strong></h3>`)], [text(`${link(ramble)}<p>${ramble.infos}<br>${strong(ramble.prix)}</p>`)]], '1_2'), row(paper, [[rule]])]),
-    row(paper, [[button(ensuite.bouton, content.programme, { backgroundColor: paper, borderColor: green, fontColor: green }), space('espace-32')]]),
-    row(page, [[space('espace-24')]]),
-    row(page, [[image(images.watch, altOf(guetter.photo), guetter.cadrage, '', false)], [text(`${heading(2, guetter.titre)}<p>${guetter.texte}</p>`)]], '1_2'),
-    row(page, [[space('espace-24')]]),
+    ...content.parties.flatMap(draw),
     row(green, [
       [
         space('espace-12'),
         {
           type: 'footer',
           // MailPoet drops the paragraphs of a footer: each link takes its own line.
-          text: [pied.texte, ...LINKS.map(([address, label]) => `<a href="[link:${address}]" style="${TALL}">${label}</a>`)].join('<br>'),
+          text: [content.pied.texte, ...LINKS.map(([address, label]) => `<a href="[link:${address}]" style="${TALL}">${label}</a>`)].join('<br>'),
           styles: {
             block: { backgroundColor: 'transparent' },
             text: { fontColor: white, fontFamily: get('police-texte'), fontSize: get('texte-14'), textAlign: 'left' },
@@ -216,12 +260,12 @@ export function page(content: Content): string {
       }
       case 'button': {
         const { textAlign, width, ...style } = block.styles.block
-        return `<tr><td class="marge" style="text-align: ${textAlign}"><a class="bouton" href="${block.url}" style="${css({ ...style, width: width ?? '' })}">${block.text}</a></td></tr>`
+        return `<tr><td class="marge" style="text-align: ${textAlign}"><a href="${block.url}" class="bouton" style="${css({ ...style, width: width ?? '' })}">${block.text}</a></td></tr>`
       }
       case 'image': {
         const width = Math.min(Number.parseInt(block.width, 10), block.fullWidth ? column : column - 40)
         const picture = `<img src="${block.src.slice(content.images.length)}" width="${width}" alt="${block.alt}">`
-        return `<tr><td${block.fullWidth ? '' : ' class="marge"'}>${block.link ? `<a class="image" href="${block.link}">${picture}</a>` : picture}</td></tr>`
+        return `<tr><td${block.fullWidth ? '' : ' class="marge"'}>${block.link ? `<a href="${block.link}" class="image">${picture}</a>` : picture}</td></tr>`
       }
       default:
         return `<tr><td class="marge pied" style="${css(block.styles.text)}">${local(block.text)}</td></tr>`
