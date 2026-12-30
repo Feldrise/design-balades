@@ -29,7 +29,7 @@ Le guide donne une photo, une date et trois lignes. Rien d'autre ne change.
 
 1. Choisir la mise en page d'après la photo, puis copier son Modèle : `cp -r modeles/affiche-balade productions/ma-balade`. Le dossier `productions/` reste sur l'ordinateur.
 2. Dans `index.html`, changer le titre, la date et les trois lignes, puis la photo. Quatre réglages la placent, en centièmes de la largeur : `--haut`, `--x`, `--y`, et `--tourne` en degrés. Une Colline a sa hauteur, `--haut`, et son `--relief`.
-3. `pnpm bel qr <adresse> productions/ma-balade/qr.svg`, puis écrire la même adresse dans `data-qr` et en toutes lettres.
+3. `pnpm bel qr <adresse> productions/ma-balade/qr.svg`, puis écrire la même adresse dans `data-qr` et en toutes lettres. Dans une copie, ce bloc se change à la main ; dans les Modèles, il vient de `morceaux/affiche-reserver.html`.
 4. `pnpm bel exporter productions/ma-balade` donne le PDF pour l'imprimeur et un aperçu de son rendu sur le papier. Avec `--png`, une image pour un écran.
 
 La commande relit le fichier produit : tailles, contrastes, textes qui débordent ou cachés, QR code. Elle affiche la finesse de chaque photo et l'encre moyenne, et signale un dépassement du [repère](../identite/sobriete.md).
