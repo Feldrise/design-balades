@@ -149,11 +149,22 @@ async function reread(pdf: Uint8Array, printer: Printer): Promise<Report> {
   return { errors, notes: [names.length === 0 ? 'polices : aucune, textes en tracés' : `polices dans le fichier : ${[...new Set(names)].sort().join(', ')}`] }
 }
 
-/** How far the paper is from the page, in percent of grey: a shrunk page or a lost photo shows, dull inks do not. */
+/**
+ * How far the paper is from the page, in percent of grey: a shrunk page or a lost photo shows, dull inks do not. Paper has no deep black, and
+ * versions of Ghostscript disagree on it: the tones of the paper are first brought to those of the page, by the straight line that fits best.
+ */
 async function distance(page: Buffer, paper: Buffer): Promise<number> {
   const grey = (image: Buffer) => sharp(image).flatten({ background: 'white' }).resize(200, 280, { fit: 'fill' }).greyscale().raw().toBuffer()
   const [a, b] = await Promise.all([grey(page), grey(paper)])
-  return (a.reduce((sum, value, index) => sum + Math.abs(value - (b[index] ?? 0)), 0) * 100) / 255 / a.length
+  const mean = (values: Buffer) => values.reduce((sum, value) => sum + value, 0) / values.length
+  const [meanA, meanB] = [mean(a), mean(b)]
+  let [shared, spread] = [0, 0]
+  b.forEach((value, index) => {
+    shared += (value - meanB) * ((a[index] ?? 0) - meanA)
+    spread += (value - meanB) ** 2
+  })
+  const slope = spread === 0 ? 0 : shared / spread
+  return (b.reduce((sum, value, index) => sum + Math.abs(meanA + slope * (value - meanB) - (a[index] ?? 0)), 0) * 100) / 255 / b.length
 }
 
 /** The mean of the four inks added up, in percent, inside the cut. */
