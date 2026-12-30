@@ -103,6 +103,22 @@ const measured = (page: Page) =>
     return errors
   })
 
+/** In a grid of Paysages, one compares along a line: each information is as high as the same one of the card beside. */
+const misaligned = (page: Page) =>
+  page.evaluate((wrong) => {
+    const parts = ['quand', 'titre', 'ou > .bel-pratique', 'ou > p:not(.bel-pratique, .bel-paysage__aussi)', 'aussi', 'combien'].map((part) => `.bel-paysage__${part}`)
+    const topOf = (element: Element) => element.getBoundingClientRect().top
+    const said = (element: Element) => element.textContent?.replace(/\s+/g, ' ').trim().slice(0, 40)
+    return [...document.querySelectorAll('.bel-paysage')].flatMap((card) => {
+      const before = card.previousElementSibling
+      if (!before || Math.abs(topOf(before) - topOf(card)) > 1 || card.closest(wrong)) return []
+      return parts.flatMap((part) => {
+        const [there, here] = [before.querySelector(part), card.querySelector(part)]
+        return there && here && Math.abs(topOf(there) - topOf(here)) > 1 ? [`cartes voisines : « ${said(here)} » n’est pas à la hauteur de « ${said(there)} »`] : []
+      })
+    })
+  }, WRONG)
+
 /** With a larger text or on the narrowest screen: a page wider than the screen, and words that leave their box or are cut by it. */
 const cut = (page: Page) =>
   page.evaluate((wrong) => {
@@ -238,7 +254,7 @@ async function judge(context: BrowserContext, origin: string, { address, screens
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
     // At the end of the page, where a bar that sticks to the bottom hides nothing: axe takes what it covers for a small target.
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
-    for (const error of new Set([...(await violations(page)), ...(await measured(page)), ...(await tooPale(page)), ...(await readingOrder(page)), ...(await menuCloses(page))])) onScreens.set(error, [...(onScreens.get(error) ?? []), name])
+    for (const error of new Set([...(await violations(page)), ...(await measured(page)), ...(await misaligned(page)), ...(await tooPale(page)), ...(await readingOrder(page)), ...(await menuCloses(page))])) onScreens.set(error, [...(onScreens.get(error) ?? []), name])
   }
   const phone = screens.find(({ width }) => width < 600)
   if (phone) {

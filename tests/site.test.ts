@@ -115,3 +115,29 @@ test('à 320 px de large, une page qui déborde est refusée, même si elle tien
   assert.equal(code, 1, output)
   assert.match(output, /à 320 px, déborde de \d+ px/)
 })
+
+test('d’une carte à l’autre, un lieu sur deux lignes ne décale ni le guide ni le prix ; une partie décalée est refusée', () => {
+  const design = new Repository({ forSite: true })
+  addPoster(design)
+  const card = (place: string, guide: string, style = '') => `<li class="bel-paysage">
+    <div class="bel-paysage__image"></div>
+    <div class="bel-paysage__quand"><p class="bel-paysage__date">samedi <b>16</b> janvier</p></div>
+    <h2 class="bel-paysage__titre"><a href="#s">Les petits fruits</a></h2>
+    <div class="bel-paysage__ou"><p class="bel-pratique"><span></span>${place}</p><p style="${style}"><span></span><span>${guide}</span></p></div>
+    <div class="bel-paysage__combien"><p>8 places</p></div>
+  </li>`
+  const styles = ['base', 'colline', 'paysage'].map((name) => `<link rel="stylesheet" href="../../composants/${name}.css">`).join('')
+  design.replace('modeles/essai/modele.json', '"largeur": 297', '"largeur": 640')
+  design.replace('modeles/essai/index.html', '</head>', `${styles}</head>`)
+  const grid = (...cards: string[]) => `<ul class="bel-paysages" style="width: 530px; max-width: 100%">${cards.join('')}</ul>`
+  const level = grid(card('Forêt domaniale de Rennes, à Liffré', 'Vera'), card('Concoret', 'Valentin'))
+  const lower = grid(card('Paimpont', 'Vera'), card('Paimpont', 'Val', 'position: relative; top: 12px'))
+  design.replace('modeles/essai/index.html', '</h1>', `</h1><div id="s">${level}${lower}</div>`)
+  assert.equal(design.run('generer').code, 0)
+
+  const { code, output } = design.run('verifier', '--controles', 'site', '--pages', 'modeles/essai')
+  assert.equal(code, 1, output)
+  assert.match(output, /cartes voisines : « Val » n’est pas à la hauteur de « Vera »/)
+  // The only fault: a place on two lines is no reason to go down.
+  assert.equal(output.match(/^ {4}✖/gm)?.length, 1, output)
+})
