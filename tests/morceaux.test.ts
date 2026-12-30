@@ -44,6 +44,13 @@ test('un e-mail sans texte de remplacement, ou qui n’est complet qu’avec ses
   assert.match(output, /email-code : une image sans texte de remplacement/)
 })
 
+test('une balade annulée n’a pas d’image de fête ; les cinq autres ont leur haut menthe', () => {
+  const design = new Repository()
+  const images = (name: string) => [...design.read(mail(name)).matchAll(/<img src="([^"]+)"/g)].map(([, file]) => file)
+  assert.deepEqual(images('annulation'), ['logo.png'])
+  for (const name of EMAILS.filter((one) => one !== 'annulation')) assert.equal(images(name).length, 2, name)
+})
+
 test('la page où l’on est se voit dans l’en-tête commun', () => {
   const design = new Repository()
   assert.match(design.read('modeles/programme/index.html'), /aria-current="page">Balades<\/a>/)
