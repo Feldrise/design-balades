@@ -137,16 +137,22 @@ header .site-logo-img .custom-logo-link img {
   font-family: var(--police-titre);
 }
 
-/* Une page avec une Scène d'ouverture : les blocs sont posés sur le fond, à toute la largeur. */
-.bel-avec-ouverture.ast-separate-container .ast-article-single {
+/* Une page avec un haut et sa Colline : les blocs sont posés sur le fond, et l'aplat touche l'en-tête et les deux bords. */
+.bel-avec-haut {
+  overflow-x: clip;
+}
+.bel-avec-haut.ast-separate-container .ast-article-single {
   padding: 0;
   border-radius: 0;
   background: none;
 }
-.bel-avec-ouverture.ast-separate-container #primary {
+.bel-avec-haut.ast-separate-container #primary {
   width: 100%;
-  margin: 0;
+  margin: 0 0 var(--espace-48);
   padding: 0;
+}
+.bel-avec-haut .entry-content {
+  margin: 0;
 }
 
 /* Les formulaires, dont l'inscription à la newsletter. */

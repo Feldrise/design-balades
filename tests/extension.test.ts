@@ -23,6 +23,16 @@ test('l’extension se construit avec nos valeurs, nos polices et nos éléments
   execFileSync('unzip', ['-tq', join(design.path, 'wordpress/construit/balade-ecologique.zip')])
 })
 
+test('le haut de page s’insère tout fait, avec sa Colline ; l’éditeur n’a que la palette des valeurs', () => {
+  const design = new Repository()
+  assert.equal(design.run('extension').code, 0)
+  assert.match(design.read(`${PLACE}/compositions/ouverture.php`), /bel-haut[^]*<h1[^]*is-style-jaune[^]*wp:image/)
+  assert.match(design.read(`${PLACE}/elements.css`), /--colline-page:/)
+  const { palette } = JSON.parse(design.read(`${PLACE}/reglages.json`)).settings.color as { palette: { color: string }[] }
+  const source = Object.values((JSON.parse(design.read('valeurs/balade.tokens.json')) as { couleur: Record<string, { $value?: string }> }).couleur).flatMap((value) => value.$value ?? [])
+  assert.deepEqual(palette.map(({ color }) => color).sort(), source.sort())
+})
+
 test('l’éditeur de la vitrine ne reçoit pas la taille réservée aux tables de l’espace guide', () => {
   const settings = JSON.parse(new Repository().read('sorties/wordpress/reglages.json')).settings
   const sizes = settings.typography.fontSizes.map((size: { slug: string }) => size.slug)
