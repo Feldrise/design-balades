@@ -55,12 +55,12 @@ export const command: CommandLine = {
         .toFile(file(`assets/email/haut-${name}.png`))
       console.log(`écrit : assets/email/haut-${name}.png (${Math.round(statSync(file(`assets/email/haut-${name}.png`)).size / 1000)} Ko)`)
     }
-    // The PDF of the bon draws its hills itself; these two stand on them, so their background stays transparent. 300 dots per inch.
+    // The PDF of the bon draws its hills itself; these two stand on them, so their background stays transparent, in full colours: its library loses the soft edges of a palette.
     for (const [name, image] of [
-      ['cerf', sharp(file('assets/photos/cerf.webp')).flop().resize({ height: 600 })],
+      ['cerf', sharp(file('assets/photos/cerf.webp')).flop().resize({ height: 480 })],
       ['personnage', sharp(file('assets/personnages/dos.svg'), { density: 300 }).resize({ height: 252 })],
     ] as const) {
-      const { size } = await image.png({ palette: true, quality: 90 }).toFile(file(`assets/bon-cadeau/${name}.png`))
+      const { size } = await image.png({ compressionLevel: 9 }).toFile(file(`assets/bon-cadeau/${name}.png`))
       console.log(`écrit : assets/bon-cadeau/${name}.png (${Math.round(size / 1000)} Ko)`)
     }
     return true
