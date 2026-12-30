@@ -79,6 +79,28 @@ test('l’ordre des parties se change dans le contenu seul', () => {
   assert.equal(design.run('verifier', '--controles', 'modeles').code, 0)
 })
 
+test('des balades coupées par les nouvelles gardent la suite des couleurs, et leurs images', () => {
+  const design = new Repository()
+  interface Part {
+    type: string
+    balades?: object[]
+  }
+  const content = JSON.parse(design.read('modeles/newsletter/contenu.json')) as { parties: Part[] }
+  const of = (type: string) => content.parties.find((part) => part.type === type)!
+  const [rambles, news] = [of('balades'), of('nouvelles')]
+  const [first, ...others] = rambles.balades!
+  content.parties = [of('bonjour'), { ...rambles, balades: [first!] }, news, { ...rambles, balades: others }]
+  design.write('modeles/newsletter/contenu.json', JSON.stringify(content))
+  assert.equal(design.run('generer').code, 0)
+
+  const colors = ['vert', 'vanille', 'menthe', 'vanille'].map((color) => valueOf(design, color))
+  const shown = rows(design).filter(({ blocks }) => blocks.some((block) => block.type === 'button' && block.styles?.block?.backgroundColor === valueOf(design, 'jaune')))
+  assert.deepEqual(shown.map(({ color }) => color), colors)
+  // Every image it asks for is one that « pnpm bel newsletter » makes: those of the same four balades, in the same order.
+  const { code, output } = design.run('verifier', '--controles', 'modeles')
+  assert.equal(code, 0, output)
+})
+
 test('une photo, une couleur et un Personnage donnent l’image d’une balade : sa taille, son poids, sa couleur', async () => {
   const design = new Repository()
   const photo = join(design.path, 'ma photo.jpg')

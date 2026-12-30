@@ -37,7 +37,7 @@ export const command: CommandLine = {
     const { png, report } = await withStudio((studio) => picture(studio, readVisual(content.enTete.modele)))
     for (const error of report.errors) console.log(`    ✖ ${error}`)
     save(`${NEWSLETTER}/${files.header}`, await jpeg(sharp(png)))
-    for (const { ramble, color } of files.rambles) await saveRamble(NEWSLETTER, ramble, color)
+    for (const ramble of files.rambles) await saveRamble(NEWSLETTER, ramble, ramble.couleur)
     // Twice the size shown, for a sharp screen.
     for (const { photo, cadrage } of files.photos)
       save(`${NEWSLETTER}/${photo}.jpg`, await jpeg(sharp(join(ROOT, `assets/photos/${photo}.webp`)).resize(cadrage[0] * 2, cadrage[1] * 2, { fit: 'cover', position: 'attention' })))

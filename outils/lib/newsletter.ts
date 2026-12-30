@@ -17,6 +17,8 @@ interface Ramble extends Paysage {
   prix: string
   bouton: string
   lien: string
+  /** Not in the file: given by `readContent`, from its place among all the balades of the newsletter. */
+  couleur: PaysageColor
 }
 interface Piece {
   titre: string
@@ -45,6 +47,8 @@ const KINDS = ['bonjour', 'balades', 'nouvelles']
 export function readContent(): Content {
   const content = JSON.parse(typeset(read(`${NEWSLETTER}/contenu.json`)).replace(/"\u00a0:/g, '":')) as Content
   for (const { type } of content.parties) if (!KINDS.includes(type)) throw new Refusal(`${NEWSLETTER}/contenu.json : partie inconnue, ${type}. Au choix : ${KINDS.join(', ')}.`)
+  // Once for the images and for the blocks: news between two balades do not start the colours again.
+  for (const [place, ramble] of ramblesOf(content).entries()) ramble.couleur = colorAt(place)
   return content
 }
 
@@ -55,13 +59,13 @@ const newsOf = (content: Content) => content.parties.flatMap((part) => (part.typ
 export const imagesOf = (content: Content) => ({
   logo: 'logo.png',
   header: 'en-tete.jpg',
-  rambles: ramblesOf(content).map((ramble, place) => ({ ramble, color: colorAt(place) })),
+  rambles: ramblesOf(content),
   photos: newsOf(content).flatMap(({ photo, cadrage = [180, 180] }) => (photo ? [{ photo, cadrage }] : [])),
 })
 /** The same, as a list of files. */
 export function filesOf(content: Content): string[] {
   const { logo, header, rambles, photos } = imagesOf(content)
-  return [logo, header, ...rambles.map(({ ramble, color }) => paysageFile(ramble, color)), ...photos.map(({ photo }) => `${photo}.jpg`)]
+  return [logo, header, ...rambles.map((ramble) => paysageFile(ramble, ramble.couleur)), ...photos.map(({ photo }) => `${photo}.jpg`)]
 }
 
 const WIDTH = SIZE[0]
@@ -159,8 +163,8 @@ function blocksOf(content: Content, get: Get): Block[] {
   /** The words of a flat colour: on the green they are white. MailPoet keeps the style of a span, and its editor shows it. */
   const on = (color: PaysageColor) => (html: string) => (color === 'vert' ? `<span style="color: ${white}">${html}</span>` : html)
 
-  const ramble = (one: Ramble, place: number): Block => {
-    const color = colorAt(place)
+  const ramble = (one: Ramble): Block => {
+    const color = one.couleur
     const say = on(color)
     // « samedi 16 janvier »: the day is what one looks for first.
     const day = one.date.replace(/\d+/, (number) => `<span style="font-size: ${get('texte-46')}; line-height: 1">${number}</span>`)
