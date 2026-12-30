@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Initiation à la cueillette des champignons</title>
+<link rel="stylesheet" href="../../../sorties/css/valeurs.css">
+<link rel="stylesheet" href="../../../composants/base.css">
+<link rel="stylesheet" href="../../../composants/page.css">
+<link rel="stylesheet" href="../../../composants/en-tete-et-pied.css">
+<link rel="stylesheet" href="../../../composants/bouton.css">
+<link rel="stylesheet" href="../../../composants/icones.css">
+<link rel="stylesheet" href="../../../composants/champ.css">
+<link rel="stylesheet" href="../../../composants/scene.css">
+<link rel="stylesheet" href="../../../composants/ticket.css">
+<link rel="stylesheet" href="../../../composants/ovale-du-prix.css">
+<link rel="stylesheet" href="../../../composants/photos.css">
+<link rel="stylesheet" href="../../../composants/statut.css">
+<link rel="stylesheet" href="../../../composants/guide.css">
+<style>:root{--couleur-vert:#0E5E3E;--couleur-encre:#14261C;--couleur-ovale:#0E4B33;--couleur-ticket:#F7DFA8;--couleur-fond:#EDF6F0;--couleur-filet:#D3E3D8;--champ:#5BBA84;--sur:#0A1F14;--nuit:#0E4B33;--vanille:#F7DFA8}
+.bel-page{min-height:0}.bel-pied,.bel-menu{background:var(--nuit)}.bel-page>main{overflow-x:clip}
+
+.bel-ouverture,.proto-tete{position:relative;isolation:isolate;padding-bottom:44px;margin-bottom:var(--espace-24)}
+.bel-ouverture::before,.proto-tete::before{content:"";position:absolute;z-index:-2;inset:0 -100vw;background:var(--champ)}
+.bel-ouverture::after,.proto-tete::after{content:"";position:absolute;z-index:-1;bottom:-1px;height:58px;left:50%;width:100vw;translate:-50%;background:var(--couleur-fond);mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2050C180%205%20380%2010%20600%2036S1010%2066%201200%2022V81H0Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.bel-ouverture .bel-titre,.proto-tete .bel-titre,.bel-ouverture p,.proto-tete p,.bel-ouverture .bel-lien,.proto-tete .bel-lien{color:var(--sur)}
+.bel-ouverture .bel-scene{margin-bottom:-22px}.bel-ouverture .bel-bouton{box-shadow:4px 4px 0 var(--nuit)}
+.proto-tete{padding-top:0;margin-bottom:var(--espace-32)}.proto-haut{position:relative;isolation:isolate}.proto-haut::before{content:"";position:absolute;z-index:-1;inset:-16px -100vw 0;background:var(--champ)}.proto-haut a{color:var(--sur)!important}
+</style></head>
+<body class="bel bel-page">
+<!-- morceau: app-entete, ici: Balades -->
+<a class="bel-evitement" href="#contenu">Aller au contenu</a>
+<header class="bel-entete">
+  <div class="bel-largeur bel-entete__ligne">
+    <a class="bel-entete__logo" href="colline-accueil.html"><img src="../../../assets/logo/logo.webp" alt="Balade EcoLogique, accueil" width="164" height="48"></a>
+    <nav class="bel-entete__liens" aria-label="Menu principal"><a href="colline-programme.html" aria-current="page">Balades</a><a href="colline-mes-reservations.html">Mes réservations</a></nav>
+    <a class="bel-entete__discret" href="#">Vous êtes guide&nbsp;?</a>
+    <a class="bel-bouton bel-bouton--second" href="#">Offrir un bon cadeau</a>
+    <details class="bel-entete__menu" onkeydown="if (event.key === 'Escape') { this.open = false; this.querySelector('summary').focus() }">
+      <summary aria-label="Menu"><span class="bel-icone bel-icone--ouvrir" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik00IDVoMTYiIC8+PHBhdGggZD0iTTQgMTJoMTYiIC8+PHBhdGggZD0iTTQgMTloMTYiIC8+PC9zdmc+Cg==)"></span><span class="bel-icone bel-icone--fermer" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xOCA2IDYgMTgiIC8+PHBhdGggZD0ibTYgNiAxMiAxMiIgLz48L3N2Zz4K)"></span></summary>
+      <nav class="bel-entete__panneau" aria-label="Menu"><a href="colline-accueil.html">Accueil</a><a href="colline-programme.html" aria-current="page">Balades</a><a href="colline-mes-reservations.html">Mes réservations</a><a class="bel-bouton bel-bouton--second" href="#">Offrir un bon cadeau</a><a class="bel-entete__discret" href="#">Vous êtes guide&nbsp;?</a><a class="bel-entete__discret" href="#">Se connecter</a><a class="bel-entete__discret" href="mailto:contact@baladeecologique.com">Nous écrire</a></nav>
+    </details>
+  </div>
+</header>
+<!-- /morceau -->
+<main id="contenu" tabindex="-1">
+<div class="bel-largeur" style="padding-top: var(--espace-16)">
+  <div class="proto-haut"><a class="bel-lien bel-lien--seul bel-retour" href="colline-programme.html"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Im0xMiAxOS03LTcgNy03IiAvPjxwYXRoIGQ9Ik0xOSAxMkg1IiAvPjwvc3ZnPgo=)"></span>Toutes les balades</a></div>
+  <div class="bel-colonnes proto-tete" style="align-items: flex-end">
+    <div class="bel-colonnes__contenu bel-pile bel-pile--serree" style="padding-bottom: var(--espace-24)">
+      <h1 class="bel-titre">Initiation à la cueillette des champignons</h1>
+      <p>Samedi 23 janvier à 14h, forêt domaniale de Rennes</p>
+      <p class="bel-avec"><img src="../../../assets/photos/guide-vera.webp" alt=""><span>Avec <b>Vera Lorenzetti</b></span></p>
+    </div>
+    <div class="bel-colonnes__cote" style="text-align: center; line-height: 0"><img class="bel-retourne" src="../../../assets/personnages/loupe.svg" alt="" style="height: 128px"></div>
+  </div>
+  <div class="bel-colonnes">
+    <div class="bel-colonnes__contenu bel-pile">
+      <img class="bel-photo" src="../../../assets/photos/chanterelles-feuilles.webp" alt="Chanterelles dans les feuilles mortes" style="aspect-ratio: 16 / 9">
+      <section class="bel-bloc bel-pile bel-pile--serree">
+        <h2 class="bel-titre">La balade</h2>
+        <p>La saison des chanterelles touche à sa fin&nbsp;: profitez des dernières semaines de cueillette pour apprendre à reconnaître des champignons comestibles, éviter les confusions avec les toxiques et connaître les bons gestes. Je vous accompagne dans cet apprentissage, en toute sécurité.</p>
+      </section>
+      <section class="bel-bloc bel-pile bel-pile--serree">
+        <h2 class="bel-titre">Infos pratiques</h2>
+        <dl class="bel-infos">
+          <div><dt>Rendez-vous</dt><dd>Parking des Juteauderies, forêt domaniale de Rennes</dd></div>
+          <div><dt>Durée</dt><dd>2h30, facile</dd></div>
+          <div><dt>À prévoir</dt><dd>Des vêtements longs et adaptés à la météo. Si vous en possédez&nbsp;: un panier à fond plat, un couteau à champignons, un guide d'identification, une loupe de poche.</dd></div>
+          <div><dt>Bon à savoir</dt><dd>Les enfants restent sous la supervision des adultes. Vous pourrez rentrer avec votre cueillette, après vérification par Vera.</dd></div>
+        </dl>
+      </section>
+      <section class="bel-pile bel-pile--serree">
+        <h2 class="bel-titre">Votre guide</h2>
+        <article class="bel-guide bel-guide--large"><img src="../../../assets/photos/guide-vera.webp" alt="Portrait de Vera Lorenzetti"><div class="bel-guide__texte"><h3 class="bel-titre">Vera Lorenzetti</h3><p><b>Champignons, plantes, écologie</b></p><p>Écologue, secrétaire de la Société Mycologique de Rennes. Balades, ateliers et conférences sur les champignons, les plantes et l'écologie.</p></div></article>
+      </section>
+    </div>
+    <aside class="bel-colonnes__cote bel-colonnes__cote--avant bel-pile bel-pile--serree" aria-label="Réserver">
+      <div class="bel-ticket">
+        <div class="bel-ticket__haut">
+          <span class="bel-ovale"><small>dès</small> 20&nbsp;€</span>
+          <h2 class="bel-ticket__date">Samedi<br>23 janvier</h2>
+          <p>14h, pendant 2h30</p>
+          <p>Forêt domaniale de Rennes</p>
+          <p class="bel-statut bel-statut--bientot">Plus que 3 places</p>
+        </div>
+        <div class="bel-ticket__souche">
+          <p class="bel-ticket__ligne"><span>Adulte</span><b>30 €</b></p>
+          <p class="bel-ticket__ligne"><span>Enfant (moins de 15 ans), étudiant</span><b>20 €</b></p>
+          <a class="bel-bouton bel-bouton--large" href="colline-reservation.html">Réserver</a>
+        </div>
+      </div>
+      <p class="bel-aide">Rien à payer aujourd'hui. Vous confirmez qui vient 3 jours avant la balade. Bon cadeau accepté.</p>
+      <p><b>Aussi le</b> <a class="bel-lien bel-lien--pratique bel-lien--seul" href="#">samedi 6 février à 14h</a></p>
+      <a class="bel-lien bel-lien--seul" href="#">Offrir cette balade en bon cadeau</a>
+    </aside>
+  </div>
+</div>
+</main>
+<!-- morceau: app-pied -->
+<footer class="bel-pied">
+  <div class="bel-largeur">
+    <div class="bel-pied__colonnes">
+      <div>
+        <h2 class="bel-titre">Recevez la newsletter qui annonce les balades</h2>
+        <p>Les nouvelles balades dès leur publication. Désinscription en un clic.</p>
+        <form class="bel-pied__inscription" onsubmit="return false">
+          <div class="bel-champ"><label for="newsletter">Votre e-mail</label><input id="newsletter" type="email" autocomplete="email"></div>
+          <button class="bel-bouton bel-bouton--second" type="submit">M'inscrire</button>
+        </form>
+      </div>
+      <div>
+        <h3>Pour les groupes</h3>
+        <p>École, entreprise, centre de loisirs&nbsp;: balades, ateliers et conférences sur devis.</p>
+        <a href="mailto:contact@baladeecologique.com">contact@baladeecologique.com</a>
+      </div>
+      <div>
+        <h3>Balade EcoLogique</h3>
+        <ul>
+          <li><a href="colline-programme.html">Les balades</a></li>
+          <li><a href="#">Offrir un bon cadeau</a></li>
+          <li><a href="#">Solde d'un bon cadeau</a></li>
+          <li><a href="colline-mes-reservations.html">Mes réservations</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bel-pied__bas"><span>© 2027 Balade EcoLogique</span><a href="#">Instagram</a><a href="#">Se connecter</a></div>
+  </div>
+</footer>
+<!-- /morceau -->
+<script>{const d=()=>parent.postMessage({h:document.querySelector('.bel-espace-guide')?820:document.body.scrollHeight,p:location.pathname.split('/').pop()},'*');addEventListener('load',d);new ResizeObserver(d).observe(document.body)}</script></body>
+</html>

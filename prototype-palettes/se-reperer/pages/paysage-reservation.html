@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qui vient ?</title>
+<link rel="stylesheet" href="../../../sorties/css/valeurs.css">
+<link rel="stylesheet" href="../../../composants/base.css">
+<link rel="stylesheet" href="../../../composants/page.css">
+<link rel="stylesheet" href="../../../composants/en-tete-et-pied.css">
+<link rel="stylesheet" href="../../../composants/bouton.css">
+<link rel="stylesheet" href="../../../composants/icones.css">
+<link rel="stylesheet" href="../../../composants/champ.css">
+<link rel="stylesheet" href="../../../composants/ticket.css">
+<link rel="stylesheet" href="../../../composants/compteur.css">
+<link rel="stylesheet" href="../../../composants/etapes.css">
+<link rel="stylesheet" href="../../../composants/message.css">
+<style>:root{--couleur-vert:#0E5E3E;--couleur-encre:#14261C;--couleur-ovale:#0E4B33;--couleur-ticket:#F7DFA8;--couleur-fond:#EDF6F0;--couleur-filet:#D3E3D8;--champ:#5BBA84;--sur:#0A1F14;--nuit:#0E4B33;--vanille:#F7DFA8}
+.bel-page{min-height:0}.bel-pied,.bel-menu{background:var(--nuit)}.bel-page>main{overflow-x:clip}
+
+.bel-ouverture,.proto-tete{position:relative;isolation:isolate;padding-bottom:44px;margin-bottom:var(--espace-24)}
+.bel-ouverture::before,.proto-tete::before{content:"";position:absolute;z-index:-2;inset:0 -100vw;background:var(--champ)}
+.bel-ouverture::after,.proto-tete::after{content:"";position:absolute;z-index:-1;bottom:-1px;height:58px;left:50%;width:100vw;translate:-50%;background:var(--couleur-fond);mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2050C180%205%20380%2010%20600%2036S1010%2066%201200%2022V81H0Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.bel-ouverture .bel-titre,.proto-tete .bel-titre,.bel-ouverture p,.proto-tete p,.bel-ouverture .bel-lien,.proto-tete .bel-lien{color:var(--sur)}
+.bel-ouverture .bel-scene{margin-bottom:-22px}.bel-ouverture .bel-bouton{box-shadow:4px 4px 0 var(--nuit)}
+.proto-tete{padding-top:0;margin-bottom:var(--espace-32)}.proto-haut{position:relative;isolation:isolate}.proto-haut::before{content:"";position:absolute;z-index:-1;inset:-16px -100vw 0;background:var(--champ)}.proto-haut a{color:var(--sur)!important}
+
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--espace-24)}
+.carte{--f:var(--nuit);--t:#fff;--v:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2048C220%200%20420%2060%20690%2034S1070%208%201200%2036V81H0Z%22/%3E%3C/svg%3E");position:relative;display:grid;grid-row:span 5;grid-template-rows:subgrid;gap:0;padding:0 20px 18px;border-radius:var(--coin-bloc);overflow:hidden;background:var(--f);color:var(--t)}
+.carte:nth-child(4n+2){--f:var(--vanille);--t:var(--encre);--v:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2024C250%2070%20470%2012%20730%2036S1100%2066%201200%2040V81H0Z%22/%3E%3C/svg%3E")}.carte:nth-child(4n+3){--f:var(--champ);--t:var(--sur)}.carte:nth-child(4n+4){--f:var(--vanille);--t:var(--encre)}
+.carte>img{width:calc(100% + 40px);max-width:none!important;height:180px;margin:0 -20px;object-fit:cover}
+.carte::before{content:"";position:absolute;top:139px;left:0;right:0;height:42px;background:var(--f);mask:var(--v) center/100% 100% no-repeat}
+.carte__quand{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding-top:6px;line-height:1.15;font-weight:700}
+.carte__quand b{font:700 52px/.9 var(--police-titre);font-variant-numeric:lining-nums;letter-spacing:-.02em}.carte__quand span:last-child{text-align:right}.carte__quand strong{display:block;font-size:var(--texte-20)}.carte__quand small{font-size:var(--texte-14);font-weight:400}
+.carte h3{margin:14px 0 10px;font:700 var(--texte-26)/1.12 var(--police-titre);text-wrap:balance}.carte h3 a{color:inherit;text-decoration:none}.carte h3 a::after{content:"";position:absolute;inset:0}.carte:hover h3 a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.carte h3 a:focus-visible{outline:none}.carte h3 a:focus-visible::after{outline:3px solid currentColor;outline-offset:-6px;border-radius:var(--coin-bloc)}
+.carte__ou{display:grid;gap:5px;align-content:start;font-size:var(--texte-16);line-height:1.35}.carte__ou p{display:grid;grid-template-columns:18px 1fr;gap:8px}.carte__ou .bel-icone{margin-top:2px}.carte__ou a{position:relative;z-index:1;color:inherit;font-weight:700;text-underline-offset:4px}
+.carte__bas{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}.carte__bas>b{font-size:24px;line-height:1.1;white-space:nowrap}.carte__bas>b small{font-size:var(--texte-14);font-weight:400}
+.carte__places{font-size:var(--texte-16)}.carte__places--peu{padding:3px 10px;border-radius:8px;background:#fff;color:var(--encre);font-weight:700}.carte__places--complet{padding:2px 9px;border:2px solid currentColor;border-radius:8px;font-weight:700}
+</style></head>
+<body class="bel bel-page">
+<!-- morceau: app-entete, ici: Balades -->
+<a class="bel-evitement" href="#contenu">Aller au contenu</a>
+<header class="bel-entete">
+  <div class="bel-largeur bel-entete__ligne">
+    <a class="bel-entete__logo" href="paysage-accueil.html"><img src="../../../assets/logo/logo.webp" alt="Balade EcoLogique, accueil" width="164" height="48"></a>
+    <nav class="bel-entete__liens" aria-label="Menu principal"><a href="paysage-programme.html" aria-current="page">Balades</a><a href="paysage-mes-reservations.html">Mes réservations</a></nav>
+    <a class="bel-entete__discret" href="#">Vous êtes guide&nbsp;?</a>
+    <a class="bel-bouton bel-bouton--second" href="#">Offrir un bon cadeau</a>
+    <details class="bel-entete__menu" onkeydown="if (event.key === 'Escape') { this.open = false; this.querySelector('summary').focus() }">
+      <summary aria-label="Menu"><span class="bel-icone bel-icone--ouvrir" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik00IDVoMTYiIC8+PHBhdGggZD0iTTQgMTJoMTYiIC8+PHBhdGggZD0iTTQgMTloMTYiIC8+PC9zdmc+Cg==)"></span><span class="bel-icone bel-icone--fermer" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xOCA2IDYgMTgiIC8+PHBhdGggZD0ibTYgNiAxMiAxMiIgLz48L3N2Zz4K)"></span></summary>
+      <nav class="bel-entete__panneau" aria-label="Menu"><a href="paysage-accueil.html">Accueil</a><a href="paysage-programme.html" aria-current="page">Balades</a><a href="paysage-mes-reservations.html">Mes réservations</a><a class="bel-bouton bel-bouton--second" href="#">Offrir un bon cadeau</a><a class="bel-entete__discret" href="#">Vous êtes guide&nbsp;?</a><a class="bel-entete__discret" href="#">Se connecter</a><a class="bel-entete__discret" href="mailto:contact@baladeecologique.com">Nous écrire</a></nav>
+    </details>
+  </div>
+</header>
+<!-- /morceau -->
+<main id="contenu" tabindex="-1">
+<div class="bel-largeur" style="padding-top: var(--espace-16)">
+  <a class="bel-lien bel-lien--seul bel-retour" href="paysage-balade.html"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Im0xMiAxOS03LTcgNy03IiAvPjxwYXRoIGQ9Ik0xOSAxMkg1IiAvPjwvc3ZnPgo=)"></span>Initiation à la cueillette des champignons</a>
+  <h1 class="bel-titre" style="margin-block: var(--espace-8) var(--espace-24)">Qui vient&nbsp;?</h1>
+  <form class="bel-colonnes" onsubmit="return false">
+    <div class="bel-colonnes__contenu bel-pile">
+      <section class="bel-bloc bel-pile bel-pile--serree">
+        <h2 class="bel-titre">Combien êtes-vous&nbsp;?</h2>
+        <div>
+        <div class="bel-compteur"><p><b id="t-adu">Adulte</b><br>30 €</p><div class="bel-compteur__geste" role="group" aria-labelledby="t-adu"><button type="button" aria-label="Retirer une personne, Adulte"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDEyaDE0IiAvPjwvc3ZnPgo=)"></span></button><output aria-live="polite">1</output><button type="button" aria-label="Ajouter une personne, Adulte"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDEyaDE0IiAvPjxwYXRoIGQ9Ik0xMiA1djE0IiAvPjwvc3ZnPgo=)"></span></button></div></div>
+        <div class="bel-compteur"><p><b id="t-enf">Enfant (moins de 15 ans), étudiant</b><br>20 €</p><div class="bel-compteur__geste" role="group" aria-labelledby="t-enf"><button type="button" aria-label="Retirer une personne, Enfant (moins de 15 ans), étudiant"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDEyaDE0IiAvPjwvc3ZnPgo=)"></span></button><output aria-live="polite">1</output><button type="button" aria-label="Ajouter une personne, Enfant (moins de 15 ans), étudiant"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDEyaDE0IiAvPjxwYXRoIGQ9Ik0xMiA1djE0IiAvPjwvc3ZnPgo=)"></span></button></div></div>
+        </div>
+        <p class="bel-aide">Plus que 3 places. 10 personnes au plus par réservation.</p>
+      </section>
+      <section class="bel-bloc bel-pile bel-pile--serree">
+        <h2 class="bel-titre">Les participants</h2>
+        <p>Prénom et nom de chacun, pour la liste du guide.</p>
+        <label class="bel-coche"><input type="checkbox" checked>Je participe moi-même</label>
+        <fieldset style="margin: 0; padding: 0; border: 0"><legend style="padding: 0 0 var(--espace-4)"><b>Vous</b>, adulte, 30 €</legend><div class="bel-champs"><div class="bel-champ"><label for="p1">Prénom</label><input id="p1" type="text" value="Claire" autocomplete="given-name"></div><div class="bel-champ"><label for="n1">Nom</label><input id="n1" type="text" value="Exemple" autocomplete="family-name"></div></div></fieldset>
+        <fieldset style="margin: 0; padding: 0; border: 0"><legend style="padding: 0 0 var(--espace-4)"><b>Participant 2</b>, étudiant, 20 €</legend><div class="bel-champs"><div class="bel-champ"><label for="p2">Prénom</label><input id="p2" type="text" value="Tom"></div><div class="bel-champ"><label for="n2">Nom</label><input id="n2" type="text" aria-describedby="n2-aide" aria-invalid="true"><p class="bel-champ__erreur" id="n2-aide"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIiAvPjxsaW5lIHgxPSIxMiIgeDI9IjEyIiB5MT0iOCIgeTI9IjEyIiAvPjxsaW5lIHgxPSIxMiIgeDI9IjEyLjAxIiB5MT0iMTYiIHkyPSIxNiIgLz48L3N2Zz4K)"></span>Nom requis</p></div></div></fieldset>
+      </section>
+      <section class="bel-bloc bel-pile bel-pile--serree">
+        <h2 class="bel-titre">Vos coordonnées</h2>
+        <div class="bel-champ"><label for="mail">Votre e-mail</label><input id="mail" type="email" value="claire@example.com" autocomplete="email" aria-describedby="mail-aide"><p class="bel-champ__aide" id="mail-aide">Pour la confirmation et le rappel. Les participants n'ont pas besoin d'e-mail.</p></div>
+        <div class="bel-champ"><label for="tel">Téléphone (facultatif)</label><input id="tel" type="tel" autocomplete="tel" aria-describedby="tel-aide"><p class="bel-champ__aide" id="tel-aide">Le guide vous appelle en cas d'imprévu.</p></div>
+      </section>
+      <section class="bel-bloc bel-pile">
+        <h2 class="bel-titre">Comment ça se passe</h2>
+        <ol class="bel-etapes">
+          <li><p>Aujourd'hui</p><p>Vous réservez, sans rien payer.</p></li>
+          <li><p>Du 20 janvier au 23 janvier à 2h</p><p>Vous confirmez qui vient. Le paiement s'ouvre et reste possible même après la balade. On vous prévient par e-mail.</p></li>
+          <li><p>Samedi 23 janvier à 14h</p><p>Rendez-vous&nbsp;: parking des Juteauderies, avec Vera.</p></li>
+        </ol>
+      </section>
+    </div>
+    <aside class="bel-colonnes__cote" aria-label="Récapitulatif" style="position: sticky; top: var(--espace-24)">
+      <div class="bel-ticket">
+        <div class="bel-ticket__haut">
+          <h2 class="bel-ticket__date">Samedi 23 janvier à 14h</h2>
+          <p><b>Initiation à la cueillette des champignons</b></p>
+          <p>Forêt domaniale de Rennes, avec Vera Lorenzetti</p>
+        </div>
+        <div class="bel-ticket__souche">
+          <p class="bel-ticket__ligne"><span>1 × Adulte</span><b>30 €</b></p>
+          <p class="bel-ticket__ligne"><span>1 × Enfant, étudiant</span><b>20 €</b></p>
+          <p class="bel-ticket__ligne"><b>Total estimé</b><b>50 €</b></p>
+          <button class="bel-bouton bel-bouton--large bel-barre__remplace" type="submit">Réserver pour 2 personnes</button>
+          <p class="bel-mention" style="margin-top: var(--espace-16)">Rien à payer aujourd'hui.</p>
+        </div>
+      </div>
+    </aside>
+  </form>
+</div>
+</main>
+<div class="bel-barre"><p><b>50 €</b> estimés<br><span class="bel-mention">Rien à payer aujourd'hui</span></p><button class="bel-bouton" type="button">Réserver</button></div>
+<!-- morceau: app-pied -->
+<footer class="bel-pied">
+  <div class="bel-largeur">
+    <div class="bel-pied__colonnes">
+      <div>
+        <h2 class="bel-titre">Recevez la newsletter qui annonce les balades</h2>
+        <p>Les nouvelles balades dès leur publication. Désinscription en un clic.</p>
+        <form class="bel-pied__inscription" onsubmit="return false">
+          <div class="bel-champ"><label for="newsletter">Votre e-mail</label><input id="newsletter" type="email" autocomplete="email"></div>
+          <button class="bel-bouton bel-bouton--second" type="submit">M'inscrire</button>
+        </form>
+      </div>
+      <div>
+        <h3>Pour les groupes</h3>
+        <p>École, entreprise, centre de loisirs&nbsp;: balades, ateliers et conférences sur devis.</p>
+        <a href="mailto:contact@baladeecologique.com">contact@baladeecologique.com</a>
+      </div>
+      <div>
+        <h3>Balade EcoLogique</h3>
+        <ul>
+          <li><a href="paysage-programme.html">Les balades</a></li>
+          <li><a href="#">Offrir un bon cadeau</a></li>
+          <li><a href="#">Solde d'un bon cadeau</a></li>
+          <li><a href="paysage-mes-reservations.html">Mes réservations</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bel-pied__bas"><span>© 2027 Balade EcoLogique</span><a href="#">Instagram</a><a href="#">Se connecter</a></div>
+  </div>
+</footer>
+<!-- /morceau -->
+<script>{const d=()=>parent.postMessage({h:document.querySelector('.bel-espace-guide')?820:document.body.scrollHeight,p:location.pathname.split('/').pop()},'*');addEventListener('load',d);new ResizeObserver(d).observe(document.body)}</script></body>
+</html>

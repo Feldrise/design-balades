@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!-- PROTOTYPE jetable. Question : quelles palettes et quelles mises en page rendent « Montrer » accrocheur ? -->
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palettes et affiches</title>
+<meta name="claude:search" content="Prototype de palettes et d'affiches pour Balade EcoLogique. On choisit une version sobre ou vive, on change de palette avec la barre du bas et on compare cinq affiches, une série de publications, la newsletter et l'accueil du site. Page blanche, visuels pâles ou très colorés, photos d'animaux et petit personnage dessiné.">
+<style>
+@font-face{font-family:Zilla;src:url(img/ZillaSlab-Bold.woff2);font-weight:700}
+@font-face{font-family:Lato;src:url(img/Lato-Regular.woff2);font-weight:400}
+@font-face{font-family:Lato;src:url(img/Lato-Bold.woff2);font-weight:700}
+@font-face{font-family:Lato;src:url(img/Lato-Black.woff2);font-weight:900}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#1b211d;color-scheme:light;font:16px/1.5 Lato,Arial,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3,.z{font-family:Zilla,Rockwell,serif;font-weight:700;line-height:1.05}
+section{padding:36px max(16px,3vw)}
+.tete{max-width:760px;margin-bottom:22px}.tete h1{font-size:clamp(30px,4vw,44px)}.tete h2{font-size:clamp(24px,3vw,32px)}.tete p{margin-top:8px;color:#46504a}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1b211d;outline-offset:3px}
+.affiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px 22px}
+.serie{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:960px}
+.toutes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,250px),1fr));gap:22px 16px}
+figure{margin:0}figcaption{margin-top:9px;font-size:15px;line-height:1.35}figcaption b{font-weight:900}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+/* palette */
+.nuancier{display:grid;grid-template-columns:3fr 1.6fr 1.6fr 1.2fr 1fr;height:clamp(120px,17vw,210px)}
+.nuancier div{padding:12px;font-size:14px;line-height:1.25;display:flex;flex-direction:column;justify-content:flex-end}
+.nuancier b{font-weight:900}
+.barre{position:fixed;z-index:9;left:0;right:0;margin:auto;width:max-content;bottom:14px;display:flex;align-items:center;gap:2px;max-width:calc(100vw - 16px);padding:6px;border-radius:14px;background:#1b211d;color:#fff;box-shadow:0 8px 30px #0005}
+.barre button{border:0;background:none;color:#fff;min-width:44px;min-height:48px;padding:5px 9px;border-radius:9px;font-size:13px;font-weight:700}
+.barre button[aria-pressed=true]{background:#fff;color:#1b211d}
+.barre i{display:flex;height:16px;width:100%;min-width:42px;margin-bottom:3px;border-radius:4px;overflow:hidden}.barre i u{flex:1}
+.barre :focus-visible{outline-color:#fff}
+@media(max-width:640px){.barre{width:auto;left:8px;right:8px;padding:4px;gap:0}.barre button{flex:1;min-width:0;padding:5px 3px;font-size:11px}.barre .fl{display:none}.barre i{min-width:0}.nuancier{grid-template-columns:repeat(6,1fr);height:auto}.nuancier div{grid-column:span 3;min-height:74px}.nuancier div:first-child{grid-column:1/-1;min-height:110px}}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.choix button{min-height:44px;padding:0 15px;border:2px solid #1b211d;border-radius:9px;background:#fff;font-weight:700}.choix [aria-pressed=true]{background:#1b211d;color:#fff}
+dialog{border:0;padding:0;background:none;width:min(94vw,calc(94vh*.707));max-width:none;max-height:none}dialog::backdrop{background:#000c}
+
+/* visuels */
+.v{container-type:inline-size;position:relative;overflow:hidden;aspect-ratio:297/420;color:var(--encre)}
+.v.post{aspect-ratio:4/5}
+.v>*{position:absolute}.v img{display:block}
+.v h3{letter-spacing:-.025em;line-height:.84;white-space:nowrap}
+.v .logo{background:#fff;border-radius:2cqw;padding:1.4cqw 2cqw;z-index:4}.v .logo img{height:6.2cqw}
+.post .logo{display:none}
+.res{flex:none;white-space:nowrap;display:flex;align-items:center;gap:2.2cqw;border:.5cqw solid var(--encre);border-radius:2cqw;background:var(--action);color:var(--encre);font-weight:900;line-height:1.1;padding:1.3cqw}
+.res img{width:15cqw}.res .z{font-weight:700;font-size:4cqw;padding-right:1cqw}
+.post .res img{display:none}.post .res{padding:2cqw 3cqw}.post .res .z{font-size:4.6cqw;padding:0}
+.quand{font-size:6cqw;line-height:1;white-space:nowrap}.ou{font-weight:700;font-size:2.75cqw;line-height:1.35;margin-top:1.4cqw}
+.post .ou{font-size:4.1cqw}
+.bas{left:0;right:0;bottom:0;padding:5cqw 6cqw;display:flex;justify-content:space-between;align-items:center;gap:3cqw;z-index:3}
+
+/* A plein champ */
+.A{background:var(--champ);color:var(--sur)}
+.A h3{left:5cqw;top:14cqw;font-size:23.5cqw}
+.A .oiseau{width:80cqw;left:20cqw;top:63cqw;z-index:1}
+.A .logo{right:5cqw;top:4.5cqw}
+.A .bas{background:#fff;color:var(--encre);border-radius:4cqw 4cqw 0 0}
+.A .perso{height:30cqw;left:3cqw;bottom:23cqw;z-index:3}
+.A.post h3{top:6cqw;font-size:22cqw}.A.post .oiseau{top:36cqw;width:86cqw;left:20cqw}.A.post .bas{padding:4cqw 5cqw}.A.post .perso{bottom:20cqw}
+/* B photo pleine */
+.B{background:#000;color:#fff}
+.B .ph{width:172cqw;max-width:none;left:-27cqw;bottom:0}
+.B h3{left:6cqw;top:7cqw;font-size:19.5cqw;color:var(--clairvif)}
+.B .bas{left:5cqw;right:5cqw;bottom:5cqw;background:var(--champ);color:var(--sur);border-radius:3cqw;padding:4.5cqw 5cqw}
+.B .logo{right:5cqw;bottom:36cqw}
+.B.post .ph{width:135cqw;left:-20cqw;bottom:-2cqw}.B.post h3{font-size:17cqw;top:6cqw}.B.post .bas{padding:3cqw 4cqw}
+.B .quand{font-size:5.2cqw}.B.post .quand{font-size:6cqw}
+/* C le grand regard */
+.C{background:var(--second)}
+.C .geant{width:172cqw;max-width:none;left:-73cqw;top:-9cqw}
+.C .lentille{width:58cqw;height:58cqw;left:42cqw;top:19cqw;border-radius:50%;border:2.9cqw solid #141414;background:center/cover;z-index:2}
+.C .pan{left:0;right:0;bottom:0;height:47cqw;background:var(--champ);color:var(--sur);z-index:3}
+.C h3{left:6cqw;bottom:33cqw;z-index:4;font-size:15.5cqw;color:var(--sur)}
+.C .pan{height:63cqw}.C .bas{color:var(--sur)}
+.C .logo{right:5cqw;top:4.5cqw}
+.C.post .geant{top:-16cqw}.C.post .lentille{top:18cqw;width:54cqw;height:54cqw;left:44cqw}.C.post .pan{height:46cqw}.C.post h3{bottom:21cqw;font-size:13cqw}.C.post .bas{padding:3cqw 5cqw}
+/* D la phrase */
+.D{background:var(--nuit);color:#fff}
+.D h3{left:4cqw;top:14cqw;font-size:35.5cqw;line-height:.77}
+.D h3 span{display:block}.D h3 span:nth-child(1){color:var(--clair)}.D h3 span:nth-child(2){color:var(--nuitA)}.D h3 span:nth-child(3){color:var(--nuitB)}
+.D .oiseau{width:44cqw;right:3cqw;bottom:22cqw;z-index:4}
+.D .perso{height:19cqw;left:47cqw;top:.6cqw;display:none}
+.D .logo{left:5cqw;top:4.5cqw}
+.D.post h3{top:4cqw;font-size:35cqw}.D.post .oiseau{bottom:12.6cqw;width:37cqw}
+.D.post .bas{padding:4cqw 5cqw}
+/* E découpes */
+.E{background:var(--second)}
+.E svg{inset:0;width:100%;height:100%}
+.E h3{left:6cqw;top:7cqw;font-size:19cqw;color:var(--surSecond)}
+.E .cerf{height:66cqw;left:32cqw;top:38cqw;z-index:1}
+.E .perso{height:22cqw;left:3cqw;top:80cqw;z-index:2}
+.E .bas{color:#fff}
+.E .logo{right:5cqw;top:52cqw;display:none}
+.E.post .cerf{height:52cqw;top:36cqw;left:42cqw}.E.post h3{font-size:16cqw;top:6cqw}.E.post .perso{top:70cqw;height:19cqw}.E.post .bas{padding:4cqw 5cqw}
+
+/* S sobre : une seule mise en page, une teinte presque blanche */
+.S{background:#fff;box-shadow:inset 0 0 0 1px #dfe4e0}
+.S .teinte{left:0;right:0;top:0;bottom:37cqw;background:var(--teinte);overflow:hidden}
+.S h3{left:7cqw;top:20cqw;font-size:15cqw;line-height:.95;color:var(--profond)}
+.S .logo{left:7cqw;top:7cqw;background:none;padding:0}.S .logo img{height:7.5cqw}
+.S .sujet{position:absolute;right:var(--x);bottom:var(--y);height:calc(var(--h)*.79);max-width:none}
+.S .perso{height:25cqw;left:9cqw;bottom:36.6cqw}
+.S .bas{height:37cqw;padding:0 7cqw}
+.S.post .teinte{bottom:20cqw}.S.post h3{top:8cqw}.S.post .perso{bottom:19.6cqw;height:23cqw}.S.post .bas{height:20cqw}.S.post .sujet{height:calc(var(--h)*.95)}
+.mode{position:sticky;top:0;z-index:8;display:flex;gap:6px;padding:10px max(16px,3vw);background:#fff;border-bottom:1px solid #dfe4e0}
+.mode button{min-height:44px;padding:0 18px;border:2px solid #1b211d;border-radius:9px;background:#fff;font-weight:900}.mode [aria-pressed=true]{background:#1b211d;color:#fff}
+.nuancier.sob{grid-template-columns:3fr 3fr 1.2fr .7fr}@media(max-width:640px){.nuancier.sob{grid-template-columns:1fr 1fr}.nuancier.sob div{grid-column:auto;min-height:84px}}
+/* newsletter : ce que MailPoet sait faire. Zilla seulement dans l'image d'en-tête, Lato partout ailleurs. */
+.lettres{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}.lettres figure{flex:0 1 660px}.lettres figure+figure{flex:0 1 375px}
+.nl{container-type:inline-size;background:#fff;border:1px solid #ccd2ce;color:var(--encre);font-size:16px;line-height:1.55}
+.nl h3,.nl h4{font-family:Lato,Arial,sans-serif;font-weight:900;line-height:1.2;margin:0}
+.nl .m{padding:26px 32px}.nl .lg{padding:16px 32px;background:#fff}.nl .lg img{height:46px;display:block}
+.nl .en{position:relative;aspect-ratio:2/1;overflow:hidden;background:var(--e)}.nl .en>*{position:absolute}
+.nl .en .z{left:5cqw;top:6cqw;font-size:11cqw;line-height:.92;letter-spacing:-.025em;color:var(--et)}
+.nl .en .o{height:43cqw;right:-2cqw;bottom:0}.nl .en .p{height:17cqw;left:40cqw;bottom:0}
+.nl .intro h3{font-size:30px;margin-bottom:8px}
+.nl .une>img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}.nl .une .m{background:var(--u);color:var(--ut)}
+.nl .une h3{font-size:26px}.nl .une h4{font-size:21px;margin:6px 0 4px;color:var(--ul)}.nl .une p+p{margin-top:12px}
+.nl .btn{box-shadow:none;margin-top:18px}.nl .btn2{display:inline-block;margin-top:22px;padding:12px 22px;border:2px solid var(--profond);border-radius:10px;color:var(--profond);font-weight:900}
+.nl .suite h3{font-size:26px;margin-bottom:6px}
+.nl .suite li{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid #dfe4e0;align-items:center}
+.nl .jour{font-weight:900;line-height:1.2}.nl .jour b{display:block;font-size:34px;line-height:1.05}.nl h4{font-size:19px}.nl .suite h4{color:var(--profond)}
+.nl.viv .jour{background:var(--champ);color:var(--sur);padding:12px 14px;border-radius:10px}
+.nl .guet{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:end;background:var(--g);color:var(--gt)}.nl .guet>img{height:210px;margin-left:24px;display:block}.nl .guet div{padding:28px 32px 28px 0}.nl .guet h3{font-size:24px;margin-bottom:8px;color:var(--gh)}
+.nl .fin{font-size:15px;background:var(--f);color:var(--ft)}.nl .fin u{display:inline-block;margin-right:18px}
+@container(max-width:480px){.nl .m{padding:22px 18px}.nl .lg{padding:12px 18px}.nl .suite li{grid-template-columns:92px 1fr;gap:14px}.nl.viv .jour{padding:10px 8px}.nl .btn,.nl .btn2{display:block;text-align:center}.nl .guet{grid-template-columns:92px 1fr;gap:16px}.nl .guet>img{height:150px;margin-left:10px}.nl .guet div{padding:22px 18px 22px 0}}
+/* site */
+.site{container-type:inline-size;border:1px solid #ccd2ce;border-radius:14px;overflow:hidden;background:var(--clair);color:var(--encre);max-width:1240px}
+.nav{display:flex;align-items:center;gap:22px;padding:12px 32px;background:#fff;font-weight:700}.nav img{height:42px}.nav span:nth-of-type(1){margin-left:auto}
+.hero{position:relative;background:var(--champ);color:var(--sur);display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden;min-height:400px}
+.hero>div{padding:52px 0 52px 32px;position:relative;z-index:2}.hero h3{font-size:clamp(36px,5.6cqw,66px);line-height:.95;letter-spacing:-.02em}.hero p{margin:18px 0 24px;font-size:18px;max-width:36ch}
+.hero .o{position:absolute;right:3%;bottom:-34px;height:104%;z-index:1}.hero .p{position:absolute;right:43%;bottom:0;height:34%;z-index:2}
+.btn{display:inline-block;padding:13px 24px;border:2px solid var(--encre);border-radius:10px;background:var(--action);color:var(--encre);font-weight:900;box-shadow:4px 4px 0 var(--nuit)}
+.prog{padding:36px 32px}.prog h3{font-size:28px;margin-bottom:14px}.prog ul{background:#fff;border-radius:14px;padding:0 20px}
+.prog li{display:grid;grid-template-columns:64px 96px 1fr auto;gap:18px;align-items:center;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--nuit) 16%,#fff)}.prog li:first-child{border:0}
+.prog li .j{font-size:32px;text-align:center}.prog li img{width:96px;height:66px;object-fit:cover;border-radius:8px}.prog li .t{font-size:20px;color:var(--profond)}
+.pied{display:grid;grid-template-columns:1.3fr 1fr;background:var(--nuit);color:#fff;align-items:center}.pied>div{padding:34px 32px}.pied .z{font-size:26px;margin-bottom:8px}
+.bon{background:var(--second);color:var(--surSecond);height:100%}.lien{color:var(--profond);font-weight:900;text-decoration:underline;text-underline-offset:4px}
+
+.site.sob .hero{min-height:380px}.site.sob .btn{box-shadow:none}.site.sob .prog ul{padding:0}.site.sob .pied{background:var(--champ);color:var(--encre)}.site.sob .pied .z{color:var(--profond)}.site.sob .hero h3{font-size:clamp(34px,4.6cqw,56px)}.site.sob .hero p{color:var(--encre)}.site.sob .hero .o{height:88%;bottom:0}
+@container(max-width:640px){.site.sob .hero{min-height:510px}.site.sob .hero .o{height:42%}.nav{padding:10px 16px}.nav span{display:none}.hero{grid-template-columns:1fr;min-height:600px}.hero>div{padding:30px 16px}.hero .o{height:46%;right:-6%}.hero .p{height:22%;right:66%}.prog{padding:26px 12px}.prog ul{padding:0 12px}.prog li{grid-template-columns:42px 1fr;gap:12px}.prog li img{display:none}.prog li b{grid-column:2}.pied{grid-template-columns:1fr}.pied>div{padding:26px 16px}}
+.C .bas>div:first-child{flex:1}.C .ou{font-size:2.6cqw}.C.post .ou{font-size:4.1cqw}</style></head><body>
+<div class="mode" role="group" aria-label="Choisir la version"><button id="m-sobre">Sobre</button><button id="m-vive">Vive</button></div>
+<section style="padding-bottom:22px"><div class="tete" style="margin:0"><h1 id="nom"></h1><p id="dit"></p></div></section>
+<div class="nuancier" id="nuancier"></div>
+<section><div class="tete"><h2 id="ta"></h2><p id="da"></p></div><div class="affiches" id="affiches"></div></section>
+<section><div class="tete"><h2>Une série sur Instagram</h2><p id="ds"></p></div><div class="serie" id="serie"></div></section>
+<section><div class="tete"><h2>La newsletter</h2><p id="dn"></p></div><div class="lettres" id="lettres"></div></section>
+<section><div class="tete"><h2>Le site, dans cette palette</h2><p id="dw"></p></div><div class="site" id="site"></div></section>
+<section><div class="tete"><h2>Une affiche, toutes les palettes</h2><p>Toucher une affiche choisit sa palette pour toute la page.</p></div><div class="choix" id="choix"></div><div class="toutes" id="toutes"></div></section>
+<section><p style="color:#46504a;font-size:15px;max-width:70ch">Prototype jetable. Photos du site et de l’app, balades et dates d’exemple. Le Personnage est un croquis provisoire.</p></section>
+<nav class="barre" id="barre" aria-label="Choisir une palette"></nav>
+<dialog id="grand" aria-label="Affiche agrandie"></dialog>
+<script>{
+const $=i=>document.getElementById(i), im=(f,c='')=>`<img class="${c}" src="img/${f}" alt="">`;
+// champ, texte dessus, second champ, texte dessus, champ sombre, fond clair, geste, titres sur blanc, encre, titre sur photo noire, 2 couleurs sur le sombre
+const P=[
+['actuelle','Actuelle','Le vert foncé du design system, avec ses couleurs d’aujourd’hui, mais dans les nouvelles mises en page.','#0B6D14','#FFFFFF','#EFF4EC','#0B6D14','#0A4A11','#EFF4EC','#FFCB00','#0B6D14','#1C2A1E','#FFFFFF','#FFF3C4','#FFBAB6'],
+['vanille','Menthe et Vanille','La palette retenue : le vert du site, la vanille en seconde couleur, le jaune pour réserver.','#5BBA84','#0A1F14','#F7DFA8','#0E4B33','#0E4B33','#EDF6F0','#FFCB00','#0E4B33','#0A1F14','#7FE0A9','#7FD8A4','#F7DFA8'],
+['menthe','Menthe','Le vert du site actuel, gardé tel quel. La pêche le réchauffe, un vert profond lui donne du contraste.','#5BBA84','#0D2C1C','#FFC6B8','#0E4B33','#0E4B33','#EAF7EF','#FFCB00','#0E5E3E','#14261C','#7FE0A9','#7FD8A4','#FFC6B8'],
+['sous-bois','Sous-bois','Mousse sombre, chanterelle et papier chaud. Automnale et enveloppante, la plus proche de la forêt.','#28543C','#FBEFD9','#F3A65B','#2B1D17','#33211A','#FAF3E6','#FFC530','#28543C','#2B1D17','#F3A65B','#F3A65B','#A9C48A'],
+['prairie','Prairie','Vert tilleul, ciel clair et coquelicot. La plus vive. Le bouton passe du jaune au coquelicot.','#C6DC5A','#16351F','#BFE3F5','#16351F','#17452B','#F6FAE6','#FF7F5E','#1F6236','#16291C','#D5EC63','#D5EC63','#FF9C82'],
+['etang','Étang','Bleu d’eau, rose de nénuphar et bleu canard. Sort du vert habituel des acteurs de la nature.','#86CDD3','#0A323C','#F8BBC9','#0B4552','#0B4552','#EAF6F7','#FFCB00','#0B5E6E','#12292E','#A5E6EB','#94DAE0','#F8BBC9'],
+['mure','Mûre','Rose d’églantine, mûre et vert tendre. La plus inattendue, et la plus éloignée d’aujourd’hui.','#F5B5BC','#4A1636','#A9D08B','#3E1230','#571B42','#FDF2F1','#FFC72E','#7A2459','#2C1524','#F8C3C9','#F8BCC3','#A9D08B']
+].map(([id,nom,dit,champ,sur,second,surSecond,nuit,clair,action,profond,encre,clairvif,nuitA,nuitB])=>({id,nom,dit,c:{champ,sur,second,surSecond,nuit,clair,action,profond,encre,clairvif,nuitA,nuitB}}));
+const st=p=>Object.entries(p.c).map(([k,v])=>`--${k}:${v}`).join(';');
+const logo=`<div class="logo">${im('logo.webp')}</div>`;
+const bas=(q,o,post)=>`<div class="bas"><div><p class="z quand">${q}</p>${o?`<p class="ou">${o}</p>`:''}</div><div class="res">${im('qr.svg')}<p class="z">${post?'Lien en bio':'Réservez'}</p></div></div>`;
+const V={
+A:(t,q,o,x)=>`<h3>${t}</h3>${im('rouge-gorge.webp','oiseau')}${im('assis.svg','perso')}${logo}${bas(q,o,x)}`,
+B:(t,q,o,x)=>`${im('salamandre.webp','ph')}<h3>${t}</h3>${bas(q,o,x)}`,
+C:(t,q,o,x,ph='cynorrhodons.webp')=>`${im('loupe.svg','geant')}<div class="lentille" style="background-image:url(img/${ph})"></div><div class="pan"></div><h3>${t}</h3>${logo}${bas(q,o,x)}`,
+D:(t,q,o,x)=>`<h3>${t.split('|').map(l=>`<span>${l}</span>`).join('')}</h3>${im('rouge-gorge-pattes.webp','oiseau')}${x?'':logo}${bas(q,o,x)}`,
+E:(t,q,o,x)=>`<svg viewBox="0 0 297 420" preserveAspectRatio="none"><circle cx="226" cy="150" r="92" fill="var(--clair)"/><path d="M0 268C60 214 120 236 170 262S260 250 297 226V420H0Z" fill="color-mix(in srgb,var(--champ) 62%,var(--nuit))"/><path d="M0 312C40 292 96 300 150 318S250 324 297 296V420H0Z" fill="var(--champ)"/><path d="M0 352C70 326 150 356 210 344S280 334 297 330V420H0Z" fill="var(--nuit)"/></svg><h3>${t}</h3>${im('cerf.webp','cerf')}${im('couche.svg','perso')}${bas(q,o,x)}`};
+const TE={actuelle:'#EDF4EC',vanille:'#EDF6F0',menthe:'#E6F4EB','sous-bois':'#F8F0E1',prairie:'#F2F7D9',etang:'#E4F2F4',mure:'#FCECED'};
+const SU={gorge:['rouge-gorge.webp','-3cqw','0','66cqw'],cerf:['cerf.webp','-4cqw','0','65cqw',1],girolle:['chanterelle.webp','-7cqw','-2cqw','62cqw'],mouette:['mouette.webp','-12cqw','0','37cqw',1],berge:['bergeronnette.webp','2cqw','-10cqw','78cqw']};
+const sob=(p,k,t,q,o,post)=>{const s=SU[k];return`<div class="v S ${post?'post':''}" style="${st(p)};--teinte:${TE[p.id]};--x:${s[1]};--y:${s[2]};--h:${s[3]}"><div class="teinte"><img class="sujet" src="img/${s[0]}" alt=""${s[4]?' style="scale:-1 1"':''}></div>${im(k==='girolle'?'loupe.svg':k==='cerf'?'dos.svg':'assis.svg','perso')}<h3>${t}</h3>${logo}${bas(q,o,post)}</div>`};
+const SA=[['gorge','L’opéra<br>des oiseaux','Dim. 24 janvier<br>9 h','Parc des Gayeulles, à Rennes<br>Avec Valentin Legendre, dès 7 €'],['cerf','Les balades<br>de janvier','16, 23, 24 et 30','Rennes et Brocéliande, dès 7 €<br>Avec Val, Vera et Valentin'],['girolle','Sortie<br>champignons','Sam. 23 janvier<br>14 h','On n’apprend pas sur une photo<br>Avec Vera Lorenzetti, dès 20 €'],['mouette','Les oiseaux<br>de l’étang','Dim. 7 février<br>10 h','Parc des Gayeulles, à Rennes<br>Avec Valentin Legendre, dès 7 €'],['berge','On se lève<br>tôt','Dim. 28 février<br>8 h','Parc des Gayeulles, à Rennes<br>Avec Valentin Legendre, dès 7 €']];
+const N={A:['Plein champ','Un seul animal, immense, qui passe devant le titre. Toute l’affiche est en couleur, comme le site actuel.'],B:['La photo entière','Une photo qui a déjà son ambiance. La couleur ne porte que les informations.'],C:['Le grand regard','L’inverse d’aujourd’hui : c’est le Personnage qui est géant, et nous regardons avec lui.'],D:['La phrase','Les mots font l’image. Rapide à faire, même sans bonne photo.'],E:['Les découpes','Un paysage en papiers de couleur. Il change avec la balade, la saison ou le lieu.']};
+const T={A:['L’opéra<br>des<br>oiseaux','Dim. 24 janvier<br>9 h','Parc des Gayeulles, à Rennes<br>Avec Valentin Legendre, dès 7 €'],B:['Les vrais<br>monstres<br>de la nuit','Sam. 30 janvier<br>18 h','Paimpont, avec Val Fortina, dès 15 €'],C:['Petits fruits<br>du bocage','Sam. 16 janvier<br>14 h 30','Goûter s’apprend avec un guide<br>Concoret, avec Val Fortina, dès 15 €'],D:['On se|lève|tôt.','Dim. 24 janvier<br>9 h','L’opéra des oiseaux, à Rennes<br>Avec Valentin Legendre, dès 7 €'],E:['Les balades<br>de janvier','16, 23, 24 et 30','Rennes et Brocéliande<br>Dès 7 €<br>Avec Val, Vera et Valentin']};
+const vis=(k,p,post,t=T[k],ph)=>`<div class="v ${k} ${post?'post':''}" style="${st(p)}">${V[k](t[0],t[1],t[2],post,ph)}</div>`;
+let cur,mode,comp='A';const lire=()=>{const h=location.hash.slice(1),i=h.replace(/^(sobre|vive)-/,'');mode=h.startsWith('sobre')?'sobre':'vive';cur=P.find(p=>p.id===i)||P[1]};lire();
+const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+const ct=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return(x+.05)/(y+.05)};
+window.contrastes=()=>P.map(p=>{const c=p.c;return[p.id,...[[c.sur,c.champ],[c.surSecond,c.second],['#ffffff',c.nuit],[c.encre,c.action],[c.profond,'#ffffff'],[c.profond,c.clair],[c.nuitA,c.nuit],[c.nuitB,c.nuit]].map(x=>+ct(...x).toFixed(1))]});
+const toutes=()=>{if(mode==='sobre'){$('choix').innerHTML='';$('toutes').innerHTML=P.map(p=>`<figure><button class="zoom" data-p="${p.id}" aria-label="Choisir ${p.nom}">${sob(p,...SA[0])}</button><figcaption><b>${p.nom}</b></figcaption></figure>`).join('');return}$('choix').innerHTML=Object.keys(N).map(k=>`<button id="c${k}" aria-pressed="${k===comp}" data-k="${k}">${N[k][0]}</button>`).join('');$('toutes').innerHTML=P.map(p=>`<figure><button class="zoom" data-p="${p.id}" aria-label="Choisir ${p.nom}">${vis(comp,p)}</button><figcaption><b>${p.nom}</b></figcaption></figure>`).join('')};
+const draw=()=>{const S=mode==='sobre',p=cur,c=S?{...cur.c,champ:TE[cur.id],sur:cur.c.profond,second:TE[cur.id],surSecond:cur.c.profond,clair:'#FFFFFF'}:cur.c;
+$('m-sobre').setAttribute('aria-pressed',S);$('m-vive').setAttribute('aria-pressed',!S);
+$('nom').textContent=p.nom+(S?', sobre':'');$('dit').textContent=S?'Du blanc et une seule teinte, si légère qu’on la remarque à peine. Une couleur pour les titres, une pour le bouton. Rien d’autre.':p.dit;
+$('ta').textContent=S?'Une seule façon de montrer':'Cinq façons de montrer';$('da').textContent=S?'Le logo, le titre, le Personnage, la date et le bouton restent à la même place. Seuls les mots, l’animal et la pose changent. Toucher une affiche l’agrandit.':'Chaque affiche est construite autrement. Toucher une affiche l’agrandit.';
+$('ds').textContent=S?'La même mise en page, encore : est-ce cohérent, et est-ce assez accrocheur ?':'Les mêmes cinq façons, mélangées : est-ce varié, et est-ce toujours nous ?';$('dw').textContent=S?'La même teinte en haut et en bas, tout le reste est blanc.':'La structure ne change pas. Seul le haut de page prend la couleur.';
+$('nuancier').className='nuancier'+(S?' sob':'');$('nuancier').innerHTML=(S?[['La teinte',c.champ,c.encre],['Le blanc','#FFFFFF',c.encre],['Les titres',c.profond,'#fff'],['Le geste',c.action,c.encre]]:[['Le champ',c.champ,c.sur],['Le second',c.second,c.surSecond],['Le profond',c.nuit,'#fff'],['Le geste',c.action,c.encre],['Le clair',c.clair,c.encre]]).map(([n,b,f])=>`<div style="background:${b};color:${f}"><b>${n}</b>${b}</div>`).join('');
+$('affiches').innerHTML=S?SA.map((a,i)=>`<figure><button class="zoom" data-s="${i}" aria-label="Agrandir">${sob(p,...a)}</button></figure>`).join(''):Object.keys(N).map(k=>`<figure><button class="zoom" data-z="${k}" aria-label="Agrandir : ${N[k][0]}">${vis(k,p)}</button><figcaption><b>${N[k][0]}.</b> ${N[k][1]}</figcaption></figure>`).join('');
+$('serie').innerHTML=S?[['gorge','Il chante<br>pour vous','Dim. 24, 9 h'],['cerf','Janvier,<br>dehors','4 balades'],['girolle','Une photo<br>ne suffit pas','Sam. 23, 14 h'],['mouette','Rieuse,<br>vraiment ?','Dim. 7, 10 h'],['berge','On se lève<br>tôt','Dim. 28, 8 h'],['gorge','Petit, mais<br>il s’entend','Dim. 24, 9 h']].map(([k,a,q])=>sob(p,k,a,q,'',true)).join(''):[['A',['Il chante<br>pour vous','Dim. 24, 9 h','']],['D',['Chut.|Il fait|nuit.','Sam. 30, 18 h','']],['C',['Qui est-ce ?','Réponse samedi',''],'marguerite.webp'],['B',['Pas si<br>monstre','Sam. 30, 18 h','']],['E',['Janvier,<br>dehors','4 balades','']],['C',['Combien<br>de points ?','Réponse samedi',''],'coccinelle.webp']].map(([k,t,ph])=>vis(k,p,true,t,ph)).join('');
+$('dn').textContent=S?'La même teinte deux fois : l’en-tête et la curiosité du mois. Le reste est blanc, un seul bouton jaune.':'Un bloc de couleur par rôle : l’en-tête, la prochaine balade, la curiosité, le pied. Un seul bouton de la couleur du geste.';
+{const T=TE[p.id],o=p.c,R=S?{e:T,et:o.profond,u:'#fff',ut:o.encre,ul:o.profond,g:T,gt:o.encre,gh:o.profond,f:'#fff',ft:o.encre}:{e:o.champ,et:o.sur,u:o.second,ut:o.surSecond,ul:o.surSecond,g:o.champ,gt:o.sur,gh:o.sur,f:o.nuit,ft:'#fff'};
+const nl=`<div class="nl ${S?'':'viv'}" style="${st(p)};${Object.entries(R).map(([k,v])=>`--${k}:${v}`).join(';')}"><div class="lg">${im('logo.webp')}</div><div class="en"><p class="z">Les balades<br>de janvier</p>${im('rouge-gorge.webp','o')}${im('assis.svg','p')}</div>
+<div class="m intro"><h3>Que reste-t-il sur les branches ?</h3><p>En janvier, les haies gardent leurs derniers fruits, et les oiseaux le savent. Voici quatre balades pour aller voir.</p></div>
+<div class="une">${im('cynorrhodons.webp')}<div class="m"><h3>Samedi 16 janvier, 14 h 30</h3><h4>Les petits fruits du bocage</h4><p>Concoret, avec Val Fortina. <b>Dès 15 €</b></p><p>Lesquels se mangent, et lesquels se laissent aux oiseaux ? On les apprend sur place, avec une personne qui les connaît : une photo ne suffit pas.</p><span class="btn">Réserver cette balade</span></div></div>
+<div class="m suite"><h3>Ensuite</h3><ul>${[['Samedi',23,'14 h','La cueillette des champignons','Forêt domaniale de Rennes, avec Vera Lorenzetti','20'],['Dimanche',24,'9 h','L’opéra des oiseaux','Parc des Gayeulles, à Rennes, avec Valentin Legendre','7'],['Samedi',30,'18 h','Les vrais monstres de la nuit','Paimpont, avec Val Fortina','15']].map(([j,n,h,a,l,e])=>`<li><p class="jour">${j}<b>${n}</b>${h}</p><div><h4>${a}</h4><p>${l}<br><b>Dès ${e} €</b></p></div></li>`).join('')}</ul><span class="btn2">Voir toutes les balades</span></div>
+<div class="guet">${im('bergeronnette.webp')}<div><h3>À guetter ce mois-ci</h3><p>Un petit oiseau gris, noir et blanc, qui marche sur les trottoirs et hoche sans arrêt la queue : c’est la bergeronnette grise. Vous en voyez une ? Répondez à cet e-mail pour nous dire où.</p></div></div>
+<div class="m fin"><p>Une question ? Répondez à cet e-mail.<br>Balade EcoLogique, guides nature à Rennes et en Brocéliande.</p><p style="margin-top:10px"><u>Gérer mon abonnement</u><u>Me désabonner</u></p></div></div>`;
+$('lettres').innerHTML=`<figure>${nl}<figcaption><b>Sur ordinateur</b></figcaption></figure><figure>${nl}<figcaption><b>Sur téléphone</b></figcaption></figure>`}
+$('site').className='site'+(S?' sob':'');$('site').style.cssText=st({c});$('site').innerHTML=`<div class="nav">${im('logo.webp')}<span>Balades</span><span>Les guides</span><span>Offrir</span></div><div class="hero"><div><h3>Sortez observer le vivant, tout près de chez vous</h3><p>Des guides passionnés vous montrent la nature qui vous entoure. Partout, même au bout de la rue.</p><span class="btn">Voir les balades</span></div>${im('rouge-gorge.webp','o')}${im('dos.svg','p')}</div><div class="prog"><h3>Les prochaines balades</h3><ul>${[[16,'cynorrhodons','Les petits fruits du bocage','Concoret, avec Val Fortina','dès 15 €'],[23,'chanterelles-feuilles','La cueillette des champignons','Forêt de Rennes, avec Vera Lorenzetti','dès 20 €'],[24,'rouge-gorge','L’opéra des oiseaux','Parc des Gayeulles, avec Valentin Legendre','dès 7 €']].map(([j,i,t,l,x])=>`<li><span class="z j">${j}</span><img src="img/${i}.webp" alt="" style="background:${c.champ}"><div><p class="z t">${t}</p><p>${l}</p></div><b>${x}</b></li>`).join('')}</ul><p style="margin-top:16px"><span class="lien">Tout le programme</span></p></div><div class="pied"><div><p class="z">Recevez le programme du mois</p><p>Un e-mail par mois. Désinscription en un clic.</p></div><div class="bon"><p class="z">Offrez une balade</p><p>Le montant de votre choix, valable 12 mois.</p></div></div>`;
+$('barre').innerHTML=`<button class="fl" id="av" aria-label="Palette précédente">←</button>`+P.map(q=>`<button id="b-${q.id}" data-p="${q.id}" aria-pressed="${q===p}"><i>${['champ','second','nuit','action'].map(k=>`<u style="background:${q.c[k]}"></u>`).join('')}</i>${q.nom}</button>`).join('')+`<button class="fl" id="ap" aria-label="Palette suivante">→</button>`;toutes()};
+const url=()=>history.replaceState(null,'','#'+mode+'-'+cur.id);const set=(id,y)=>{cur=P.find(p=>p.id===id);url();draw();$('b-'+id).focus({preventScroll:true})};
+const pas=d=>set(P[(P.indexOf(cur)+d+P.length)%P.length].id);
+document.addEventListener('click',e=>{const b=e.target.closest('button,dialog');if(!b)return;const d=b.dataset;
+if(b.id==='grand')b.close();else if(b.id.startsWith('m-')){mode=b.id.slice(2);url();draw()}else if(d.s){$('grand').innerHTML=sob(cur,...SA[d.s]);$('grand').showModal()}else if(b.id==='av')pas(-1);else if(b.id==='ap')pas(1);else if(d.p)set(d.p);else if(d.k){comp=d.k;toutes();$('c'+comp).focus({preventScroll:true})}else if(d.z){$('grand').innerHTML=vis(d.z,cur);$('grand').showModal()}});
+addEventListener('keydown',e=>{if($('grand').open)return;if(e.key==='ArrowLeft')pas(-1);if(e.key==='ArrowRight')pas(1)});
+addEventListener('hashchange',()=>{lire();draw()});
+draw();
+}</script></body></html>

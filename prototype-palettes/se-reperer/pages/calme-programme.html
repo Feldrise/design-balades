@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le programme des balades</title>
+<link rel="stylesheet" href="../../../sorties/css/valeurs.css">
+<link rel="stylesheet" href="../../../composants/base.css">
+<link rel="stylesheet" href="../../../composants/page.css">
+<link rel="stylesheet" href="../../../composants/en-tete-et-pied.css">
+<link rel="stylesheet" href="../../../composants/bouton.css">
+<link rel="stylesheet" href="../../../composants/icones.css">
+<link rel="stylesheet" href="../../../composants/champ.css">
+<link rel="stylesheet" href="../../../composants/scene.css">
+<link rel="stylesheet" href="../../../composants/ligne-de-programme.css">
+<link rel="stylesheet" href="../../../composants/filtres.css">
+<link rel="stylesheet" href="../../../composants/statut.css">
+<style>:root{--couleur-vert:#0E5E3E;--couleur-encre:#14261C;--couleur-ovale:#0E4B33;--couleur-ticket:#F7DFA8;--couleur-fond:#EDF6F0;--couleur-filet:#D3E3D8;--champ:#5BBA84;--sur:#0A1F14;--nuit:#0E4B33;--vanille:#F7DFA8}
+.bel-page{min-height:0}.bel-pied,.bel-menu{background:var(--nuit)}.bel-page>main{overflow-x:clip}
+</style></head>
+<body class="bel bel-page">
+<!-- morceau: app-entete, ici: Balades -->
+<a class="bel-evitement" href="#contenu">Aller au contenu</a>
+<header class="bel-entete">
+  <div class="bel-largeur bel-entete__ligne">
+    <a class="bel-entete__logo" href="calme-accueil.html"><img src="../../../assets/logo/logo.webp" alt="Balade EcoLogique, accueil" width="164" height="48"></a>
+    <nav class="bel-entete__liens" aria-label="Menu principal"><a href="calme-programme.html" aria-current="page">Balades</a><a href="calme-mes-reservations.html">Mes réservations</a></nav>
+    <a class="bel-entete__discret" href="#">Vous êtes guide&nbsp;?</a>
+    <a class="bel-bouton bel-bouton--second" href="#">Offrir un bon cadeau</a>
+    <details class="bel-entete__menu" onkeydown="if (event.key === 'Escape') { this.open = false; this.querySelector('summary').focus() }">
+      <summary aria-label="Menu"><span class="bel-icone bel-icone--ouvrir" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik00IDVoMTYiIC8+PHBhdGggZD0iTTQgMTJoMTYiIC8+PHBhdGggZD0iTTQgMTloMTYiIC8+PC9zdmc+Cg==)"></span><span class="bel-icone bel-icone--fermer" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xOCA2IDYgMTgiIC8+PHBhdGggZD0ibTYgNiAxMiAxMiIgLz48L3N2Zz4K)"></span></summary>
+      <nav class="bel-entete__panneau" aria-label="Menu"><a href="calme-accueil.html">Accueil</a><a href="calme-programme.html" aria-current="page">Balades</a><a href="calme-mes-reservations.html">Mes réservations</a><a class="bel-bouton bel-bouton--second" href="#">Offrir un bon cadeau</a><a class="bel-entete__discret" href="#">Vous êtes guide&nbsp;?</a><a class="bel-entete__discret" href="#">Se connecter</a><a class="bel-entete__discret" href="mailto:contact@baladeecologique.com">Nous écrire</a></nav>
+    </details>
+  </div>
+</header>
+<!-- /morceau -->
+<main id="contenu" tabindex="-1">
+<div class="bel-largeur">
+  <div class="bel-ouverture">
+    <div class="bel-ouverture__texte">
+      <h1 class="bel-titre">Le programme des balades</h1>
+      <p class="bel-chapeau">Petits groupes de 8 à 10 personnes, dès 6 ans, avec un guide naturaliste. Choisissez une date, on s'occupe du reste.</p>
+    </div>
+    <div class="bel-scene" style="--vivant: 190px"><img class="bel-scene__personnage" src="../../../assets/personnages/couche.svg" alt=""><img class="bel-scene__vivant" src="../../../assets/photos/bergeronnette.webp" alt=""></div>
+  </div>
+  <div class="bel-colonnes">
+    <details class="bel-colonnes__cote bel-bloc bel-filtres-replies" style="padding: 0" open><summary>Choisir un lieu, une date, un guide<span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Im02IDkgNiA2IDYtNiIgLz48L3N2Zz4K)"></span></summary>
+    <div class="bel-filtres">
+    <div class="bel-champ"><label for="mot">Rechercher une balade</label><span class="bel-champ__recherche"><input id="mot" type="search" placeholder="Champignons, Paimpont…"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Im0yMSAyMS00LjM0LTQuMzQiIC8+PGNpcmNsZSBjeD0iMTEiIGN5PSIxMSIgcj0iOCIgLz48L3N2Zz4K)"></span></span></div>
+    <div><h3>Où&nbsp;?</h3><div class="bel-choix"><button type="button" aria-pressed="false"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCA2IDkgMTdsLTUtNSIgLz48L3N2Zz4K)"></span>Rennes</button><button type="button" aria-pressed="false"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCA2IDkgMTdsLTUtNSIgLz48L3N2Zz4K)"></span>Brocéliande</button></div></div>
+    <div><h3>Quand&nbsp;?</h3>
+      <div class="bel-calendrier__mois"><button type="button" aria-label="Mois précédent"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Im0xMiAxOS03LTcgNy03IiAvPjxwYXRoIGQ9Ik0xOSAxMkg1IiAvPjwvc3ZnPgo=)"></span></button><b id="mois">Janvier 2027</b><button type="button" aria-label="Mois suivant"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDEyaDE0IiAvPjxwYXRoIGQ9Im0xMiA1IDcgNy03IDciIC8+PC9zdmc+Cg==)"></span></button></div>
+      <table class="bel-calendrier" aria-labelledby="mois"><thead><tr><th scope="col"><abbr title="lundi" style="text-decoration: none">L</abbr></th><th scope="col"><abbr title="mardi" style="text-decoration: none">M</abbr></th><th scope="col"><abbr title="mercredi" style="text-decoration: none">M</abbr></th><th scope="col"><abbr title="jeudi" style="text-decoration: none">J</abbr></th><th scope="col"><abbr title="vendredi" style="text-decoration: none">V</abbr></th><th scope="col"><abbr title="samedi" style="text-decoration: none">S</abbr></th><th scope="col"><abbr title="dimanche" style="text-decoration: none">D</abbr></th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td><button type="button" aria-pressed="false" aria-label="16 janvier, 1 balade">16</button></td><td>17</td></tr>
+<tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td><button type="button" aria-pressed="false" aria-label="23 janvier, 1 balade">23</button></td><td><button type="button" aria-pressed="false" aria-label="24 janvier, 1 balade">24</button></td></tr>
+<tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td><button type="button" aria-pressed="false" aria-label="30 janvier, 1 balade, complète" class="bel-calendrier__complet">30</button></td><td>31</td></tr></tbody></table>
+      <p class="bel-mention">En tirets&nbsp;: complet, avec liste d'attente.</p></div>
+    <div><h3>Avec qui&nbsp;?</h3><div class="bel-choix"><button type="button" aria-pressed="false"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCA2IDkgMTdsLTUtNSIgLz48L3N2Zz4K)"></span><img src="../../../assets/photos/guide-vera.webp" alt="">Vera</button><button type="button" aria-pressed="false"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCA2IDkgMTdsLTUtNSIgLz48L3N2Zz4K)"></span><img src="../../../assets/photos/guide-valentin.webp" alt="">Valentin</button><button type="button" aria-pressed="false"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCA2IDkgMTdsLTUtNSIgLz48L3N2Zz4K)"></span><img src="../../../assets/photos/guide-val.webp" alt="">Val Fortina</button></div></div>
+    </div></details>
+    <section class="bel-colonnes__contenu" aria-labelledby="liste">
+<div class="bel-partie__tete"><h2 class="bel-titre" id="liste">Tout janvier</h2><b aria-live="polite">4 balades</b></div>
+<ul class="bel-programme">
+<li>
+  <p class="bel-programme__date">samedi <b>16</b> janvier</p>
+  <img class="bel-programme__photo" src="../../../assets/photos/cynorrhodons.webp" alt="" loading="lazy">
+  <div><h3 class="bel-programme__titre"><a href="calme-balade.html">Les petits fruits du bocage</a></h3><p>Concoret, avec Val Fortina</p><p>14h30, pendant 1h30</p></div>
+  <p class="bel-programme__prix"><b>dès 15 €</b> <span class="bel-mention">8 places</span></p>
+  <span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Im05IDE4IDYtNi02LTYiIC8+PC9zdmc+Cg==)"></span>
+</li>
+<li>
+  <p class="bel-programme__date">samedi <b>23</b> janvier</p>
+  <img class="bel-programme__photo" src="../../../assets/photos/chanterelles-feuilles.webp" alt="" loading="lazy">
+  <div><h3 class="bel-programme__titre"><a href="calme-balade.html">Initiation à la cueillette des champignons</a></h3><p>Forêt domaniale de Rennes, avec Vera Lorenzetti</p><p>14h, pendant 2h30</p><p class="bel-programme__aussi">Aussi <a href="#">samedi 6 février</a></p></div>
+  <p class="bel-programme__prix"><b>dès 20 €</b> <span class="bel-statut bel-statut--bientot">Plus que 3 places</span></p>
+  <span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Im05IDE4IDYtNi02LTYiIC8+PC9zdmc+Cg==)"></span>
+</li>
+<li>
+  <p class="bel-programme__date">dimanche <b>24</b> janvier</p>
+  <img class="bel-programme__photo" src="../../../assets/photos/bergeronnette-gayeulles.webp" alt="" loading="lazy">
+  <div><h3 class="bel-programme__titre"><a href="calme-balade.html">L'opéra des oiseaux aux Gayeulles</a></h3><p>Parc des Gayeulles, avec Valentin Legendre</p><p>9h, pendant 2h</p></div>
+  <p class="bel-programme__prix"><b>dès 7 €</b> <span class="bel-mention">8 places</span></p>
+  <span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Im05IDE4IDYtNi02LTYiIC8+PC9zdmc+Cg==)"></span>
+</li>
+<li>
+  <p class="bel-programme__date">samedi <b>30</b> janvier</p>
+  <img class="bel-programme__photo" src="../../../assets/photos/salamandre.webp" alt="" loading="lazy">
+  <div><h3 class="bel-programme__titre"><a href="calme-balade.html">Les vrais monstres de la nuit</a></h3><p>Paimpont, avec Val Fortina</p><p>18h, pendant 1h30</p></div>
+  <p class="bel-programme__prix"><b>dès 15 €</b> <span class="bel-statut bel-statut--fini">Complet, liste d'attente</span></p>
+  <span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Im05IDE4IDYtNi02LTYiIC8+PC9zdmc+Cg==)"></span>
+</li>
+</ul>
+<p style="margin-top: var(--espace-16)"><a class="bel-lien bel-lien--seul" href="#">Voir février, 3 balades</a></p>
+    </section>
+  </div>
+</div>
+</main>
+<!-- morceau: app-pied -->
+<footer class="bel-pied">
+  <div class="bel-largeur">
+    <div class="bel-pied__colonnes">
+      <div>
+        <h2 class="bel-titre">Recevez la newsletter qui annonce les balades</h2>
+        <p>Les nouvelles balades dès leur publication. Désinscription en un clic.</p>
+        <form class="bel-pied__inscription" onsubmit="return false">
+          <div class="bel-champ"><label for="newsletter">Votre e-mail</label><input id="newsletter" type="email" autocomplete="email"></div>
+          <button class="bel-bouton bel-bouton--second" type="submit">M'inscrire</button>
+        </form>
+      </div>
+      <div>
+        <h3>Pour les groupes</h3>
+        <p>École, entreprise, centre de loisirs&nbsp;: balades, ateliers et conférences sur devis.</p>
+        <a href="mailto:contact@baladeecologique.com">contact@baladeecologique.com</a>
+      </div>
+      <div>
+        <h3>Balade EcoLogique</h3>
+        <ul>
+          <li><a href="calme-programme.html">Les balades</a></li>
+          <li><a href="#">Offrir un bon cadeau</a></li>
+          <li><a href="#">Solde d'un bon cadeau</a></li>
+          <li><a href="calme-mes-reservations.html">Mes réservations</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bel-pied__bas"><span>© 2027 Balade EcoLogique</span><a href="#">Instagram</a><a href="#">Se connecter</a></div>
+  </div>
+</footer>
+<!-- /morceau -->
+<script>
+  // Sur un grand écran, les filtres restent ouverts ; sur un téléphone, ils se replient.
+  const etroit = matchMedia('(max-width: 50rem)')
+  const replier = () => (document.querySelector('.bel-filtres-replies').open = !etroit.matches)
+  etroit.addEventListener('change', replier)
+  replier()
+</script>
+<script>{const d=()=>parent.postMessage({h:document.querySelector('.bel-espace-guide')?820:document.body.scrollHeight,p:location.pathname.split('/').pop()},'*');addEventListener('load',d);new ResizeObserver(d).observe(document.body)}</script></body>
+</html>

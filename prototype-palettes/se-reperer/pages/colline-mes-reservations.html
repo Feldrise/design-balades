@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes réservations</title>
+<link rel="stylesheet" href="../../../sorties/css/valeurs.css">
+<link rel="stylesheet" href="../../../composants/base.css">
+<link rel="stylesheet" href="../../../composants/page.css">
+<link rel="stylesheet" href="../../../composants/en-tete-et-pied.css">
+<link rel="stylesheet" href="../../../composants/bouton.css">
+<link rel="stylesheet" href="../../../composants/icones.css">
+<link rel="stylesheet" href="../../../composants/champ.css">
+<link rel="stylesheet" href="../../../composants/photos.css">
+<link rel="stylesheet" href="../../../composants/statut.css">
+<style>:root{--couleur-vert:#0E5E3E;--couleur-encre:#14261C;--couleur-ovale:#0E4B33;--couleur-ticket:#F7DFA8;--couleur-fond:#EDF6F0;--couleur-filet:#D3E3D8;--champ:#5BBA84;--sur:#0A1F14;--nuit:#0E4B33;--vanille:#F7DFA8}
+.bel-page{min-height:0}.bel-pied,.bel-menu{background:var(--nuit)}.bel-page>main{overflow-x:clip}
+
+.bel-ouverture,.proto-tete{position:relative;isolation:isolate;padding-bottom:44px;margin-bottom:var(--espace-24)}
+.bel-ouverture::before,.proto-tete::before{content:"";position:absolute;z-index:-2;inset:0 -100vw;background:var(--champ)}
+.bel-ouverture::after,.proto-tete::after{content:"";position:absolute;z-index:-1;bottom:-1px;height:58px;left:50%;width:100vw;translate:-50%;background:var(--couleur-fond);mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2050C180%205%20380%2010%20600%2036S1010%2066%201200%2022V81H0Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.bel-ouverture .bel-titre,.proto-tete .bel-titre,.bel-ouverture p,.proto-tete p,.bel-ouverture .bel-lien,.proto-tete .bel-lien{color:var(--sur)}
+.bel-ouverture .bel-scene{margin-bottom:-22px}.bel-ouverture .bel-bouton{box-shadow:4px 4px 0 var(--nuit)}
+.proto-tete{padding-top:0;margin-bottom:var(--espace-32)}.proto-haut{position:relative;isolation:isolate}.proto-haut::before{content:"";position:absolute;z-index:-1;inset:-16px -100vw 0;background:var(--champ)}.proto-haut a{color:var(--sur)!important}
+</style></head>
+<body class="bel bel-page">
+<!-- morceau: app-entete, ici: Mes réservations -->
+<a class="bel-evitement" href="#contenu">Aller au contenu</a>
+<header class="bel-entete">
+  <div class="bel-largeur bel-entete__ligne">
+    <a class="bel-entete__logo" href="colline-accueil.html"><img src="../../../assets/logo/logo.webp" alt="Balade EcoLogique, accueil" width="164" height="48"></a>
+    <nav class="bel-entete__liens" aria-label="Menu principal"><a href="colline-programme.html">Balades</a><a href="colline-mes-reservations.html" aria-current="page">Mes réservations</a></nav>
+    <a class="bel-entete__discret" href="#">Vous êtes guide&nbsp;?</a>
+    <a class="bel-bouton bel-bouton--second" href="#">Offrir un bon cadeau</a>
+    <details class="bel-entete__menu" onkeydown="if (event.key === 'Escape') { this.open = false; this.querySelector('summary').focus() }">
+      <summary aria-label="Menu"><span class="bel-icone bel-icone--ouvrir" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik00IDVoMTYiIC8+PHBhdGggZD0iTTQgMTJoMTYiIC8+PHBhdGggZD0iTTQgMTloMTYiIC8+PC9zdmc+Cg==)"></span><span class="bel-icone bel-icone--fermer" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xOCA2IDYgMTgiIC8+PHBhdGggZD0ibTYgNiAxMiAxMiIgLz48L3N2Zz4K)"></span></summary>
+      <nav class="bel-entete__panneau" aria-label="Menu"><a href="colline-accueil.html">Accueil</a><a href="colline-programme.html">Balades</a><a href="colline-mes-reservations.html" aria-current="page">Mes réservations</a><a class="bel-bouton bel-bouton--second" href="#">Offrir un bon cadeau</a><a class="bel-entete__discret" href="#">Vous êtes guide&nbsp;?</a><a class="bel-entete__discret" href="#">Se connecter</a><a class="bel-entete__discret" href="mailto:contact@baladeecologique.com">Nous écrire</a></nav>
+    </details>
+  </div>
+</header>
+<!-- /morceau -->
+<main id="contenu" tabindex="-1">
+<div class="bel-largeur" style="padding-top: var(--espace-48); max-width: 56rem">
+  <h1 class="bel-titre">Mes réservations</h1>
+  <p class="bel-aide" style="margin-top: var(--espace-8)">Connecté avec claire@example.com</p>
+  <section class="bel-partie bel-pile"><h2 class="bel-titre">À faire maintenant</h2>
+  <article class="bel-bloc bel-actions" style="align-items: flex-start"><img class="bel-photo bel-photo--vignette" src="../../../assets/photos/chanterelles-feuilles.webp" alt=""><div class="bel-pile bel-pile--serree" style="flex: 1 1 16rem"><h3 class="bel-titre">Initiation à la cueillette des champignons</h3><p>23 janvier à 14h, parking des Juteauderies</p><p><span class="bel-statut bel-statut--a-vous">À confirmer maintenant</span></p><p>2 participants, 50 €</p><p>Confirmez qui vient avant le 23 janvier à 2h, sinon la réservation est annulée.</p><p><a class="bel-bouton" href="#">Confirmer et payer</a></p></div></article>
+  </section>
+  <section class="bel-partie bel-pile"><h2 class="bel-titre">À venir</h2>
+  <article class="bel-bloc bel-actions" style="align-items: flex-start"><img class="bel-photo bel-photo--vignette" src="../../../assets/photos/bergeronnette-gayeulles.webp" alt=""><div class="bel-pile bel-pile--serree" style="flex: 1 1 16rem"><h3 class="bel-titre">L'opéra des oiseaux aux Gayeulles</h3><p>24 janvier à 9h, parc des Gayeulles</p><p><span class="bel-statut bel-statut--bon">Confirmée et payée</span></p><p>1 participant, 7 €</p><p>Tout est en ordre. Rendez-vous le 24 janvier à 9h.</p></div></article>
+  <article class="bel-bloc bel-actions" style="align-items: flex-start"><img class="bel-photo bel-photo--vignette" src="../../../assets/photos/salamandre.webp" alt=""><div class="bel-pile bel-pile--serree" style="flex: 1 1 16rem"><h3 class="bel-titre">Les vrais monstres de la nuit</h3><p>30 janvier à 18h, Paimpont</p><p><span class="bel-statut ">Liste d'attente</span></p><p>2 participants, 30 €</p><p>Vous passerez en entier dès que la place le permettra. On vous écrit à ce moment-là.</p></div></article>
+  </section>
+</div>
+</main>
+<!-- morceau: app-pied -->
+<footer class="bel-pied">
+  <div class="bel-largeur">
+    <div class="bel-pied__colonnes">
+      <div>
+        <h2 class="bel-titre">Recevez la newsletter qui annonce les balades</h2>
+        <p>Les nouvelles balades dès leur publication. Désinscription en un clic.</p>
+        <form class="bel-pied__inscription" onsubmit="return false">
+          <div class="bel-champ"><label for="newsletter">Votre e-mail</label><input id="newsletter" type="email" autocomplete="email"></div>
+          <button class="bel-bouton bel-bouton--second" type="submit">M'inscrire</button>
+        </form>
+      </div>
+      <div>
+        <h3>Pour les groupes</h3>
+        <p>École, entreprise, centre de loisirs&nbsp;: balades, ateliers et conférences sur devis.</p>
+        <a href="mailto:contact@baladeecologique.com">contact@baladeecologique.com</a>
+      </div>
+      <div>
+        <h3>Balade EcoLogique</h3>
+        <ul>
+          <li><a href="colline-programme.html">Les balades</a></li>
+          <li><a href="#">Offrir un bon cadeau</a></li>
+          <li><a href="#">Solde d'un bon cadeau</a></li>
+          <li><a href="colline-mes-reservations.html">Mes réservations</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bel-pied__bas"><span>© 2027 Balade EcoLogique</span><a href="#">Instagram</a><a href="#">Se connecter</a></div>
+  </div>
+</footer>
+<!-- /morceau -->
+<script>{const d=()=>parent.postMessage({h:document.querySelector('.bel-espace-guide')?820:document.body.scrollHeight,p:location.pathname.split('/').pop()},'*');addEventListener('load',d);new ResizeObserver(d).observe(document.body)}</script></body>
+</html>

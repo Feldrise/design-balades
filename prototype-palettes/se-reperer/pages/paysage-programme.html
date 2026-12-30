@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le programme des balades</title>
+<link rel="stylesheet" href="../../../sorties/css/valeurs.css">
+<link rel="stylesheet" href="../../../composants/base.css">
+<link rel="stylesheet" href="../../../composants/page.css">
+<link rel="stylesheet" href="../../../composants/en-tete-et-pied.css">
+<link rel="stylesheet" href="../../../composants/bouton.css">
+<link rel="stylesheet" href="../../../composants/icones.css">
+<link rel="stylesheet" href="../../../composants/champ.css">
+<link rel="stylesheet" href="../../../composants/scene.css">
+<link rel="stylesheet" href="../../../composants/ligne-de-programme.css">
+<link rel="stylesheet" href="../../../composants/filtres.css">
+<link rel="stylesheet" href="../../../composants/statut.css">
+<style>:root{--couleur-vert:#0E5E3E;--couleur-encre:#14261C;--couleur-ovale:#0E4B33;--couleur-ticket:#F7DFA8;--couleur-fond:#EDF6F0;--couleur-filet:#D3E3D8;--champ:#5BBA84;--sur:#0A1F14;--nuit:#0E4B33;--vanille:#F7DFA8}
+.bel-page{min-height:0}.bel-pied,.bel-menu{background:var(--nuit)}.bel-page>main{overflow-x:clip}
+
+.bel-ouverture,.proto-tete{position:relative;isolation:isolate;padding-bottom:44px;margin-bottom:var(--espace-24)}
+.bel-ouverture::before,.proto-tete::before{content:"";position:absolute;z-index:-2;inset:0 -100vw;background:var(--champ)}
+.bel-ouverture::after,.proto-tete::after{content:"";position:absolute;z-index:-1;bottom:-1px;height:58px;left:50%;width:100vw;translate:-50%;background:var(--couleur-fond);mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2050C180%205%20380%2010%20600%2036S1010%2066%201200%2022V81H0Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.bel-ouverture .bel-titre,.proto-tete .bel-titre,.bel-ouverture p,.proto-tete p,.bel-ouverture .bel-lien,.proto-tete .bel-lien{color:var(--sur)}
+.bel-ouverture .bel-scene{margin-bottom:-22px}.bel-ouverture .bel-bouton{box-shadow:4px 4px 0 var(--nuit)}
+.proto-tete{padding-top:0;margin-bottom:var(--espace-32)}.proto-haut{position:relative;isolation:isolate}.proto-haut::before{content:"";position:absolute;z-index:-1;inset:-16px -100vw 0;background:var(--champ)}.proto-haut a{color:var(--sur)!important}
+
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--espace-24)}
+.carte{--f:var(--nuit);--t:#fff;--v:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2048C220%200%20420%2060%20690%2034S1070%208%201200%2036V81H0Z%22/%3E%3C/svg%3E");position:relative;display:grid;grid-row:span 5;grid-template-rows:subgrid;gap:0;padding:0 20px 18px;border-radius:var(--coin-bloc);overflow:hidden;background:var(--f);color:var(--t)}
+.carte:nth-child(4n+2){--f:var(--vanille);--t:var(--encre);--v:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2024C250%2070%20470%2012%20730%2036S1100%2066%201200%2040V81H0Z%22/%3E%3C/svg%3E")}.carte:nth-child(4n+3){--f:var(--champ);--t:var(--sur)}.carte:nth-child(4n+4){--f:var(--vanille);--t:var(--encre)}
+.carte>img{width:calc(100% + 40px);max-width:none!important;height:180px;margin:0 -20px;object-fit:cover}
+.carte::before{content:"";position:absolute;top:139px;left:0;right:0;height:42px;background:var(--f);mask:var(--v) center/100% 100% no-repeat}
+.carte__quand{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding-top:6px;line-height:1.15;font-weight:700}
+.carte__quand b{font:700 52px/.9 var(--police-titre);font-variant-numeric:lining-nums;letter-spacing:-.02em}.carte__quand span:last-child{text-align:right}.carte__quand strong{display:block;font-size:var(--texte-20)}.carte__quand small{font-size:var(--texte-14);font-weight:400}
+.carte h3{margin:14px 0 10px;font:700 var(--texte-26)/1.12 var(--police-titre);text-wrap:balance}.carte h3 a{color:inherit;text-decoration:none}.carte h3 a::after{content:"";position:absolute;inset:0}.carte:hover h3 a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.carte h3 a:focus-visible{outline:none}.carte h3 a:focus-visible::after{outline:3px solid currentColor;outline-offset:-6px;border-radius:var(--coin-bloc)}
+.carte__ou{display:grid;gap:5px;align-content:start;font-size:var(--texte-16);line-height:1.35}.carte__ou p{display:grid;grid-template-columns:18px 1fr;gap:8px}.carte__ou .bel-icone{margin-top:2px}.carte__ou a{position:relative;z-index:1;color:inherit;font-weight:700;text-underline-offset:4px}
+.carte__bas{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}.carte__bas>b{font-size:24px;line-height:1.1;white-space:nowrap}.carte__bas>b small{font-size:var(--texte-14);font-weight:400}
+.carte__places{font-size:var(--texte-16)}.carte__places--peu{padding:3px 10px;border-radius:8px;background:#fff;color:var(--encre);font-weight:700}.carte__places--complet{padding:2px 9px;border:2px solid currentColor;border-radius:8px;font-weight:700}
+</style></head>
+<body class="bel bel-page">
+<!-- morceau: app-entete, ici: Balades -->
+<a class="bel-evitement" href="#contenu">Aller au contenu</a>
+<header class="bel-entete">
+  <div class="bel-largeur bel-entete__ligne">
+    <a class="bel-entete__logo" href="paysage-accueil.html"><img src="../../../assets/logo/logo.webp" alt="Balade EcoLogique, accueil" width="164" height="48"></a>
+    <nav class="bel-entete__liens" aria-label="Menu principal"><a href="paysage-programme.html" aria-current="page">Balades</a><a href="paysage-mes-reservations.html">Mes réservations</a></nav>
+    <a class="bel-entete__discret" href="#">Vous êtes guide&nbsp;?</a>
+    <a class="bel-bouton bel-bouton--second" href="#">Offrir un bon cadeau</a>
+    <details class="bel-entete__menu" onkeydown="if (event.key === 'Escape') { this.open = false; this.querySelector('summary').focus() }">
+      <summary aria-label="Menu"><span class="bel-icone bel-icone--ouvrir" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik00IDVoMTYiIC8+PHBhdGggZD0iTTQgMTJoMTYiIC8+PHBhdGggZD0iTTQgMTloMTYiIC8+PC9zdmc+Cg==)"></span><span class="bel-icone bel-icone--fermer" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xOCA2IDYgMTgiIC8+PHBhdGggZD0ibTYgNiAxMiAxMiIgLz48L3N2Zz4K)"></span></summary>
+      <nav class="bel-entete__panneau" aria-label="Menu"><a href="paysage-accueil.html">Accueil</a><a href="paysage-programme.html" aria-current="page">Balades</a><a href="paysage-mes-reservations.html">Mes réservations</a><a class="bel-bouton bel-bouton--second" href="#">Offrir un bon cadeau</a><a class="bel-entete__discret" href="#">Vous êtes guide&nbsp;?</a><a class="bel-entete__discret" href="#">Se connecter</a><a class="bel-entete__discret" href="mailto:contact@baladeecologique.com">Nous écrire</a></nav>
+    </details>
+  </div>
+</header>
+<!-- /morceau -->
+<main id="contenu" tabindex="-1">
+<div class="bel-largeur">
+  <div class="bel-ouverture">
+    <div class="bel-ouverture__texte">
+      <h1 class="bel-titre">Le programme des balades</h1>
+      <p class="bel-chapeau">Petits groupes de 8 à 10 personnes, dès 6 ans, avec un guide naturaliste. Choisissez une date, on s'occupe du reste.</p>
+    </div>
+    <div class="bel-scene" style="--vivant: 190px"><img class="bel-scene__personnage" src="../../../assets/personnages/couche.svg" alt=""><img class="bel-scene__vivant" src="../../../assets/photos/bergeronnette.webp" alt=""></div>
+  </div>
+  <div class="bel-colonnes">
+    <details class="bel-colonnes__cote bel-bloc bel-filtres-replies" style="padding: 0" open><summary>Choisir un lieu, une date, un guide<span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Im02IDkgNiA2IDYtNiIgLz48L3N2Zz4K)"></span></summary>
+    <div class="bel-filtres">
+    <div class="bel-champ"><label for="mot">Rechercher une balade</label><span class="bel-champ__recherche"><input id="mot" type="search" placeholder="Champignons, Paimpont…"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Im0yMSAyMS00LjM0LTQuMzQiIC8+PGNpcmNsZSBjeD0iMTEiIGN5PSIxMSIgcj0iOCIgLz48L3N2Zz4K)"></span></span></div>
+    <div><h3>Où&nbsp;?</h3><div class="bel-choix"><button type="button" aria-pressed="false"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCA2IDkgMTdsLTUtNSIgLz48L3N2Zz4K)"></span>Rennes</button><button type="button" aria-pressed="false"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCA2IDkgMTdsLTUtNSIgLz48L3N2Zz4K)"></span>Brocéliande</button></div></div>
+    <div><h3>Quand&nbsp;?</h3>
+      <div class="bel-calendrier__mois"><button type="button" aria-label="Mois précédent"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Im0xMiAxOS03LTcgNy03IiAvPjxwYXRoIGQ9Ik0xOSAxMkg1IiAvPjwvc3ZnPgo=)"></span></button><b id="mois">Janvier 2027</b><button type="button" aria-label="Mois suivant"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDEyaDE0IiAvPjxwYXRoIGQ9Im0xMiA1IDcgNy03IDciIC8+PC9zdmc+Cg==)"></span></button></div>
+      <table class="bel-calendrier" aria-labelledby="mois"><thead><tr><th scope="col"><abbr title="lundi" style="text-decoration: none">L</abbr></th><th scope="col"><abbr title="mardi" style="text-decoration: none">M</abbr></th><th scope="col"><abbr title="mercredi" style="text-decoration: none">M</abbr></th><th scope="col"><abbr title="jeudi" style="text-decoration: none">J</abbr></th><th scope="col"><abbr title="vendredi" style="text-decoration: none">V</abbr></th><th scope="col"><abbr title="samedi" style="text-decoration: none">S</abbr></th><th scope="col"><abbr title="dimanche" style="text-decoration: none">D</abbr></th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td><button type="button" aria-pressed="false" aria-label="16 janvier, 1 balade">16</button></td><td>17</td></tr>
+<tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td><button type="button" aria-pressed="false" aria-label="23 janvier, 1 balade">23</button></td><td><button type="button" aria-pressed="false" aria-label="24 janvier, 1 balade">24</button></td></tr>
+<tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td><button type="button" aria-pressed="false" aria-label="30 janvier, 1 balade, complète" class="bel-calendrier__complet">30</button></td><td>31</td></tr></tbody></table>
+      <p class="bel-mention">En tirets&nbsp;: complet, avec liste d'attente.</p></div>
+    <div><h3>Avec qui&nbsp;?</h3><div class="bel-choix"><button type="button" aria-pressed="false"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCA2IDkgMTdsLTUtNSIgLz48L3N2Zz4K)"></span><img src="../../../assets/photos/guide-vera.webp" alt="">Vera</button><button type="button" aria-pressed="false"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCA2IDkgMTdsLTUtNSIgLz48L3N2Zz4K)"></span><img src="../../../assets/photos/guide-valentin.webp" alt="">Valentin</button><button type="button" aria-pressed="false"><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCA2IDkgMTdsLTUtNSIgLz48L3N2Zz4K)"></span><img src="../../../assets/photos/guide-val.webp" alt="">Val Fortina</button></div></div>
+    </div></details>
+    <section class="bel-colonnes__contenu" aria-labelledby="liste">
+<div class="bel-partie__tete"><h2 class="bel-titre" id="liste">Tout janvier</h2><b aria-live="polite">4 balades</b></div>
+<ul class="cartes">
+<li class="carte"><img src="../../../assets/photos/cynorrhodons.webp" alt=""><p class="carte__quand"><b>16</b><span>samedi<br>janvier</span><span><strong>14h30</strong><small>dure 1h30</small></span></p><h3><a href="paysage-balade.html">Les petits fruits du bocage</a></h3><div class="carte__ou"><p><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCAxMGMwIDQuOTkzLTUuNTM5IDEwLjE5My03LjM5OSAxMS43OTlhMSAxIDAgMCAxLTEuMjAyIDBDOS41MzkgMjAuMTkzIDQgMTQuOTkzIDQgMTBhOCA4IDAgMCAxIDE2IDAiIC8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMCIgcj0iMyIgLz48L3N2Zz4K)"></span><span>Concoret</span></p><p><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xOSAyMXYtMmE0IDQgMCAwIDAtNC00SDlhNCA0IDAgMCAwLTQgNHYyIiAvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIgLz48L3N2Zz4K)"></span><span>Val Fortina</span></p></div><div class="carte__bas"><b><small>dès</small> 15 €</b><span class="carte__places">8 places</span></div></li>
+<li class="carte"><img src="../../../assets/photos/chanterelles-feuilles.webp" alt=""><p class="carte__quand"><b>23</b><span>samedi<br>janvier</span><span><strong>14h</strong><small>dure 2h30</small></span></p><h3><a href="paysage-balade.html">Initiation à la cueillette des champignons</a></h3><div class="carte__ou"><p><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCAxMGMwIDQuOTkzLTUuNTM5IDEwLjE5My03LjM5OSAxMS43OTlhMSAxIDAgMCAxLTEuMjAyIDBDOS41MzkgMjAuMTkzIDQgMTQuOTkzIDQgMTBhOCA4IDAgMCAxIDE2IDAiIC8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMCIgcj0iMyIgLz48L3N2Zz4K)"></span><span>Forêt domaniale de Rennes</span></p><p><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xOSAyMXYtMmE0IDQgMCAwIDAtNC00SDlhNCA0IDAgMCAwLTQgNHYyIiAvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIgLz48L3N2Zz4K)"></span><span>Vera Lorenzetti</span></p><p><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDJ2MyIgLz48cGF0aCBkPSJNMTYgMnYzIiAvPjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgcng9IjIiIC8+PHBhdGggZD0iTTMgOWgxOCIgLz48L3N2Zz4K)"></span><span>Aussi <a href="#">samedi 6 février</a></span></p></div><div class="carte__bas"><b><small>dès</small> 20 €</b><span class="carte__places carte__places--peu">Plus que 3 places</span></div></li>
+<li class="carte"><img src="../../../assets/photos/bergeronnette-gayeulles.webp" alt=""><p class="carte__quand"><b>24</b><span>dimanche<br>janvier</span><span><strong>9h</strong><small>dure 2h</small></span></p><h3><a href="paysage-balade.html">L'opéra des oiseaux aux Gayeulles</a></h3><div class="carte__ou"><p><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCAxMGMwIDQuOTkzLTUuNTM5IDEwLjE5My03LjM5OSAxMS43OTlhMSAxIDAgMCAxLTEuMjAyIDBDOS41MzkgMjAuMTkzIDQgMTQuOTkzIDQgMTBhOCA4IDAgMCAxIDE2IDAiIC8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMCIgcj0iMyIgLz48L3N2Zz4K)"></span><span>Parc des Gayeulles</span></p><p><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xOSAyMXYtMmE0IDQgMCAwIDAtNC00SDlhNCA0IDAgMCAwLTQgNHYyIiAvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIgLz48L3N2Zz4K)"></span><span>Valentin Legendre</span></p></div><div class="carte__bas"><b><small>dès</small> 7 €</b><span class="carte__places">8 places</span></div></li>
+<li class="carte"><img src="../../../assets/photos/salamandre.webp" alt=""><p class="carte__quand"><b>30</b><span>samedi<br>janvier</span><span><strong>18h</strong><small>dure 1h30</small></span></p><h3><a href="paysage-balade.html">Les vrais monstres de la nuit</a></h3><div class="carte__ou"><p><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCAxMGMwIDQuOTkzLTUuNTM5IDEwLjE5My03LjM5OSAxMS43OTlhMSAxIDAgMCAxLTEuMjAyIDBDOS41MzkgMjAuMTkzIDQgMTQuOTkzIDQgMTBhOCA4IDAgMCAxIDE2IDAiIC8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMCIgcj0iMyIgLz48L3N2Zz4K)"></span><span>Paimpont</span></p><p><span class="bel-icone" style="--icone: url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xOSAyMXYtMmE0IDQgMCAwIDAtNC00SDlhNCA0IDAgMCAwLTQgNHYyIiAvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIgLz48L3N2Zz4K)"></span><span>Val Fortina</span></p></div><div class="carte__bas"><b><small>dès</small> 15 €</b><span class="carte__places carte__places--complet">Complet, liste d'attente</span></div></li>
+</ul>
+<p style="margin-top: var(--espace-16)"><a class="bel-lien bel-lien--seul" href="#">Voir février, 3 balades</a></p>
+    </section>
+  </div>
+</div>
+</main>
+<!-- morceau: app-pied -->
+<footer class="bel-pied">
+  <div class="bel-largeur">
+    <div class="bel-pied__colonnes">
+      <div>
+        <h2 class="bel-titre">Recevez la newsletter qui annonce les balades</h2>
+        <p>Les nouvelles balades dès leur publication. Désinscription en un clic.</p>
+        <form class="bel-pied__inscription" onsubmit="return false">
+          <div class="bel-champ"><label for="newsletter">Votre e-mail</label><input id="newsletter" type="email" autocomplete="email"></div>
+          <button class="bel-bouton bel-bouton--second" type="submit">M'inscrire</button>
+        </form>
+      </div>
+      <div>
+        <h3>Pour les groupes</h3>
+        <p>École, entreprise, centre de loisirs&nbsp;: balades, ateliers et conférences sur devis.</p>
+        <a href="mailto:contact@baladeecologique.com">contact@baladeecologique.com</a>
+      </div>
+      <div>
+        <h3>Balade EcoLogique</h3>
+        <ul>
+          <li><a href="paysage-programme.html">Les balades</a></li>
+          <li><a href="#">Offrir un bon cadeau</a></li>
+          <li><a href="#">Solde d'un bon cadeau</a></li>
+          <li><a href="paysage-mes-reservations.html">Mes réservations</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bel-pied__bas"><span>© 2027 Balade EcoLogique</span><a href="#">Instagram</a><a href="#">Se connecter</a></div>
+  </div>
+</footer>
+<!-- /morceau -->
+<script>
+  // Sur un grand écran, les filtres restent ouverts ; sur un téléphone, ils se replient.
+  const etroit = matchMedia('(max-width: 50rem)')
+  const replier = () => (document.querySelector('.bel-filtres-replies').open = !etroit.matches)
+  etroit.addEventListener('change', replier)
+  replier()
+</script>
+<script>{const d=()=>parent.postMessage({h:document.querySelector('.bel-espace-guide')?820:document.body.scrollHeight,p:location.pathname.split('/').pop()},'*');addEventListener('load',d);new ResizeObserver(d).observe(document.body)}</script></body>
+</html>
