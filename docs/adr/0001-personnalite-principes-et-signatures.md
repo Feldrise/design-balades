@@ -1,6 +1,8 @@
 # Personnalité, principes et Signatures
 
 > **Amendé par l'[ADR 0002](0002-une-marque-deux-registres.md)** : la Signature principale est confirmée sur prototype, et l'emploi du rose et du bleu est resserré.
+>
+> **Amendé par l'[ADR 0005](0005-menthe-et-vanille-la-colline-et-le-paysage.md)** : le vert menthe revient, le rose et le bleu ne vivent plus que dans le logo, et la Colline devient la cinquième Signature.
 
 Trois apparences cohabitent aujourd'hui (l'app, le site vitrine et les e-mails, les affiches), reliées par le seul logo. Le design system fixe donc une seule personnalité pour tous les Supports : **curieux, contrasté, sobre**. La curiosité est la base ; le contraste pousse à la réflexion ; la sobriété fait partie du projet, qui la croit nécessaire au monde de demain.
 

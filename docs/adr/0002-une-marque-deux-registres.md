@@ -1,6 +1,8 @@
 # Une marque, deux registres : Montrer et Se repérer
 
 > **Amendé le 29/12/2026** à la Question [Règles, inventaire, forme livrée et migration](https://github.com/Feldrise/design-balades/issues/12) : en attendant les dessins de l'illustratrice, les Croquis de Personnages se publient. C'est la seule exception à « aucune image générée ». Un animal, une plante ou un champignon généré reste interdit.
+>
+> **Amendé par l'[ADR 0005](0005-menthe-et-vanille-la-colline-et-le-paysage.md)** : Montrer perd son fond blanc et la Loupe, un aplat menthe peut ouvrir une page de Se repérer, et le nombre de boutons jaunes devient « le moins possible ».
 
 Une affiche doit arrêter quelqu'un ; un site doit l'aider à trouver. Sur prototype, une même mise en page appliquée aux deux donnait de belles affiches et un site illisible, sans structure. On garde donc une seule marque, avec deux registres qui partagent les Signatures, les couleurs et les polices, mais pas la mise en page.
 
