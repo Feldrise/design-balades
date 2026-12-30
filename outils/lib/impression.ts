@@ -166,7 +166,7 @@ function meanInk(pam: Buffer): number {
 
 /** Beyond this, in percent, something moved: the same page is under 2. */
 const ALIKE = 3
-const INK_LIMIT = 'seuil-encre-affiche'
+const INK_LIMIT = { usual: 'seuil-encre-affiche', rare: 'seuil-encre-affiche-rare' }
 
 export interface Printed {
   pdf: Uint8Array
@@ -236,15 +236,15 @@ export async function print(studio: Studio, visual: Visual, printer: Printer): P
     const file = await reread(pdf, printer)
     const apart = await distance(seen, proof)
     const ink = Math.round(meanInk(readFileSync(at('encres.pam'))))
-    const limit = readValues().values.find((value) => value.name === INK_LIMIT)
-    const most = limit?.type === 'number' ? limit.value : 100
+    const limit = readValues().values.find((value) => value.name === (visual.rare ? INK_LIMIT.rare : INK_LIMIT.usual))
+    const most = limit?.type === 'number' ? limit.value : 150
     const size = `coupe ${width} × ${height} mm, fond perdu ${String(printer.fondPerdu).replace('.', ',')} mm${printer.traitsDeCoupe ? ', traits de coupe' : ''}, CMJN ${printer.condition}`
     return {
       pdf,
       proof,
       report: {
         errors: [...measured.errors, ...code.errors, ...file.errors, ...(apart > ALIKE ? ['le fichier ne ressemble pas à la page : regarder l’aperçu'] : [])],
-        notes: [size, ...(file.notes ?? []), ...(code.notes ?? []), `encre moyenne : ${ink} %, seuil ${most} %${ink > most ? ', dépassé' : ''}`, ...(measured.notes ?? [])],
+        notes: [size, ...(file.notes ?? []), ...(code.notes ?? []), `encre moyenne : ${ink} %, seuil ${most} %${visual.rare ? ' (une affiche imprimée sur cinq au plus)' : ''}${ink > most ? ', dépassé' : ''}`, ...(measured.notes ?? [])],
       },
     }
   } finally {

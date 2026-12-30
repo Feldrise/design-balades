@@ -27,7 +27,6 @@
     {"nom": "Publication", "fiche": "montrer/publication", "priorite": "P1", "type": "modele", "supports": ["publication"]},
     {"nom": "Story", "fiche": "montrer/story", "priorite": "P1", "type": "modele", "supports": ["publication"]},
     {"nom": "En-tête de newsletter", "fiche": "montrer/en-tete-newsletter", "priorite": "P1", "type": "modele", "supports": ["newsletter"]},
-    {"nom": "Affiche et publication à la Loupe", "fiche": "montrer/loupe", "priorite": "P2", "type": "modele", "supports": ["affiche", "publication"]},
     {"nom": "Carrousel", "fiche": "montrer/carrousel", "priorite": "P2", "type": "modele", "supports": ["publication"]},
     {"nom": "Flyer A5", "fiche": "montrer/flyer", "priorite": "P2", "type": "modele", "supports": ["affiche"]},
     {"nom": "Roll-up", "fiche": "montrer/roll-up", "priorite": "P2", "type": "modele", "supports": ["affiche"]},

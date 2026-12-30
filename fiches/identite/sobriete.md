@@ -15,5 +15,5 @@ Ce sont des **Conseils**. On peut les dépasser en disant pourquoi, mais on les 
 
 - **Une photo** : la réduire à la taille où elle s'affiche, puis l'enregistrer en WebP. Garder l'original à part, en pleine taille.
 - **Un e-mail** : une seule petite image, et tout ce qui compte écrit en texte.
-- **Une affiche** : la couleur demande de l'encre, et l'export dit combien. Une affiche toute en couleur s'imprime en petite série, et sert surtout aux écrans.
+- **Une affiche** : la couleur demande de l'encre, et l'export dit combien. [La photo entière et La phrase](../montrer/principes.md) en demandent le plus : elles servent surtout aux écrans, et à une affiche imprimée sur cinq au plus.
 - **Un panneau** : pas de date, pour qu'il resserve.

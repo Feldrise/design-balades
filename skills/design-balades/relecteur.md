@@ -66,7 +66,7 @@ Des chemins, jamais un résumé :
 - [ ] **Le Personnage qui ne regarde rien.**
 - [ ] **Une seule idée par image.** La sobriété, ce n'est pas du blanc.
 - [ ] **Les seuils de poids et d'encre** de la Fiche La sobriété, en chiffres.
-- [ ] **Une Loupe** au plus par Support, et une affiche sur cinq.
+- [ ] **La phrase et La photo entière** : une affiche imprimée sur cinq au plus, car elles demandent beaucoup d'encre.
 
 <!-- liste:fin -->
 

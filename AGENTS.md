@@ -63,13 +63,13 @@ Tout se découvre en lisant les dossiers. Un ajout est un nouveau fichier, puis 
 - Une couleur s'y nomme, sa valeur ne s'y recopie pas.
 - **Lever sa marque** dans `fiches/a-venir/<ticket>.json`. Ces marques disent ce qu'un ticket doit encore écrire ; le mode complet n'en accepte plus aucune.
 
-**Un Modèle** : `modeles/<nom>/index.html`, une page entière qui charge `../../sorties/css/valeurs.css`, `../../composants/base.css`, puis les éléments utiles. À côté, `modele.json` : `titre`, `resume`, `support` (clé de l'inventaire), `largeur` et `hauteur` de la fenêtre en px, et `telephone` (une hauteur) s'il se lit aussi à 390 px. Un visuel ajoute sa taille d'export, `papier` en mm ou `pixels`. Personnes et réservations inventées : le site l'écrit sous chaque Modèle.
+**Un Modèle** : `modeles/<nom>/index.html`, une page entière qui charge `../../sorties/css/valeurs.css`, `../../composants/base.css`, puis les éléments utiles. À côté, `modele.json` : `titre`, `resume`, `support` (clé de l'inventaire), `largeur` et `hauteur` de la fenêtre en px, et `telephone` (une hauteur) s'il se lit aussi à 390 px. Un visuel ajoute sa taille d'export, `papier` en mm ou `pixels`, et `rare` si sa mise en page demande beaucoup d'encre. Personnes et réservations inventées : le site l'écrit sous chaque Modèle.
 
 **Un en-tête ou un pied partagé** : `morceaux/<nom>.html`, avec des adresses écrites depuis la racine (`assets/…`). Un Modèle l'appelle entre `<!-- morceau: app-entete, ici: Balades -->` et `<!-- /morceau -->` ; `ici` nomme le lien de la page où l'on est. Ce qui est entre les deux ne se modifie pas à la main.
 
 **Un e-mail** : un Modèle `modeles/email-<nom>/`, avec des styles sur chaque élément et nos variables CSS. `pnpm generer` en fait `sorties/email/<nom>.html`, valeurs en dur, point de départ d'un gabarit de l'API. `pnpm bel images-email` refait les images d'`assets/email/`.
 
-**Une photo ou une pose** : l'image et sa petite fiche `.json` du même nom. Reprendre une fiche voisine.
+**Une photo ou une pose** : l'image et sa petite fiche `.json` du même nom. Reprendre une fiche voisine. `comestible` si le sujet se mange : l'export demande alors un renvoi vers un guide.
 
 **Un fichier généré** : `outils/sorties/<nom>.ts` exporte `output`. Il peut écrire n'importe où dans le dépôt ; la vérification dit s'il est à jour. Une extension garde donc ses fichiers écrits à la main dans son dossier, et reçoit ses valeurs d'ici.
 

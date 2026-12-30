@@ -1,0 +1,9 @@
+{
+  "titre": "La photo entière, en affiche",
+  "resume": "Une photo sombre ou à forte ambiance, qui occupe tout.",
+  "rare": true,
+  "support": "affiche",
+  "largeur": 990,
+  "hauteur": 1400,
+  "papier": [297, 420]
+}

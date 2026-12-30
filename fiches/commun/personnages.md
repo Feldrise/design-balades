@@ -17,7 +17,7 @@ Ces dessins sont des **Croquis** : provisoires, mais publiables en attendant ceu
 
 - **Un trait noir** d'épaisseur régulière.
 - **Un corps rempli de blanc**, pour tenir sur la menthe, la vanille et le vert.
-- **Une pose qui dit une action** : se pencher, montrer, s'asseoir, s'allonger, porter.
+- **Une pose qui dit une action** : se pencher, montrer, s'asseoir, s'allonger.
 
 ## Variantes et états
 
@@ -25,11 +25,10 @@ Chaque pose est un fichier, dans `assets/personnages/`, avec sa petite fiche à 
 
 | Pose | Quand |
 |---|---|
-| `loupe` | Un petit sujet, une confirmation, un [Paysage](../se-reperer/paysage.md) sans photo |
-| `dos` | Un grand sujet, au loin |
+| `loupe` | Un petit sujet, [Le grand regard](../montrer/principes.md) où elle est géante, une confirmation, un [Paysage](../se-reperer/paysage.md) sans photo |
+| `dos` | Un grand sujet, au loin, ou les mots de La phrase |
 | `assis` | Posé sur un titre ou un bloc |
 | `couche` | Posé sur le haut d'une liste |
-| `porteur` | Seulement sous la grande loupe d'une Loupe |
 
 **Quand le dessin de l'illustratrice arrive**, il remplace le Croquis au même endroit, sous le même nom, avec le même cadre (`viewBox`) et le regard du même côté. Dans la petite fiche, `etat` passe de `croquis` à `dessin`. Aucun Modèle n'est à reprendre.
 

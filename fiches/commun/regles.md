@@ -15,7 +15,7 @@ Cette Fiche est la seule référence des règles.
 ### Accessibilité
 
 - **Contraste.** WCAG 2.2, niveau AA, partout : 4,5:1 pour un texte courant, 3:1 pour un grand texte (24 px, ou 18,7 px en gras) et pour ce qui se manipule. _Vérifier : la commande de vérification pour les valeurs, un outil de contraste pour un texte posé sur une photo._
-- **Infos pratiques.** Date, lieu et prix à 7:1 en texte courant, 4,5:1 en grand texte. Le prix de l'ovale est toujours répété à l'encre, dans le même Ticket ou à côté. _Vérifier : chercher le prix en encre sur chaque image de l'écran._
+- **Infos pratiques.** Date, lieu et prix à 7:1 en texte courant, 4,5:1 en grand texte. Le prix de l'ovale est toujours répété à l'encre, dans le même Ticket ou à côté. Dans Montrer, elles sont toujours sur un aplat, jamais sur une photo. _Vérifier : chercher le prix en encre sur chaque image de l'écran._
 - **Zone à toucher.** 44 px au moins, dans les deux sens. _Vérifier : mesurer le plus petit bouton sur un écran de 390 px._
 - **Taille du texte.** 16 px au moins pour un texte courant, 14 pour une mention, 13 dans les tables de l'espace guide. Tout reste utilisable quand le texte est agrandi à 200 %. _Vérifier : agrandir à 200 % et refaire le parcours._
 - **Taille imprimée.** 9 points au moins sur un document tenu en main, 18 points pour les infos pratiques d'une A3. QR code de 3 cm au moins, avec l'adresse écrite à côté. _Vérifier : mesurer sur le PDF à taille réelle._
@@ -69,7 +69,7 @@ Cette Fiche est la seule référence des règles.
 
 - **Une seule idée par image.** La sobriété, ce n'est pas du blanc.
 - **Les seuils de poids et d'encre** de la Fiche [La sobriété, en chiffres](../identite/sobriete.md).
-- **Une Loupe** au plus par Support, et une affiche sur cinq.
+- **La phrase et La photo entière** : une affiche imprimée sur cinq au plus, car elles demandent beaucoup d'encre.
 
 ## Ce que nous n'interdisons pas
 

@@ -13,7 +13,7 @@ Faire reconnaître la newsletter dès qu'elle s'ouvre, puis laisser la place au 
 
 ## De quoi c'est fait
 
-Une seule image, deux fois plus large que haute : le titre du mois, une espèce du moment qui entre par la droite, un [Personnage](../commun/personnages.md) qui la montre. Le titre peut être en Zilla Slab, puisqu'il est dans l'image.
+Une seule image, deux fois plus large que haute : le titre du mois, une espèce du moment, un [Personnage](../commun/personnages.md) qui la regarde, et deux [Collines](../commun/colline.md). C'est la mise en page [Les découpes](principes.md). Le titre peut être en Zilla Slab, puisqu'il est dans l'image.
 
 Pour changer de mois, modifier `modeles/en-tete-newsletter/index.html`, puis lancer `pnpm bel newsletter`. L'image arrive dans `modeles/newsletter/`, au double de sa largeur pour rester nette.
 
@@ -28,14 +28,14 @@ Son texte de remplacement est son titre, « Les balades de janvier ». La newsle
 ## Règles
 
 - Ni date de balade, ni prix, ni bouton dans l'image : ils sont écrits en texte dessous.
-- Un seul fond, uni, de la palette.
+- Des aplats de la palette, sans dégradé ni texture.
 - Le [logo](../commun/logo.md) est au-dessus, à part, pas dans l'image.
-- La tête de l'animal se voit, et le Personnage la montre.
+- La tête de l'animal se voit, et le Personnage la regarde.
 
 ## À faire et à éviter
 
 <!-- a-faire: le-regard -->
-Les deux se font face.
+On voit la tête du cerf, et quelqu'un le regarde.
 
 <!-- a-eviter: la-tete-coupee -->
-Le cerf s'en va, sa tête est coupée. Le Personnage montre un dos.
+La tête du cerf est coupée, et le Personnage regarde ailleurs.

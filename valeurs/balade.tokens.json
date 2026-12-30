@@ -196,7 +196,7 @@
     "email": { "$value": 250, "$description": "Un e-mail, images comprises", "$extensions": { "com.baladeecologique": { "unite": "Ko" } } },
     "newsletter": { "$value": 500, "$description": "Une newsletter, images comprises", "$extensions": { "com.baladeecologique": { "unite": "Ko" } } },
     "vitrine": { "$value": 1000, "$description": "Une page de la vitrine", "$extensions": { "com.baladeecologique": { "unite": "Ko" } } },
-    "encre-affiche": { "$value": 100, "$description": "L'encre moyenne d'une affiche", "$extensions": { "com.baladeecologique": { "unite": "%" } } },
-    "encre-loupe": { "$value": 220, "$description": "L'encre moyenne d'une Loupe, une affiche sur cinq au plus", "$extensions": { "com.baladeecologique": { "unite": "%" } } }
+    "encre-affiche": { "$value": 150, "$description": "L'encre moyenne d'une affiche", "$extensions": { "com.baladeecologique": { "unite": "%" } } },
+    "encre-affiche-rare": { "$value": 240, "$description": "L'encre moyenne de La phrase ou de La photo entière, une affiche imprimée sur cinq au plus", "$extensions": { "com.baladeecologique": { "unite": "%" } } }
   }
 }
