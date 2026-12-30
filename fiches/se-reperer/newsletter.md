@@ -27,12 +27,11 @@ Une fois par mois, donner envie de sortir et permettre de réserver tout de suit
 
 Une commande la fabrique, avec sa Colline et son Personnage, à partir d'une photo, d'une couleur et d'une pose :
 
-```bash
-pnpm bel newsletter cynorrhodons menthe loupe          # une photo d'assets/photos
-pnpm bel newsletter ~/Images/loutre.jpg vert dos gauche   # un fichier, le Personnage à gauche
-pnpm bel newsletter sans-photo vanille couche          # pas de photo
-```
+- **Une photo d'ici** : `pnpm bel newsletter cynorrhodons menthe loupe`.
+- **Un fichier**, le Personnage à gauche : `pnpm bel newsletter photo.jpg vert dos gauche`.
+- **Pas de photo** : `pnpm bel newsletter sans-photo vanille couche`.
 
+À savoir :
 - La couleur est `vert`, `vanille` ou `menthe`, celle du texte dessous. Les poses sont celles des [Personnages](../commun/personnages.md).
 - Le Personnage regarde vers le milieu de l'image : le mettre du côté opposé au sujet.
 - L'image arrive dans `productions/newsletter/` : 1320 × 720, 90 Ko au plus. Vera la dépose dans la médiathèque, puis dans MailPoet.
