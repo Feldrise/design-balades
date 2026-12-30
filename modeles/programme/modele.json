@@ -1,8 +1,8 @@
 {
   "titre": "Le programme",
-  "resume": "Chercher par lieu, date ou guide, puis lire la liste. Sur un téléphone, les filtres se replient et la liste arrive en premier.",
+  "resume": "Chercher par lieu, date ou guide, puis comparer les Paysages. L'un n'a pas de photo, un autre est complet. Sur un téléphone, les filtres se replient.",
   "support": "app",
   "largeur": 1440,
-  "hauteur": 1300,
-  "telephone": 1500
+  "hauteur": 2050,
+  "telephone": 1900
 }

@@ -16,7 +16,7 @@ Ces dessins sont des **Croquis** : provisoires, mais publiables en attendant ceu
 ## De quoi c'est fait
 
 - **Un trait noir** d'épaisseur régulière.
-- **Un corps rempli de blanc**, pour tenir sur le vert.
+- **Un corps rempli de blanc**, pour tenir sur la menthe, la vanille et le vert.
 - **Une pose qui dit une action** : se pencher, montrer, s'asseoir, s'allonger, porter.
 
 ## Variantes et états
@@ -25,7 +25,7 @@ Chaque pose est un fichier, dans `assets/personnages/`, avec sa petite fiche à 
 
 | Pose | Quand |
 |---|---|
-| `loupe` | Un petit sujet, une confirmation |
+| `loupe` | Un petit sujet, une confirmation, un [Paysage](../se-reperer/paysage.md) sans photo |
 | `dos` | Un grand sujet, au loin |
 | `assis` | Posé sur un titre ou un bloc |
 | `couche` | Posé sur le haut d'une liste |

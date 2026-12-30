@@ -1,11 +1,11 @@
 ---
-titre: Les quatre Signatures
-resume: Les quatre traits qui nous font reconnaître même quand le logo est caché.
+titre: Les cinq Signatures
+resume: Les cinq traits qui nous font reconnaître même quand le logo est caché.
 type: texte
 ordre: 2
 ---
 
-Une Signature est un trait visuel qui dit « c'est Balade EcoLogique » sans qu'on lise notre nom. Nous en avons quatre.
+Une Signature est un trait visuel qui dit « c'est Balade EcoLogique » sans qu'on lise notre nom. Nous en avons cinq.
 
 ## 1. Un Personnage face au vivant en couleur
 
@@ -31,6 +31,12 @@ Ils rappellent le mot « BALADE » du logo. Les e-mails et la newsletter font ex
 
 <!-- exemple: titre -->
 
+## 5. La Colline
+
+Un bord en courbe, entre une image ou un aplat et la couleur qui suit. On la retrouve de l'affiche à l'app. Voir la Fiche [Colline](../commun/colline.md).
+
+<!-- exemple: colline -->
+
 ## Combien en faut-il ?
 
 - Un Support public en porte **au moins deux**, dont la principale dès qu'il a une grande image.
@@ -40,7 +46,7 @@ Ils rappellent le mot « BALADE » du logo. Les e-mails et la newsletter font ex
 
 ## Ce qui n'est pas une Signature
 
-- **Le vert** est la couleur de la maison, mais beaucoup d'acteurs de la nature en ont un. C'est l'accord du vert, du jaune et de l'encre qui est à nous.
+- **Le vert menthe** se reconnaît, mais beaucoup d'acteurs de la nature ont un vert. C'est l'accord de la menthe, de la vanille, du jaune et de l'encre qui est à nous.
 - **L'ovale vert** est réservé au logo et au prix.
 - **Le lettrage au pinceau** est réservé au logo.
 

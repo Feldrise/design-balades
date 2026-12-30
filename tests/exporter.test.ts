@@ -5,7 +5,7 @@ import { copyFileSync, existsSync, globSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
 import sharp from 'sharp'
-import { Repository } from './aide.ts'
+import { Repository, valueOf } from './aide.ts'
 
 const MM = 72 / 25.4
 
@@ -116,7 +116,7 @@ describe('exporter', { concurrency: 3 }, () => {
     const page = inks(join(design.path, 'productions/affiche-balade/affiche-balade.pdf'))
 
     // What Ghostscript itself makes of our green with that profile.
-    const [r, g, b] = [0x0b, 0x6d, 0x14].map((channel) => channel / 255)
+    const [r, g, b] = [1, 3, 5].map((at) => Number.parseInt(valueOf(design, 'vert').slice(at, at + 2), 16) / 255)
     const drawn = execFileSync('gs', ['-q', '-dNOPAUSE', '-dBATCH', '-dSAFER', `--permit-file-read=${other}`, '-sDEVICE=pamcmyk32', '-r72', '-g9x9', '-dRenderIntent=1', '-dBlackPtComp=0', `-sOutputICCProfile=${other}`, '-sOutputFile=-', '-c', `${r} ${g} ${b} setrgbcolor 0 0 9 9 rectfill showpage`])
     const expected = [...drawn.subarray(-4)]
     const seen = page.at(20, 20)

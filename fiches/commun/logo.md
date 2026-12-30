@@ -16,7 +16,7 @@ Il dit qui parle. Il apparaît une fois par page, par affiche ou par e-mail.
 Le mot « BALADE » en vert, puis l'ovale avec « eco » et « LOGIQUE » au pinceau. C'est une image, avec ses défauts connus. On ne la retrace pas.
 
 - **Un espace libre** tout autour, au moins égal à la moitié de sa hauteur.
-- **Un fond blanc ou clair.** Sur le vert ou sur une photo, il est posé dans un bloc blanc.
+- **Un fond blanc ou clair.** Sur un aplat de couleur ou sur une photo, il est posé sur une étiquette blanche.
 
 ## Variantes et états
 
@@ -40,7 +40,7 @@ Son texte de remplacement est « Balade EcoLogique ». S'il mène à l'accueil, 
 ## À faire et à éviter
 
 <!-- a-faire: sur-blanc -->
-Sur le vert, un bloc blanc le garde lisible.
+Sur une couleur, une étiquette blanche le garde lisible.
 
 <!-- a-eviter: deforme -->
 Étiré ou penché, ce n'est plus notre logo.

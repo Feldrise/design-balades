@@ -24,7 +24,7 @@ Un sujet net, à sa place dans son milieu, à la lumière du jour quand c'est po
 | **Dans la loupe** | Sur une Loupe, entière, dans le cercle |
 | **Portrait** | Un guide, dans l'app, la newsletter ou une publication |
 
-Si la photo manque ou ne se charge pas, le bloc garde sa place, sur le fond clair, avec le titre lisible.
+Si la photo d'une balade manque ou ne se charge pas, son [Paysage](../se-reperer/paysage.md) montre un Personnage à la place. Ailleurs, le bloc garde sa place, sur le fond clair, avec le titre lisible.
 
 ## Accessibilité
 

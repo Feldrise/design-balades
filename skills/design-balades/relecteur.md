@@ -43,12 +43,11 @@ Des chemins, jamais un résumé :
 - [ ] **Logo intact.** Comparer avec le fichier de référence.
 - [ ] **Notre nom.** Chercher « écologique » dans les textes.
 - [ ] **Nos valeurs seulement.** La commande de vérification.
-- [ ] **Le jaune, pour « à vous ».** Pointer chaque jaune et dire quel geste il attend.
-- [ ] **Rose et bleu.** La commande de vérification et l'œil.
+- [ ] **Le jaune, pour « à vous ».** Pointer chaque jaune, dire quel geste il attend et voir son contour.
 
 **Conseil : un écart se signale, sauf si sa raison est écrite**
 
-- [ ] **Un seul bouton jaune** par écran.
+- [ ] **Le moins de boutons jaunes possible**, et chacun pour un vrai geste. Dans la newsletter, chaque balade peut avoir le sien.
 - [ ] **Pas de dégradé ni de halo.** La seule ombre est celle du bouton jaune.
 - [ ] **Pas de surtitre** en capitales espacées au-dessus d'un titre.
 - [ ] **Pas de mot coloré** au milieu d'un titre.
@@ -57,12 +56,15 @@ Des chemins, jamais un résumé :
 - [ ] **Pas de flèche collée** à un libellé.
 - [ ] **Pas de barre colorée** sur le côté d'un encart.
 - [ ] **Pas de fondu** à l'apparition de chaque bloc.
+- [ ] **Un aplat ouvre une page ou porte une balade.** Il ne coupe pas une page en deux.
+- [ ] **Une Colline relie deux choses.** Elle ne décore pas.
 - [ ] **Le vert et les feuilles qui remplissent.**
 - [ ] **La forêt sans personne ni sujet**, et la planète dans les mains.
 - [ ] **Le kraft, l'aquarelle et l'écriture manuscrite** qui veulent dire « nature ».
 - [ ] **Les mots tout faits** : « reconnectez-vous », « ressourcez-vous », « magie », « parenthèse », « écoresponsable ».
 - [ ] **Le ton coupable** ou catastrophé.
 - [ ] **Le Personnage qui ne regarde rien.**
+- [ ] **Une seule idée par image.** La sobriété, ce n'est pas du blanc.
 - [ ] **Les seuils de poids et d'encre** de la Fiche La sobriété, en chiffres.
 - [ ] **Une Loupe** au plus par Support, et une affiche sur cinq.
 

@@ -31,7 +31,7 @@ La manière dont un Support, ou une partie de Support, s'adresse aux gens : Mont
 _Avoid_ : Direction, style, thème, famille
 
 **Montrer** :
-Le Registre qui arrête le regard, avec une idée par image et une mise en page libre.
+Le Registre qui arrête le regard, avec une seule idée par image, sur un grand aplat de couleur ou une grande photo.
 _Avoid_ : Marketing, présentation, communication
 
 **Se repérer** :
@@ -41,6 +41,14 @@ _Avoid_ : Utilitaire, interface, partie site
 **Scène** :
 Un Personnage et le vivant réunis dans une image, là où le regard arrive.
 _Avoid_ : Illustration, visuel, bannière
+
+**Colline** :
+Le bord découpé en courbe entre une image ou un aplat et la couleur qui suit ; la cinquième Signature.
+_Avoid_ : Vague, courbe, découpe
+
+**Paysage** :
+Une balade présentée par sa photo, une Colline et un aplat qui porte ses informations.
+_Avoid_ : Carte, vignette, ligne de programme
 
 **Loupe** :
 La composition rare où un Personnage porte une loupe géante qui montre une photo.

@@ -1,14 +1,14 @@
 // Couvre : valeurs/ outils/lib/outputs.ts outils/lib/supports.ts outils/lib/repo.ts outils/bel.ts outils/commandes/ outils/sorties/ outils/supports/ outils/controles/copies.ts
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { api, app, Repository } from './aide.ts'
+import { api, app, Repository, valueOf } from './aide.ts'
 
 test('une valeur changée à la source arrive dans l’app et dans l’API, sans modification à la main', () => {
   const design = new Repository()
   const flutter = app()
   const go = api()
 
-  design.replace('valeurs/balade.tokens.json', '#0B6D14', '#0B5D14')
+  design.replace('valeurs/balade.tokens.json', valueOf(design, 'vert'), '#0B5D14')
   assert.equal(design.run('generer').code, 0)
   design.commit()
   assert.equal(design.run('copier', flutter.path, go.path).code, 0)
@@ -26,7 +26,7 @@ test('une copie en retard et une copie modifiée à la main sont signalées, cha
   const origin = design.git('rev-parse', '--short', 'HEAD')
   assert.equal(design.run('copier', late.path, edited.path).code, 0)
   assert.match(late.read('lib/themes/valeurs.dart'), new RegExp(`ne pas modifier à la main[^]*Commit d’origine : ${origin}\\.`))
-  edited.replace('pkg/valeurs/valeurs.go', '#0B6D14', '#5ABA84')
+  edited.replace('pkg/valeurs/valeurs.go', valueOf(design, 'vert'), '#5ABA84')
 
   design.replace('valeurs/balade.tokens.json', '#FFCB00', '#FFCC00')
   design.run('generer')

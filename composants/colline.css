@@ -1,0 +1,61 @@
+/* Fiche : fiches/commun/colline.md. Le bord en courbe entre une image ou un aplat et la couleur qui suit.
+   Trois courbes, en fractions de la largeur et de la hauteur : elles s'étirent à toute taille, à l'écran comme sur le papier.
+   Un « curve to X Y with A B / C D » est un cubicTo(A, B, C, D, X, Y) ailleurs, en Flutter par exemple.
+   Un navigateur qui ne connaît pas shape() montre un bord droit : rien ne se perd. */
+:root {
+  /* Sous un haut de page : une bosse à gauche, un creux à droite, où se pose la Scène. */
+  --colline-page: shape(from 0% 62.5%, curve to 50% 45% with 15% 6.25% / 31.67% 12.5%, curve to 100% 27.5% with 68.33% 77.5% / 84.17% 82.5%, line to 100% 100%, line to 0% 100%, close);
+  /* Sous une photo : elle monte à gauche, ou elle descend. */
+  --colline-montante: shape(from 0% 60%, curve to 57.5% 42.5% with 18.33% 0% / 35% 75%, curve to 100% 45% with 80% 10% / 89.17% 10%, line to 100% 100%, line to 0% 100%, close);
+  --colline-descendante: shape(from 0% 30%, curve to 60.83% 45% with 20.83% 87.5% / 39.17% 15%, curve to 100% 50% with 82.5% 75% / 91.67% 82.5%, line to 100% 100%, line to 0% 100%, close);
+}
+/* La couleur est celle de ce qui suit : --teinte. La place est celle de son parent, large de bord à bord. */
+.bel-colline {
+  --hauteur-colline: clamp(36px, 4cqw, 96px);
+  position: relative;
+  height: var(--hauteur-colline);
+  /* Son bas, plein, déborde sur ce qui suit : aucun trait n'apparaît entre les deux. */
+  margin-bottom: calc(-0.2 * var(--hauteur-colline));
+  background: var(--teinte, var(--couleur-fond));
+  clip-path: var(--colline-page);
+}
+.bel-colline--montante {
+  clip-path: var(--colline-montante);
+}
+.bel-colline--descendante {
+  clip-path: var(--colline-descendante);
+}
+
+/* Le haut d'une page : un aplat menthe, fermé par une Colline. Tout s'y écrit à l'encre. */
+/* flow-root : sans lui, la marge négative de la Colline sort du bloc, et un trait menthe reste dessous. */
+.bel-haut {
+  display: flow-root;
+  margin-bottom: var(--espace-32);
+  background: var(--couleur-menthe);
+  color: var(--couleur-encre);
+}
+.bel-haut > .bel-largeur {
+  position: relative;
+  z-index: 1;
+}
+/* La Colline monte sous le contenu : la Scène s'y pose. */
+.bel-haut > .bel-colline {
+  margin-top: calc(-0.7 * var(--hauteur-colline));
+}
+/* Le vivant ne touche pas l'en-tête. */
+.bel-haut .bel-scene {
+  padding-top: var(--espace-24);
+}
+.bel-haut :is(.bel-ouverture__texte, .bel-colonnes__contenu) {
+  padding-bottom: calc(var(--espace-24) + clamp(36px, 4cqw, 96px));
+}
+.bel-haut :is(.bel-lien, .bel-aide, .bel-mention) {
+  color: inherit;
+}
+
+/* Sur un téléphone, la Scène suit le texte de près : c'est elle qui se pose sur la Colline. */
+@media (max-width: 50rem) {
+  .bel-haut :is(.bel-ouverture__texte, .bel-colonnes__contenu):not(:last-child) {
+    padding-bottom: 0;
+  }
+}

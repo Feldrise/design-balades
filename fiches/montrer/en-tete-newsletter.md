@@ -28,7 +28,7 @@ Son texte de remplacement est son titre, « Les balades de janvier ». La newsle
 ## Règles
 
 - Ni date de balade, ni prix, ni bouton dans l'image : ils sont écrits en texte dessous.
-- Un fond blanc, qui se fond dans le bloc suivant.
+- Un seul fond, uni, de la palette.
 - Le [logo](../commun/logo.md) est au-dessus, à part, pas dans l'image.
 - La tête de l'animal se voit, et le Personnage la montre.
 

@@ -1,7 +1,7 @@
 // Couvre : morceaux/ modeles/email outils/lib/pieces.ts outils/sorties/morceaux.ts outils/sorties/emails.ts outils/controles/emails.ts assets/email/
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { Repository } from './aide.ts'
+import { Repository, valueOf } from './aide.ts'
 
 const EMAILS = ['code', 'reservation', 'a-confirmer', 'paiement', 'annulation', 'bon-cadeau']
 const mail = (name: string) => `sorties/email/${name}.html`
@@ -22,7 +22,7 @@ test('le pied des e-mails, changé une fois, change dans les six', () => {
 
 test('un e-mail à reprendre porte la valeur elle-même : une messagerie ne lit ni variable ni feuille de style', () => {
   const design = new Repository()
-  design.replace('valeurs/balade.tokens.json', '#FFF3C4', '#FFF3C5')
+  design.replace('valeurs/balade.tokens.json', valueOf(design, 'vanille'), '#FFF3C5')
   design.run('generer')
   const page = design.read(mail('reservation'))
   assert.match(page, /background-color: #FFF3C5/)

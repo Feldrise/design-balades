@@ -2,35 +2,57 @@
   "$description": "Les valeurs du design system de Balade EcoLogique, à un seul endroit (format DTCG). Changer une valeur ici, puis « pnpm generer ». Un nom vaut partout : couleur.texte-second donne --couleur-texte-second en CSS, Valeurs.couleurTexteSecond en Dart, valeurs.CouleurTexteSecond en Go.",
   "couleur": {
     "$type": "color",
+    "menthe": {
+      "$value": "#5BBA84",
+      "$description": "Menthe",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "Les grands aplats : un haut de page, une affiche, un Paysage. Seule l'encre s'y écrit.",
+          "eviter": "Un texte blanc, qui ne s'y lit pas. Un texte menthe sur un fond clair. Un aplat qui coupe une page en deux.",
+          "contraste": [{ "sur": "vert", "pour": "grand" }]
+        }
+      }
+    },
+    "vanille": {
+      "$value": "#F7DFA8",
+      "$description": "Vanille",
+      "$extensions": {
+        "com.baladeecologique": {
+          "usage": "La seconde couleur : le Ticket et sa souche, un Paysage, un fond d'affiche. En texte, seulement sur le vert.",
+          "eviter": "Un bouton ou un signal : c'est le rôle du jaune, qui lui ressemble de loin.",
+          "contraste": [{ "sur": "vert", "pour": "courant" }]
+        }
+      }
+    },
     "vert": {
-      "$value": "#0B6D14",
+      "$value": "#0E4B33",
       "$description": "Vert",
       "$extensions": {
         "com.baladeecologique": {
-          "usage": "La couleur de la maison : titres des affiches, liens, icônes, pied de page, menu de l'espace guide.",
-          "eviter": "Une bande au milieu d'une page, ou un remplissage « nature ».",
+          "usage": "Les titres et les liens sur un fond clair, le pied de page, le menu de l'espace guide, l'ovale du prix, un Paysage.",
+          "eviter": "Un texte courant sur la menthe : seul un grand titre s'y lit.",
           "contraste": [
             { "sur": "surface", "pour": "courant" },
             { "sur": "fond", "pour": "courant" },
-            { "sur": "ticket", "pour": "courant" }
+            { "sur": "vanille", "pour": "courant" },
+            { "sur": "menthe", "pour": "grand" }
           ]
         }
       }
     },
     "encre": {
-      "$value": "#1C2A1E",
+      "$value": "#0A1F14",
       "$description": "Encre",
       "$extensions": {
         "com.baladeecologique": {
-          "usage": "Le texte, la date, le lieu et le prix, le contour du bouton jaune.",
-          "eviter": "Des filets noirs pour séparer : l'espace suffit.",
+          "usage": "Le texte, la date, le lieu et le prix, le contour du bouton jaune. Le seul texte courant permis sur la menthe.",
+          "eviter": "Un texte sur le vert. Des filets noirs pour séparer : l'espace suffit.",
           "contraste": [
             { "sur": "surface", "pour": "pratique" },
             { "sur": "fond", "pour": "pratique" },
-            { "sur": "ticket", "pour": "pratique" },
-            { "sur": "jaune", "pour": "pratique" },
-            { "sur": "rose", "pour": "courant" },
-            { "sur": "bleu", "pour": "courant" }
+            { "sur": "vanille", "pour": "pratique" },
+            { "sur": "menthe", "pour": "pratique" },
+            { "sur": "jaune", "pour": "pratique" }
           ]
         }
       }
@@ -41,11 +63,11 @@
       "$extensions": {
         "com.baladeecologique": {
           "usage": "Une aide, une légende, une mention, le contour d'un champ.",
-          "eviter": "La date, le lieu ou le prix : ils restent à l'encre.",
+          "eviter": "La date, le lieu ou le prix : ils restent à l'encre. Un texte sur la menthe.",
           "contraste": [
             { "sur": "surface", "pour": "courant" },
             { "sur": "fond", "pour": "courant" },
-            { "sur": "ticket", "pour": "courant" }
+            { "sur": "vanille", "pour": "courant" }
           ]
         }
       }
@@ -55,41 +77,19 @@
       "$description": "Jaune, « à vous »",
       "$extensions": {
         "com.baladeecologique": {
-          "usage": "Ce qui attend un geste de la personne : réserver, offrir, payer, confirmer. Toujours cerné d'encre sur un bouton.",
+          "usage": "Ce qui attend un geste de la personne : réserver, offrir, payer, confirmer. Toujours cerné d'encre : sans son contour, il se perd sur la menthe et sur la vanille.",
           "eviter": "Un décor, un fond de page, un texte sur fond clair.",
-          "contraste": [{ "sur": "ovale", "pour": "grand" }]
-        }
-      }
-    },
-    "ovale": {
-      "$value": "#0C7D16",
-      "$description": "Ovale du prix, en aplat",
-      "$extensions": {
-        "com.baladeecologique": {
-          "usage": "Le fond de l'ovale du prix, et rien d'autre.",
-          "eviter": "Un dégradé, un bouton, un texte.",
-          "contraste": []
-        }
-      }
-    },
-    "ticket": {
-      "$value": "#FFF3C4",
-      "$description": "Ticket",
-      "$extensions": {
-        "com.baladeecologique": {
-          "usage": "Le fond du Ticket et de sa souche.",
-          "eviter": "Un fond de page, ou un encart qui n'est pas un Ticket.",
-          "contraste": []
+          "contraste": [{ "sur": "vert", "pour": "pratique-grand" }]
         }
       }
     },
     "fond": {
-      "$value": "#EFF4EC",
+      "$value": "#EDF6F0",
       "$description": "Fond de page",
       "$extensions": {
         "com.baladeecologique": {
           "usage": "Le fond des pages de Se repérer, sous les blocs blancs.",
-          "eviter": "Le fond d'une affiche courante, qui est blanc.",
+          "eviter": "Le fond d'une affiche : il est trop pâle pour arrêter le regard.",
           "contraste": []
         }
       }
@@ -99,44 +99,19 @@
       "$description": "Surface",
       "$extensions": {
         "com.baladeecologique": {
-          "usage": "Les blocs posés sur le fond, le fond d'une affiche, le texte sur le vert.",
-          "eviter": "Une carte dans une carte.",
-          "contraste": [
-            { "sur": "vert", "pour": "courant" },
-            { "sur": "ovale", "pour": "courant" }
-          ]
+          "usage": "Les blocs posés sur le fond, l'étiquette du logo, le texte sur le vert.",
+          "eviter": "Un texte sur la menthe ou sur la vanille. Une carte dans une carte.",
+          "contraste": [{ "sur": "vert", "pour": "pratique" }]
         }
       }
     },
     "filet": {
-      "$value": "#D9E2D7",
+      "$value": "#D3E3D8",
       "$description": "Filet",
       "$extensions": {
         "com.baladeecologique": {
           "usage": "Le trait fin entre les rangées d'une liste ou d'une table, seulement.",
           "eviter": "Le contour d'un champ ou d'un bouton : il ne se voit pas assez.",
-          "contraste": []
-        }
-      }
-    },
-    "rose": {
-      "$value": "#FFBAB6",
-      "$description": "Rose, petites surfaces",
-      "$extensions": {
-        "com.baladeecologique": {
-          "usage": "Une petite surface pour une vraie comparaison ou une curiosité.",
-          "eviter": "Un texte sur fond clair, une erreur, un fond de page ou de bloc entier.",
-          "contraste": []
-        }
-      }
-    },
-    "bleu": {
-      "$value": "#37DBFF",
-      "$description": "Bleu, petites surfaces",
-      "$extensions": {
-        "com.baladeecologique": {
-          "usage": "Une petite surface pour une vraie comparaison ou une curiosité.",
-          "eviter": "Un texte sur fond clair, un lien, un fond de page ou de bloc entier.",
           "contraste": []
         }
       }
@@ -147,11 +122,11 @@
       "$extensions": {
         "com.baladeecologique": {
           "usage": "Le texte d'une erreur, « Complet », « Annulée ». Toujours avec le mot.",
-          "eviter": "Un aplat, ou une alerte sans texte.",
+          "eviter": "Un aplat, ou une alerte sans texte. Un texte sur la menthe ou sur le vert.",
           "contraste": [
             { "sur": "surface", "pour": "courant" },
             { "sur": "fond", "pour": "courant" },
-            { "sur": "ticket", "pour": "courant" }
+            { "sur": "vanille", "pour": "courant" }
           ]
         }
       }
@@ -162,11 +137,11 @@
       "$extensions": {
         "com.baladeecologique": {
           "usage": "« Plus que 3 places », « à payer », la perforation du Ticket.",
-          "eviter": "Une information ordinaire.",
+          "eviter": "Une information ordinaire. Un texte sur la menthe ou sur le vert.",
           "contraste": [
             { "sur": "surface", "pour": "courant" },
             { "sur": "fond", "pour": "courant" },
-            { "sur": "ticket", "pour": "courant" }
+            { "sur": "vanille", "pour": "courant" }
           ]
         }
       }

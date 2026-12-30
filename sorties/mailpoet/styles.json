@@ -6,38 +6,38 @@
   ],
   "globalStyles": {
     "text": {
-      "fontColor": "#1C2A1E",
+      "fontColor": "#0A1F14",
       "fontFamily": "Lato",
       "fontSize": "16px",
       "lineHeight": "1.6"
     },
     "h1": {
-      "fontColor": "#1C2A1E",
+      "fontColor": "#0A1F14",
       "fontFamily": "Lato",
       "fontSize": "35px",
       "lineHeight": "1.2"
     },
     "h2": {
-      "fontColor": "#1C2A1E",
+      "fontColor": "#0A1F14",
       "fontFamily": "Lato",
       "fontSize": "26px",
       "lineHeight": "1.2"
     },
     "h3": {
-      "fontColor": "#1C2A1E",
+      "fontColor": "#0A1F14",
       "fontFamily": "Lato",
       "fontSize": "20px",
       "lineHeight": "1.2"
     },
     "link": {
-      "fontColor": "#0B6D14",
+      "fontColor": "#0E4B33",
       "textDecoration": "underline"
     },
     "wrapper": {
       "backgroundColor": "#FFFFFF"
     },
     "body": {
-      "backgroundColor": "#EFF4EC"
+      "backgroundColor": "#EDF6F0"
     }
   },
   "blockDefaults": {
@@ -45,13 +45,13 @@
       "styles": {
         "block": {
           "backgroundColor": "#FFCB00",
-          "borderColor": "#1C2A1E",
+          "borderColor": "#0A1F14",
           "borderWidth": "2px",
           "borderRadius": "10px",
           "borderStyle": "solid",
           "width": "240px",
           "lineHeight": "48px",
-          "fontColor": "#1C2A1E",
+          "fontColor": "#0A1F14",
           "fontFamily": "Lato",
           "fontSize": "17px",
           "fontWeight": "bold",
@@ -66,7 +66,7 @@
           "padding": "12px",
           "borderStyle": "solid",
           "borderWidth": "1px",
-          "borderColor": "#D9E2D7"
+          "borderColor": "#D3E3D8"
         }
       }
     }

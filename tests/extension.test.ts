@@ -3,13 +3,13 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { Repository } from './aide.ts'
+import { Repository, valueOf } from './aide.ts'
 
 const PLACE = 'wordpress/construit/balade-ecologique'
 
 test('l’extension se construit avec nos valeurs, nos polices et nos éléments, et tient dans une archive', () => {
   const design = new Repository()
-  design.replace('valeurs/balade.tokens.json', '#EFF4EC', '#EFF4ED')
+  design.replace('valeurs/balade.tokens.json', valueOf(design, 'fond'), '#EFF4ED')
   design.run('generer')
   const { code, output } = design.run('extension')
   assert.equal(code, 0, output)

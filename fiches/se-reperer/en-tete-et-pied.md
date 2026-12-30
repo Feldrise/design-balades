@@ -18,7 +18,7 @@ L'en-tête mène partout en un geste. Le pied donne ce qu'on cherche à la fin :
 2. les liens, en gras ; la page où l'on est se voit à son trait vert ;
 3. un bouton **blanc à contour vert**.
 
-**Le pied**, vert, sur toute la largeur. C'est un des deux seuls aplats verts de Se repérer, avec le menu de l'espace guide. Il porte la newsletter, l'adresse pour les groupes, les liens, puis l'année.
+**Le pied**, vert, sur toute la largeur. Le menu de l'espace guide a la même couleur. Il porte la newsletter, l'adresse pour les groupes, les liens, puis l'année.
 
 ## Variantes et états
 
@@ -41,10 +41,10 @@ L'en-tête mène partout en un geste. Le pied donne ce qu'on cherche à la fin :
 
 ## Règles
 
-- **Pas de jaune dans l'en-tête.** Le bouton jaune est dans la page (Conseil : un seul par écran).
+- **Pas de jaune dans l'en-tête.** Le bouton jaune est dans la page (Conseil : le moins possible).
 - Le logo reste intact, sur du blanc (Bloquant).
 - Aucune Scène ni Personnage posé sur le pied.
-- Pas de bandeau vert ailleurs qu'en bas.
+- L'en-tête reste blanc, même au-dessus d'un haut de page menthe : le logo garde son fond.
 
 ## À faire et à éviter
 

@@ -41,7 +41,7 @@ Un guide y travaille : il compte, il cherche, il appelle. Tout tient sur un écr
 ## Règles
 
 - **Le jaune, seulement pour ce qui attend une action** (Bloquant).
-- Ni Scène, ni Personnage, ni Ticket, ni ovale, ni photo en bandeau.
+- Ni Colline, ni Paysage, ni Scène, ni Personnage, ni Ticket, ni ovale.
 - Les couleurs restent les nôtres : pas de couleur de plus pour un statut de plus.
 - Aucune donnée de participant dans une capture d'écran publique.
 

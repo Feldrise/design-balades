@@ -1,7 +1,7 @@
 // Couvre : outils/lib/newsletter.ts outils/sorties/mailpoet.ts outils/commandes/newsletter.ts outils/controles/visuels.ts modeles/newsletter/ modeles/en-tete-newsletter/ valeurs/
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { Repository } from './aide.ts'
+import { Repository, valueOf } from './aide.ts'
 
 interface Block {
   type: string
@@ -15,7 +15,8 @@ const all = (block: Block): Block[] => [block, ...(block.blocks ?? []).flatMap(a
 
 test('le fichier MailPoet suit les valeurs et le contenu, dans le format que MailPoet importe', () => {
   const design = new Repository()
-  design.replace('valeurs/balade.tokens.json', '"#0B6D14"', '"#0C7D16"')
+  const before = valueOf(design, 'vert')
+  design.replace('valeurs/balade.tokens.json', before, '#0B5D14')
   design.replace('modeles/newsletter/contenu.json', 'Que reste-t-il sur les branches ?', 'Qui chante déjà ?')
   assert.equal(design.run('generer').code, 0)
 
@@ -25,8 +26,8 @@ test('le fichier MailPoet suit les valeurs et le contenu, dans le format que Mai
   assert.ok(name.length > 0)
   assert.ok((JSON.parse(categories) as string[]).includes('standard'))
   assert.deepEqual(Object.keys(body).sort(), ['blockDefaults', 'content', 'globalStyles'])
-  assert.equal(body.globalStyles.link.fontColor, '#0C7D16')
-  assert.doesNotMatch(text, /var\(|#0B6D14/)
+  assert.equal(body.globalStyles.link.fontColor, '#0B5D14')
+  assert.ok(!text.includes('var(') && !text.includes(before))
 
   const blocks = all(body.content)
   const known = ['container', 'text', 'image', 'button', 'spacer', 'divider', 'footer']

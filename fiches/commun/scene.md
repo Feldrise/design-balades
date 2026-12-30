@@ -17,14 +17,14 @@ Elle accueille, là où le regard arrive : le haut d'une page, une affiche, un m
 2. **Un [Personnage](personnages.md)** qui le regarde ou le montre, à moins de la moitié de sa hauteur.
 3. **De l'air** entre les deux, pour que le regard fasse le chemin.
 
-Les deux sont posés sur la même ligne : le bas de la page, le haut d'un bloc.
+Les deux sont posés sur la même ligne : une [Colline](colline.md), le bas de la page, le haut d'un bloc.
 
 ## Variantes et états
 
 | Où | Comment |
 |---|---|
 | **Montrer** | Le vivant entre par les bords et peut être coupé. |
-| **Se repérer** | En haut de page, à droite du titre, à une place fixe. Sous le titre sur un téléphone. |
+| **Se repérer** | En haut de page, à droite du titre, à une place fixe, posée sur la Colline. Sous le titre sur un téléphone. |
 | **Moment vide** | Petite, au-dessus de la phrase qui propose une suite. |
 | **E-mail** | Une seule image, déjà composée. Le texte dit tout sans elle. |
 

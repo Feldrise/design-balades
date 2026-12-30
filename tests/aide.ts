@@ -86,6 +86,9 @@ export class Repository extends Folder {
   }
 }
 
+/** A colour as the source writes it, for the tests whose subject is not that colour. */
+export const valueOf = (design: Repository, color: string) => (JSON.parse(design.read('valeurs/balade.tokens.json')) as { couleur: Record<string, { $value: string }> }).couleur[color]?.$value ?? `couleur ${color} absente`
+
 /** A Support in a folder whose name says nothing, as a worktree has. */
 export function app() {
   const folder = new Folder('t3-1234')
