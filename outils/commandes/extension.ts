@@ -10,7 +10,7 @@ const SOURCE = `wordpress/${NAME}`
 const BUILT = 'wordpress/construit'
 const FOLDER = `${BUILT}/${NAME}`
 /** The elements a page of the site can hold. */
-const ELEMENTS = ['bouton', 'ticket', 'guide']
+const ELEMENTS = ['bouton', 'ticket', 'guide', 'colline']
 /** The height of what is alive in a Scène, twice as large as it shows. */
 const LIVING = 640
 const SCENES = [

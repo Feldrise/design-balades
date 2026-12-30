@@ -26,7 +26,7 @@ Node 24 et pnpm. `pnpm install`, et une fois par machine `pnpm exec playwright i
 | `pnpm bel extension` | Construit l'extension WordPress et son archive, dans `wordpress/construit/` |
 | `pnpm bel exporter <Modèle>` | Sort une affiche en PDF CMJN (Ghostscript requis), une publication en PNG, dans `productions/` |
 | `pnpm bel qr <adresse> <fichier>` | Écrit le QR code d'une affiche |
-| `pnpm bel newsletter` | Refait les images de la newsletter, avant `pnpm generer` |
+| `pnpm bel newsletter` | Refait les images de la newsletter, avant `pnpm generer`. Avec `<photo> <couleur> <pose>` : l’image d’une seule balade, dans `productions/newsletter/` |
 | `pnpm bel icone <nom>` | Ajoute une icône Lucide à `assets/icones/` |
 
 Avec l'API en mode complet, donner `TEST_DATABASE_URL` : sans elle, ses tests Postgres sont sautés et la vérification échoue. En mode rapide, elle le signale par un ⚠.
@@ -67,7 +67,7 @@ Tout se découvre en lisant les dossiers. Un ajout est un nouveau fichier, puis 
 
 **Un en-tête ou un pied partagé** : `morceaux/<nom>.html`, avec des adresses écrites depuis la racine (`assets/…`). Un Modèle l'appelle entre `<!-- morceau: app-entete, ici: Balades -->` et `<!-- /morceau -->` ; `ici` nomme le lien de la page où l'on est. Ce qui est entre les deux ne se modifie pas à la main.
 
-**Un e-mail** : un Modèle `modeles/email-<nom>/`, avec des styles sur chaque élément et nos variables CSS. `pnpm generer` en fait `sorties/email/<nom>.html`, valeurs en dur, point de départ d'un gabarit de l'API. `pnpm bel images-email` refait les images d'`assets/email/`.
+**Un e-mail** : un Modèle `modeles/email-<nom>/`, avec des styles sur chaque élément et nos variables CSS. `pnpm generer` en fait `sorties/email/<nom>.html`, valeurs en dur, point de départ d'un gabarit de l'API. `pnpm bel images-email` refait les images d'`assets/email/`, et les deux du PDF du bon dans `assets/bon-cadeau/`.
 
 **Une photo ou une pose** : l'image et sa petite fiche `.json` du même nom. Reprendre une fiche voisine. `comestible` si le sujet se mange : l'export demande alors un renvoi vers un guide.
 

@@ -1,5 +1,6 @@
 <?php defined('ABSPATH') || exit; ?>
-<!-- wp:columns {"verticalAlignment":"bottom","className":"bel-ouverture","templateLock":"contentOnly"} -->
+<!-- wp:group {"className":"bel-haut","templateLock":"contentOnly","layout":{"type":"default"}} -->
+<div class="wp-block-group bel-haut"><!-- wp:columns {"verticalAlignment":"bottom","className":"bel-ouverture"} -->
 <div class="wp-block-columns are-vertically-aligned-bottom bel-ouverture"><!-- wp:column {"verticalAlignment":"center","width":"58%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%"><!-- wp:heading {"level":1} -->
 <h1 class="wp-block-heading">Rencontrez la biodiversité qui vous entoure</h1>
@@ -21,4 +22,5 @@
 <figure class="wp-block-image"><img src="<?php echo esc_url("$images/scene-$scene.webp"); ?>" alt=""/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column --></div>
-<!-- /wp:columns -->
+<!-- /wp:columns --></div>
+<!-- /wp:group -->

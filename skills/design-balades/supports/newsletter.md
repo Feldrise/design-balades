@@ -13,7 +13,7 @@
 - [L'en-tête de newsletter](../../../fiches/montrer/en-tete-newsletter.md) : Une Scène et le mois, dans une seule image.
 - [L'en-tête et le pied de page](../../../fiches/se-reperer/en-tete-et-pied.md) : Le haut dit où l'on est, le bas ferme la page. L'app et la vitrine ont les mêmes.
 - [Le Paysage](../../../fiches/se-reperer/paysage.md) : Une balade en une carte : sa photo, une Colline, puis quand, quoi, où, avec qui et combien.
-- [La newsletter](../../../fiches/se-reperer/newsletter.md) : La prochaine balade en grand, les suivantes en liste, et une raison d'ouvrir même sans réserver.
+- [La newsletter](../../../fiches/se-reperer/newsletter.md) : Un bonjour court, chaque balade en Paysage avec son bouton, puis les nouvelles.
 
 ## Son Registre
 

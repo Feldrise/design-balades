@@ -4,36 +4,91 @@
   "images": "https://design.baladeecologique.com/modeles/newsletter/",
   "programme": "https://balades.baladeecologique.com/balades",
   "enTete": { "modele": "en-tete-newsletter", "alt": "Les balades de janvier" },
-  "bonjour": {
-    "titre": "Que reste-t-il sur les branches ?",
-    "texte": "En janvier, les haies gardent leurs derniers fruits, et les oiseaux le savent. Voici quatre balades pour aller voir."
-  },
-  "prochaine": {
-    "photo": "cynorrhodons",
-    "cadrage": [660, 330],
-    "date": "Samedi 16 janvier, 14 h 30",
-    "titre": "Les petits fruits du bocage",
-    "lien": "https://balades.baladeecologique.com/balades",
-    "infos": "Concoret, avec Val Fortina",
-    "prix": "Dès 15 €",
-    "texte": "Lesquels se mangent, et lesquels se laissent aux oiseaux ? On les apprend sur place, avec une personne qui les connaît : une photo ne suffit pas.",
-    "bouton": "Réserver cette balade"
-  },
-  "ensuite": {
-    "titre": "Ensuite",
-    "balades": [
-      { "date": "Samedi 23, 14 h", "titre": "La cueillette des champignons", "lien": "https://balades.baladeecologique.com/balades", "infos": "Forêt domaniale de Rennes, avec Vera Lorenzetti", "prix": "Dès 20 €" },
-      { "date": "Dimanche 24, 9 h", "titre": "L’opéra des oiseaux", "lien": "https://balades.baladeecologique.com/balades", "infos": "Parc des Gayeulles, à Rennes, avec Valentin Legendre", "prix": "Dès 7 €" },
-      { "date": "Samedi 30, 18 h", "titre": "Les vrais monstres de la nuit", "lien": "https://balades.baladeecologique.com/balades", "infos": "Paimpont, avec Val Fortina", "prix": "Dès 15 €" }
-    ],
-    "bouton": "Voir toutes les balades"
-  },
-  "guetter": {
-    "photo": "bergeronnette-gayeulles",
-    "cadrage": [180, 180],
-    "titre": "À guetter ce mois-ci",
-    "texte": "Un petit oiseau gris, noir et blanc, qui marche sur les trottoirs et hoche sans arrêt la queue : c’est la bergeronnette grise. L’hiver, elle vient volontiers en ville. Vous en voyez une ? Répondez à cet e-mail pour nous dire où."
-  },
+  "parties": [
+    {
+      "type": "bonjour",
+      "titre": "Que reste-t-il sur les branches ?",
+      "texte": "En janvier, les haies gardent leurs derniers fruits, et les oiseaux le savent. Voici quatre balades pour aller voir."
+    },
+    {
+      "type": "balades",
+      "balades": [
+        {
+          "photo": "cynorrhodons",
+          "personnage": "loupe",
+          "date": "samedi 16 janvier",
+          "heure": "14h30, dure 1h30",
+          "titre": "Les petits fruits du bocage",
+          "texte": "Lesquels se mangent, et lesquels se laissent aux oiseaux ? On les apprend sur place, avec une personne qui les connaît : une photo ne suffit pas.",
+          "lieu": "Concoret",
+          "guide": "Val Fortina",
+          "prix": "dès 15 €",
+          "bouton": "Réserver le 16 janvier",
+          "lien": "https://balades.baladeecologique.com/balades"
+        },
+        {
+          "photo": "chanterelles-feuilles",
+          "personnage": "couche",
+          "cote": "gauche",
+          "date": "samedi 23 janvier",
+          "heure": "14h, dure 2h30",
+          "titre": "La cueillette des champignons",
+          "texte": "Chercher, regarder dessous, sentir, et laisser ce qu’on ne connaît pas. La guide vérifie chaque récolte avec vous.",
+          "lieu": "Forêt domaniale de Rennes",
+          "guide": "Vera Lorenzetti",
+          "prix": "dès 20 €",
+          "bouton": "Réserver le 23 janvier",
+          "lien": "https://balades.baladeecologique.com/balades"
+        },
+        {
+          "photo": "bergeronnette-gayeulles",
+          "personnage": "dos",
+          "cote": "gauche",
+          "date": "dimanche 24 janvier",
+          "heure": "9h, dure 2h",
+          "titre": "L’opéra des oiseaux",
+          "texte": "En hiver, les arbres sont nus et les oiseaux se voient mieux. On s’arrête, on écoute, puis on cherche qui chante.",
+          "lieu": "Parc des Gayeulles, à Rennes",
+          "guide": "Valentin Legendre",
+          "prix": "dès 7 €",
+          "bouton": "Réserver le 24 janvier",
+          "lien": "https://balades.baladeecologique.com/balades"
+        },
+        {
+          "photo": "salamandre",
+          "personnage": "assis",
+          "cote": "gauche",
+          "date": "samedi 30 janvier",
+          "heure": "18h, dure 1h30",
+          "titre": "Les vrais monstres de la nuit",
+          "texte": "La salamandre tachetée sort quand il fait noir et humide. À la lampe, sans la toucher, on la regarde traverser le chemin.",
+          "lieu": "Paimpont",
+          "guide": "Val Fortina",
+          "prix": "dès 15 €",
+          "bouton": "Réserver le 30 janvier",
+          "lien": "https://balades.baladeecologique.com/balades"
+        }
+      ],
+      "bouton": "Voir toutes les balades"
+    },
+    {
+      "type": "nouvelles",
+      "nouvelles": [
+        {
+          "titre": "À guetter ce mois-ci",
+          "texte": "Un petit oiseau gris, noir et blanc, qui marche sur les trottoirs et hoche sans arrêt la queue : c’est la bergeronnette grise. L’hiver, elle vient volontiers en ville. Vous en voyez une ? Répondez à cet e-mail pour nous dire où.",
+          "photo": "bergeronnette-gayeulles",
+          "cadrage": [180, 180]
+        },
+        {
+          "titre": "Une balade à offrir",
+          "texte": "Vous choisissez le montant, la personne choisit la date. Le bon arrive par e-mail, prêt à imprimer, et reste valable 12 mois.",
+          "lien": "https://balades.baladeecologique.com/bon-cadeau",
+          "bouton": "Offrir un bon cadeau"
+        }
+      ]
+    }
+  ],
   "pied": {
     "texte": "Une question ? Répondez à cet e-mail, ou écrivez à <a href=\"mailto:contact@baladeecologique.com\">contact@baladeecologique.com</a>.<br>Balade EcoLogique, guides nature à Rennes et en Brocéliande."
   }

@@ -38,7 +38,7 @@ Toujours dans cet ordre, celui des questions qu'on se pose :
 
 **Sur un téléphone**, les cartes se suivent et gardent leur photo. La page s'allonge : c'est un choix, car sans photo la liste devient impersonnelle.
 
-**Dans la newsletter**, le texte de présentation et un [bouton](../commun/bouton.md) s'ajoutent sous le titre. L'image contient déjà la Colline et le Personnage.
+**Dans la newsletter**, le texte de présentation et un [bouton](../commun/bouton.md) s'ajoutent sous le titre, et le nombre de places disparaît. L'image contient déjà la Colline et le Personnage : voir [La newsletter](newsletter.md).
 
 Un chargement garde la place de quatre cartes, sur le fond clair. Une erreur ou une liste vide : voir [Le message](message.md) et [L'état vide](etat-vide.md).
 

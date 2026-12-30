@@ -14,7 +14,7 @@ Elle présente le collectif et raconte le vivant, puis envoie vers l'app pour r�
 ## De quoi c'est fait
 
 - **Le même [en-tête et le même pied](en-tete-et-pied.md)** que l'app. « Réserver » y est blanc.
-- **En haut**, un titre, deux phrases, un bouton jaune et une [Scène](../commun/scene.md).
+- **En haut**, sur la menthe : un titre, deux phrases, un bouton jaune et une [Scène](../commun/scene.md), posée sur une [Colline](../commun/colline.md).
 - **Ensuite**, des cartes, des photos, des textes, sur le fond clair.
 
 ## Variantes et états
@@ -23,16 +23,16 @@ Elle présente le collectif et raconte le vivant, puis envoie vers l'app pour r�
 
 | Composition | Pour |
 |---|---|
-| **Scène d'ouverture** | Le haut d'une page |
-| **Bouton jaune** | L'action de la page, une seule fois |
+| **Haut de page avec Colline** | L'ouverture d'une page : menthe, d'un bord à l'autre |
+| **Bouton jaune** | L'action de la page |
 | **Ticket** | Une balade à annoncer, avec sa date |
 | **Trois cartes** | Trois sujets côte à côte |
 
-La Scène d'ouverture existe avec trois animaux ou champignons. Elle porte le titre de la page : celui de WordPress s'efface alors de la page publiée, et la colonne de côté aussi. Si la page a déjà un bouton jaune en haut, celui d'un Ticket se passe en « Blanc à contour vert ».
+Le haut de page existe avec le cerf, la bergeronnette ou la chanterelle. Il est déjà mis en page : on change le titre, les phrases et le bouton. Il porte le titre de la page : celui de WordPress s'efface alors de la page publiée, et la colonne de côté aussi. Si la page a déjà un bouton jaune en haut, celui d'un Ticket se passe en « Blanc à contour vert ».
 
 L'éditeur ne propose que nos couleurs, nos polices et nos tailles. Ce qu'on voit en écrivant ressemble à la page publiée.
 
-**Un article** a une colonne de lecture de 700 px environ, une photo avec sa légende, et une invitation à la fin.
+**Un article** reste calme : ni aplat ni Colline, une photo entière. Il a une colonne de lecture de 700 px environ, la légende sous la photo, et une invitation à la fin.
 
 <!-- modele: vitrine-article -->
 
@@ -47,7 +47,7 @@ L'éditeur ne propose que nos couleurs, nos polices et nos tailles. Ce qu'on voi
 ## Règles
 
 - **Le moins de boutons jaunes possible** : un seul par écran suffit le plus souvent.
-- Une Scène par page, en haut. Pas dans un article.
+- Un haut de page par page, tout en haut. Jamais dans un article, ni au milieu d'une page.
 - Une photo de champignon ou de plante renvoie vers un guide (Bloquant).
 - 1 Mo au plus par page.
 - La réservation se fait dans l'app, jamais recopiée ici : une date recopiée finit par être fausse.
