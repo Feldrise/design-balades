@@ -370,9 +370,13 @@ h2.bel-titre {
   position: relative;
   flex: none;
   height: 232px;
-  overflow: hidden;
   background: var(--ciel);
   color: var(--couleur-encre);
+}
+/* What is shown is cut, not the Colline: its full bottom overlaps the flat, or a hairline appears between the two. */
+.porte__image > * {
+  max-height: 100%;
+  overflow: hidden;
 }
 .porte__image::after {
   position: absolute;
@@ -898,7 +902,6 @@ h2.bel-titre {
   height: 184px;
   margin: calc(-1 * var(--espace-24)) calc(-1 * var(--espace-24)) var(--espace-12);
   padding-bottom: var(--espace-24);
-  overflow: hidden;
   border-radius: var(--coin-bloc) var(--coin-bloc) 0 0;
   background: var(--couleur-menthe);
 }
