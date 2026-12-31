@@ -11,6 +11,8 @@ const config: NextConfig = {
   // Where the packages really are: a copy made for a test borrows those of the repository around it.
   turbopack: { root: dirname(realpathSync(join(import.meta.dirname, '../node_modules'))) },
   devIndicators: false,
+  // Our AGENTS.md is at the root: Next would write its own here.
+  agentRules: false,
   // The types are checked by `pnpm verifier`.
   typescript: { ignoreBuildErrors: true },
   experimental: { cpus: 4 },

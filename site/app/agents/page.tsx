@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { read } from '../../../outils/lib/repo.ts'
 import { Shell } from '../../components/shell.tsx'
-import { Html, PageHead } from '../../components/ui.tsx'
+import { Html, PageTop } from '../../components/ui.tsx'
 import { html } from '../../lib/markdown.ts'
 
 export const metadata: Metadata = { title: 'Pour les agents', description: 'Le skill qui mène un agent du Support aux Fiches utiles, et la liste du relecteur.' }
@@ -20,7 +20,8 @@ const lowered = (text: string) =>
 export default function Agents() {
   return (
     <Shell current="agents">
-      <PageHead title="Pour les agents" summary="Donner ces deux textes à un agent suffit pour qu’il produise juste, puis pour qu’un autre relise." />
+      <PageTop title="Pour les agents" summary="Donner ces deux textes à un agent suffit pour qu’il produise juste, puis pour qu’un autre relise." scene={{ living: 'mouette', pose: 'loupe', height: 180 }} />
+      <div className="largeur">
       <section className="partie">
         <h2 className="bel-titre">Le skill</h2>
         <p>
@@ -35,6 +36,7 @@ export default function Agents() {
         </p>
         <Html className="texte bel-bloc" content={html(lowered(read(REVIEW)), REVIEW)} />
       </section>
+      </div>
     </Shell>
   )
 }

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { SheetBody } from '../../../components/sheet.tsx'
+import { Doors, openingOf } from '../../../components/door.tsx'
 import { Shell } from '../../../components/shell.tsx'
-import { Icon } from '../../../components/ui.tsx'
+import { Character, Icon, PageTop } from '../../../components/ui.tsx'
 import { at } from '../../../lib/address.ts'
 import { addressOf, INVENTORY, sectionOf, sheetNamed, SHEETS, sheetsOf } from '../../../lib/content.ts'
 import { typeset } from '../../../lib/markdown.ts'
@@ -44,27 +45,33 @@ export default async function SheetPage(props: Props) {
   )
   return (
     <Shell current={sheet.part}>
-      <p className="retour">
-        <a href={at(`/${section?.slug}/`)}>
-          <Icon name="arrow-left" />
-          {section?.title}
-        </a>
-      </p>
-      <div className="fiche">
+      <PageTop
+        title={typeset(sheet.title)}
+        summary={typeset(sheet.summary)}
+        before={
+          <p className="retour">
+            <a href={at(`/${section?.slug}/`)}>
+              <Icon name="arrow-left" />
+              {section?.title}
+            </a>
+          </p>
+        }
+        after={supports && <p className="haut__ou">Où on le trouve : {typeset(supports.join(', '))}.</p>}
+        aside={<Character pose="dos" flipped height={150} />}
+      />
+      <div className="largeur fiche">
         <nav className="fiche__nav" aria-label="Dans cette partie" data-pagefind-ignore="">
           {list}
         </nav>
         <article>
-          <h1 className="bel-titre" data-pagefind-weight="10">
-            {typeset(sheet.title)}
-          </h1>
-          <p className="chapeau">{typeset(sheet.summary)}</p>
-          {supports && <p className="mention">Où on le trouve : {typeset(supports.join(', '))}.</p>}
-          <SheetBody sheet={sheet} />
+          <div className="feuille">
+            <SheetBody sheet={sheet} />
+          </div>
           {next && (
-            <p className="suite">
-              À lire ensuite : <a href={at(addressOf(next))}>{typeset(next.title)}</a>
-            </p>
+            <section className="suite">
+              <h2 className="bel-titre">À lire ensuite</h2>
+              <Doors openings={[openingOf(next)]} />
+            </section>
           )}
         </article>
       </div>

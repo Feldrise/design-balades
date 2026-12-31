@@ -14,7 +14,7 @@ const USES: Record<keyof typeof THRESHOLDS, string> = {
 function Swatch({ value }: { value: Shown }) {
   const [c, m, y, k] = value.cmjn ?? []
   return (
-    <li className="couleur bel-bloc">
+    <li className="couleur">
       <div className="couleur__echantillons">
         <span style={{ background: value.hex }}>
           <span>Écran</span>

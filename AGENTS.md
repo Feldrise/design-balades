@@ -61,6 +61,7 @@ Tout se découvre en lisant les dossiers. Un ajout est un nouveau fichier, puis 
 - Un `element` ou un `modele` a les six rubriques, dans cet ordre : À quoi ça sert, De quoi c'est fait, Variantes et états, Accessibilité, Règles, À faire et à éviter. Modèle à suivre : [`bouton.md`](fiches/commun/bouton.md).
 - Ce qui n'est pas du texte s'appelle par un commentaire seul sur sa ligne : `<!-- exemple: nom -->`, `<!-- a-faire: nom -->` et `<!-- a-eviter: nom -->` (suivis de leur légende), `<!-- modele: nom -->`, `<!-- valeurs: couleur -->`.
 - Une couleur s'y nomme, sa valeur ne s'y recopie pas.
+- Le site la montre en carte : son premier Modèle ou exemple, sans rien à déclarer. Une Fiche de texte seul peut recevoir une photo dans `site/components/door.tsx`.
 - **Lever sa marque** dans `fiches/a-venir/<ticket>.json`. Ces marques disent ce qu'un ticket doit encore écrire ; le mode complet n'en accepte plus aucune.
 
 **Un Modèle** : `modeles/<nom>/index.html`, une page entière qui charge `../../sorties/css/valeurs.css`, `../../composants/base.css`, puis les éléments utiles. À côté, `modele.json` : `titre`, `resume`, `support` (clé de l'inventaire), `largeur` et `hauteur` de la fenêtre en px, et `telephone` (une hauteur) s'il se lit aussi à 390 px. Un visuel ajoute sa taille d'export, `papier` en mm ou `pixels`, et `rare` si sa mise en page demande beaucoup d'encre. Personnes et réservations inventées : le site l'écrit sous chaque Modèle.
