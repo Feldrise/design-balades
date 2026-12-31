@@ -34,16 +34,16 @@ export function Shell({ current, children }: { current?: string; children: React
           <a className="entete__logo" href={at('/')}>
             <img src={at('/assets/logo/logo.webp')} alt="Balade EcoLogique, accueil du design system" width="150" height="44" />
           </a>
+          <nav className="entete__nav" aria-label="Principal">
+            <Links current={current} />
+          </nav>
           <Menu icon={<Icon name="menu" />}>
             <Links current={current} />
           </Menu>
           <Search base={at('')} icon={<Icon name="search" />} />
         </div>
-        <nav className="largeur entete__nav" aria-label="Principal">
-          <Links current={current} />
-        </nav>
       </header>
-      <main id="contenu" className="largeur" tabIndex={-1} data-pagefind-body="">
+      <main id="contenu" tabIndex={-1} data-pagefind-body="">
         {children}
       </main>
       <footer className="pied">

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { read, filesIn } from '../../../outils/lib/repo.ts'
 import { Shell } from '../../components/shell.tsx'
-import { Html, Icon, PageHead } from '../../components/ui.tsx'
+import { Html, Icon, PageTop } from '../../components/ui.tsx'
 import { at } from '../../lib/address.ts'
 import { POSES, sizeOf } from '../../lib/content.ts'
 import { html } from '../../lib/markdown.ts'
@@ -25,10 +25,11 @@ const FONTS: Record<string, string> = { 'ZillaSlab-Bold': 'Zilla Slab gras, pour
 export default function Downloads() {
   return (
     <Shell current="telecharger">
-      <PageHead title="Télécharger" summary="Les fichiers à jour, pour ne pas les recopier d’une capture d’écran. Lire d’abord ce qui est réservé." />
+      <PageTop title="Télécharger" summary="Les fichiers à jour, pour ne pas les recopier d’une capture d’écran. Lire d’abord ce qui est réservé." scene={{ living: 'cerf', pose: 'dos', height: 260 }} />
+      <div className="largeur">
       <section className="partie">
         <h2 className="bel-titre">Le logo</h2>
-        <ul className="fichiers">
+        <ul className="fichiers fichiers--logo">
           <li className="bel-bloc">
             <img src={at('/assets/logo/logo.webp')} alt="Le logo en longueur" width="273" height="80" />
             <Download address="/assets/logo/logo.png" label="Logo en longueur, PNG transparent" size={sizeOf('assets/logo/logo.png')} />
@@ -44,7 +45,9 @@ export default function Downloads() {
         <ul className="fichiers">
           {POSES.map((pose) => (
             <li key={pose.slug} className="bel-bloc">
-              <img src={at(`/assets/personnages/${pose.slug}.svg`)} alt={pose.alt} style={{ height: 120 }} />
+              <div className="fichiers__image">
+                <img src={at(`/assets/personnages/${pose.slug}.svg`)} alt={pose.alt} />
+              </div>
               <b>
                 {pose.nom}
                 {pose.etat === 'croquis' && <span className="mention"> (Croquis provisoire)</span>}
@@ -79,6 +82,7 @@ export default function Downloads() {
         <h2 className="bel-titre">Ce qui est réservé</h2>
         <Html className="texte bel-bloc" content={html(read('MARQUES.md').replace(/^# .+\n/, ''), 'MARQUES.md')} />
       </section>
+      </div>
     </Shell>
   )
 }

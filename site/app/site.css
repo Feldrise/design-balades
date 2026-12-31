@@ -1,5 +1,5 @@
-/* The frame of the documentation site. It follows Se repérer: a clear background, white blocks, a fixed grid, one Scène at
-   the top, one yellow button. The elements come from composants/, the values from sorties/css/valeurs.css. */
+/* The frame of the documentation site. It follows Se repérer: a flat of menthe closed by a Colline opens each page, then a
+   clear background and a fixed grid. A page to open is a picture, a Colline and a flat; a Fiche is a white sheet. The elements come from composants/, the values from sorties/css/valeurs.css. */
 html {
   scroll-padding-top: var(--espace-24);
   -webkit-text-size-adjust: none;
@@ -15,7 +15,7 @@ body {
 main {
   container-type: inline-size;
   flex: 1;
-  padding-block: var(--espace-24) var(--espace-64);
+  padding-bottom: var(--espace-64);
 }
 main:focus {
   outline: none;
@@ -65,8 +65,8 @@ h1.bel-titre {
   font-size: var(--texte-46);
 }
 h2.bel-titre {
-  margin-bottom: var(--espace-16);
-  font-size: var(--texte-26);
+  margin-bottom: var(--espace-24);
+  font-size: var(--texte-35);
 }
 
 /* En-tête */
@@ -89,9 +89,11 @@ h2.bel-titre {
 .entete__ligne {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--espace-24);
+  gap: var(--espace-24) var(--espace-32);
   padding-block: var(--espace-12);
+}
+.entete__nav {
+  flex: 1;
 }
 .entete__logo {
   display: block;
@@ -105,7 +107,7 @@ h2.bel-titre {
 .entete__nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--espace-24);
+  gap: 0 var(--espace-16);
 }
 .entete nav a {
   display: flex;
@@ -146,7 +148,7 @@ h2.bel-titre {
   position: relative;
   display: flex;
   align-items: center;
-  flex: 0 1 320px;
+  flex: 0 1 220px;
 }
 .recherche > .bel-icone {
   position: absolute;
@@ -247,92 +249,243 @@ h2.bel-titre {
   min-height: 44px;
 }
 
-/* Accueil et têtes de page */
-.accueil {
-  display: grid;
-  grid-template-columns: 1fr minmax(0, 480px);
-  gap: var(--espace-32);
-  align-items: end;
+/* Haut de page : composants/colline.css le dessine, ici sa place dans le site. */
+.haut .chapeau {
+  max-width: 30em;
+  margin: var(--espace-16) 0 0;
 }
-.accueil__texte {
-  align-self: center;
-  padding-block: var(--espace-48);
+.haut__texte > .chapeau + p {
+  margin-top: var(--espace-24);
 }
-.accueil__scene {
-  --vivant: 340px;
+.haut a:where(:not([class*="bel-"])) {
+  color: inherit;
 }
-.accueil .chapeau {
-  max-width: 28em;
+.haut .haut__ou {
+  margin: var(--espace-16) 0 0;
+  font-size: var(--texte-16);
 }
-.tete-de-page {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--espace-32);
-  padding-top: var(--espace-24);
-}
-.tete-de-page__personnage {
-  flex: none;
-  margin-right: var(--espace-48);
+/* Two feet on the Colline: its crest is under them. */
+.haut__cote {
+  align-self: flex-end;
+  margin-right: 12%;
   line-height: 0;
 }
-.tete-de-page + .partie {
-  margin-top: 0;
+.haut .haut__scene {
+  flex-basis: 24rem;
+}
+/* Without a Scène under it, the text keeps clear of the Colline. */
+.haut:not(:has(.haut__scene)) .haut__texte {
+  padding-bottom: calc(var(--espace-24) + clamp(36px, 4cqw, 96px));
+}
+/* A bird cut at the belly goes down behind the Colline; the Personnage stays in front of it. */
+.haut > .largeur:has(.haut__scene--derriere) {
+  z-index: 0;
+}
+.haut:has(.haut__scene--derriere) {
+  overflow: clip;
+}
+.haut:has(.haut__scene--derriere) > .bel-colline {
+  z-index: 1;
+}
+.haut__scene--derriere .bel-scene__vivant {
+  margin-bottom: calc(-0.35 * var(--hauteur));
+}
+.haut__scene--derriere .bel-scene__personnage {
+  margin-bottom: var(--espace-32);
 }
 .partie {
-  margin-top: var(--espace-48);
+  margin-top: var(--espace-64);
 }
-.accueil + .partie {
-  margin-top: 0;
-}
-.accueil + .partie h2 {
+.haut + .largeur > .partie:first-child {
   margin-top: var(--espace-32);
 }
 .partie__avenir {
   margin-top: var(--espace-32);
 }
-.introuvable {
-  padding-block: var(--espace-48);
-}
-.introuvable .bel-titre {
-  margin-top: var(--espace-24);
-}
-
-/* Listes de pages */
-.rangees {
+/* Portes : une page à ouvrir. Une image, une Colline, un aplat ; la couleur suit la place dans la liste, comme un Paysage. */
+.portes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--espace-24);
   margin: 0;
-  padding-block: 0;
+  padding: 0;
   list-style: none;
 }
-.rangees li + li {
-  border-top: 1px solid var(--couleur-filet);
-}
-.rangees a {
+.porte {
+  --aplat: var(--couleur-vert);
+  --ciel: var(--couleur-vanille);
+  --lointain: var(--couleur-menthe);
+  --bord: var(--colline-montante);
+  position: relative;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espace-16);
-  padding-block: var(--espace-16);
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: var(--espace-24);
+  border-radius: var(--coin-bloc);
+  background: var(--aplat);
+  color: var(--couleur-surface);
+}
+.porte:nth-child(even) {
+  --aplat: var(--couleur-vanille);
+  --ciel: var(--couleur-menthe);
+  --lointain: var(--couleur-vert);
+  --bord: var(--colline-descendante);
   color: var(--couleur-encre);
+}
+.porte:nth-child(4n + 3) {
+  --aplat: var(--couleur-menthe);
+  --lointain: var(--couleur-vert);
+  color: var(--couleur-encre);
+}
+.porte > :not(.porte__image) {
+  margin: 0 var(--espace-24);
+}
+.porte .porte__titre {
+  margin-block: var(--espace-8);
+  font: 700 var(--texte-26) / 1.12 var(--police-titre);
+  text-wrap: balance;
+}
+.porte__titre a {
+  color: inherit;
   text-decoration: none;
 }
-.rangees b {
-  display: block;
-  font: 700 var(--texte-20) / 1.25 var(--police-titre);
+.porte__titre a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
 }
-.rangees a:hover b {
+.porte:hover .porte__titre a {
   text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
-.rangees .bel-icone {
-  color: var(--couleur-vert);
+.porte:has(a:focus-visible) {
+  outline: 3px solid var(--couleur-encre);
+  outline-offset: 3px;
 }
-.rangees__resume {
-  color: var(--couleur-texte-second);
+.porte a:focus-visible {
+  outline: none;
+}
+.porte__image {
+  position: relative;
+  flex: none;
+  height: 232px;
+  overflow: hidden;
+  background: var(--ciel);
+  color: var(--couleur-encre);
+}
+.porte__image::after {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+  height: 52px;
+  background: var(--aplat);
+  clip-path: var(--bord);
+  content: "";
+}
+.porte__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+/* A page is seen from its top; it goes down behind the Colline. Behind it, a colour that no poster has at its edges. */
+.porte__image:has(.porte__pages) {
+  --ciel: var(--couleur-vert);
+}
+.porte:nth-child(4n + 1) .porte__image:has(.porte__pages) {
+  --ciel: var(--couleur-menthe);
+}
+.porte__pages {
+  display: flex;
+  gap: var(--espace-16);
+  justify-content: center;
+  padding: var(--espace-24) var(--espace-24) 0;
+}
+.porte__pages .modele__cadre {
+  max-width: none !important;
+  border-radius: var(--coin-vignette);
+}
+.porte__ecran {
+  flex: 0 1 100%;
+  min-width: 0;
+}
+.porte__feuille {
+  flex: 0 1 200px;
+  min-width: 0;
+}
+/* An element, reduced. On white: its card keeps its edges on the pale page. */
+.porte__image:has(.porte__essai) {
+  --ciel: var(--couleur-surface);
+}
+.porte__essai {
+  display: grid;
+  align-content: safe center;
+  height: 100%;
+  padding: var(--espace-24) var(--espace-24) var(--espace-48);
+  zoom: 0.7;
+}
+.porte__poses {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--espace-48);
+  height: calc(100% - var(--espace-32));
+  padding-inline: var(--espace-16);
+}
+.porte__poses img {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-height: 148px;
+}
+.porte__sans::before {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 104px;
+  background: var(--lointain);
+  clip-path: var(--colline-page);
+  content: "";
+}
+.porte__sans img {
+  position: absolute;
+  bottom: var(--espace-16);
+  left: 50%;
+  height: 140px;
+}
+.porte__couleurs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 100%;
+}
+.porte__lettres {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-32);
+  height: calc(100% - var(--espace-32));
+  font-size: calc(2 * var(--texte-46));
+  line-height: 1;
+}
+.porte__lettres b {
+  font-family: var(--police-titre);
+}
+.porte__icones {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  align-content: center;
+  justify-content: space-evenly;
+  gap: var(--espace-16) 0;
+  height: calc(100% - var(--espace-32));
+  font-size: var(--texte-26);
 }
 
 /* Fiche */
 .retour {
-  margin: 0 0 var(--espace-8);
+  margin: 0;
 }
 .retour a {
   display: inline-flex;
@@ -344,9 +497,16 @@ h2.bel-titre {
 }
 .fiche {
   display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
-  gap: var(--espace-48);
+  grid-template-columns: 216px minmax(0, 1fr);
+  gap: var(--espace-32);
   align-items: start;
+}
+/* The list stays beside the text, and scrolls by itself when it is longer than the screen. */
+.fiche__nav {
+  position: sticky;
+  top: var(--espace-16);
+  max-height: calc(100vh - 2 * var(--espace-16));
+  overflow-y: auto;
 }
 .fiche__nav ul {
   margin: 0;
@@ -357,6 +517,8 @@ h2.bel-titre {
   display: flex;
   align-items: center;
   min-height: 44px;
+  padding: var(--espace-4) var(--espace-12);
+  border-radius: var(--coin-bouton);
   line-height: 1.3;
   color: var(--couleur-encre);
   font-size: var(--texte-16);
@@ -366,19 +528,29 @@ h2.bel-titre {
   text-decoration: underline;
 }
 .fiche__nav a[aria-current] {
-  color: var(--couleur-vert);
+  background: var(--couleur-vert);
+  color: var(--couleur-surface);
   font-weight: 700;
 }
-.fiche > article > * {
-  margin-bottom: var(--espace-24);
+/* The sheet of paper the text is on. What it shows sits on the pale background, as in a real page. */
+.feuille {
+  padding: var(--espace-48);
+  border-radius: var(--coin-bloc);
+  background: var(--couleur-surface);
 }
-.fiche > article > .chapeau {
-  margin-top: var(--espace-12);
+.feuille > :not(:first-child) {
+  margin-top: var(--espace-24);
 }
 .suite {
   margin-top: var(--espace-48);
-  padding-top: var(--espace-16);
-  border-top: 1px solid var(--couleur-filet);
+}
+/* The way out is in vanille, whatever came before. */
+.suite .porte {
+  --aplat: var(--couleur-vanille);
+  --ciel: var(--couleur-menthe);
+  --lointain: var(--couleur-vert);
+  --bord: var(--colline-descendante);
+  color: var(--couleur-encre);
 }
 
 /* Texte des Fiches */
@@ -396,8 +568,8 @@ h2.bel-titre {
   text-wrap: balance;
 }
 .texte h2 {
-  margin: var(--espace-48) 0 var(--espace-12);
-  font-size: var(--texte-26);
+  margin: var(--espace-64) 0 var(--espace-16);
+  font-size: var(--texte-35);
 }
 .texte h3,
 .fiche article h3:where(:not(.exemple *)) {
@@ -409,7 +581,10 @@ h2.bel-titre {
   font-size: var(--texte-17);
 }
 .texte > :first-child:is(h2, h3) {
-  margin-top: var(--espace-24);
+  margin-top: var(--espace-64);
+}
+.feuille > .texte:first-child > :first-child {
+  margin-top: 0;
 }
 .texte.bel-bloc > :first-child {
   margin-top: 0;
@@ -471,7 +646,12 @@ h2.bel-titre {
   padding: var(--espace-24);
 }
 .exemple--seul {
-  padding: 0 var(--espace-4) var(--espace-8) 0;
+  padding: var(--espace-32);
+}
+/* The stage of what a Fiche shows. */
+.feuille :is(.exemple, .modele__cadres, .icones, .poses li) {
+  border-radius: var(--coin-bloc);
+  background: var(--couleur-fond);
 }
 .exemple .bel-photo {
   height: auto;
@@ -520,20 +700,16 @@ h2.bel-titre {
 /* Valeurs */
 .couleurs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: var(--espace-24);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: var(--espace-32) var(--espace-24);
   padding: 0;
   list-style: none;
 }
-.couleur {
-  overflow: hidden;
-  padding: 0 0 var(--espace-16);
-}
-.couleur > :not(.couleur__echantillons) {
-  margin: var(--espace-8) var(--espace-16) 0;
+.couleur > * {
+  margin: var(--espace-8) 0 0;
 }
 .fiche article .couleur h3 {
-  margin-top: var(--espace-16);
+  margin-top: var(--espace-12);
 }
 .couleur p {
   font-size: var(--texte-16);
@@ -543,16 +719,36 @@ h2.bel-titre {
   flex-wrap: wrap;
   gap: 0 var(--espace-12);
 }
+/* The colour of the screen, a Colline, then what paper makes of it. */
 .couleur__echantillons {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid var(--couleur-filet);
+  grid-template-rows: 116px 76px;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--couleur-filet);
+  border-radius: var(--coin-bloc);
 }
 .couleur__echantillons > span {
+  position: relative;
   display: flex;
   align-items: flex-end;
-  height: 112px;
-  padding: var(--espace-8);
+  padding: var(--espace-12);
+}
+.couleur__echantillons > span:first-child {
+  align-items: flex-start;
+}
+.couleur__echantillons > span:last-child::before {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 9px);
+  left: 0;
+  height: 40px;
+  background: inherit;
+  clip-path: var(--colline-page);
+  content: "";
+}
+.couleur:nth-child(even) .couleur__echantillons > span:last-child::before {
+  clip-path: var(--colline-descendante);
 }
 .couleur__echantillons span span {
   padding: 0 var(--espace-8);
@@ -597,6 +793,10 @@ h2.bel-titre {
   border: 2px solid var(--couleur-vert);
   border-right: 0;
   border-bottom: 0;
+}
+.feuille > :is(.mesures, .inventaire),
+.feuille .inventaire {
+  padding: 0;
 }
 .contrastes,
 .poses,
@@ -680,16 +880,57 @@ h2.bel-titre {
   font-weight: 400;
 }
 .fichiers {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: var(--espace-24);
 }
 .fichiers li {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
-.fichiers img {
+/* A Personnage stands on a Colline, a logo on white. */
+.fichiers__image {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  align-self: stretch;
+  height: 184px;
+  margin: calc(-1 * var(--espace-24)) calc(-1 * var(--espace-24)) var(--espace-12);
+  padding-bottom: var(--espace-24);
+  overflow: hidden;
+  border-radius: var(--coin-bloc) var(--coin-bloc) 0 0;
+  background: var(--couleur-menthe);
+}
+li:nth-child(even) > .fichiers__image {
+  background: var(--couleur-vanille);
+}
+.fichiers__image::before {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+  height: 52px;
+  background: var(--couleur-surface);
+  clip-path: var(--colline-page);
+  content: "";
+}
+.fichiers__image img {
+  position: relative;
   width: auto;
-  margin-bottom: var(--espace-16);
+  height: 124px;
+}
+.fichiers--logo img {
+  width: auto;
+  margin: var(--espace-16) auto var(--espace-24);
+}
+.fichiers--logo {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+.telecharges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  column-gap: var(--espace-32);
 }
 .telecharge {
   display: flex;
@@ -704,6 +945,7 @@ h2.bel-titre {
   margin: 0;
 }
 .modele__cadres {
+  padding: var(--espace-24);
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-24);
@@ -715,11 +957,14 @@ h2.bel-titre {
   border-radius: var(--coin-bloc);
   background: var(--couleur-surface);
 }
+.modele__cadres > .modele__cadre:only-child {
+  margin-inline: auto;
+}
 .modele__cadre + .modele__cadre {
   flex: 1 1 200px;
   max-width: 260px !important;
 }
-.modele iframe {
+.modele__cadre iframe {
   display: block;
   border: 0;
   transform-origin: 0 0;
@@ -736,12 +981,13 @@ h2.bel-titre {
   font-weight: 700;
 }
 
-@media (max-width: 56rem) {
+@media (max-width: 68rem) {
   .entete__nav {
     display: none;
   }
   .entete__menu {
     display: block;
+    margin-left: auto;
   }
   /* The search goes under the logo and the menu, as in the page: the keyboard follows the eye. */
   .entete__ligne {
@@ -762,6 +1008,9 @@ h2.bel-titre {
     border-radius: var(--coin-bloc);
     background: var(--couleur-surface);
   }
+}
+
+@media (max-width: 56rem) {
   .fiche {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
@@ -769,6 +1018,38 @@ h2.bel-titre {
   /* The way back leads to the same list. */
   .fiche__nav {
     display: none;
+  }
+}
+
+/* A section: three across, so that a page or an element can be read in its card. */
+.portes--larges {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+
+/* Alone, it takes the whole line. */
+.portes:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.portes--larges > :only-child .porte__image {
+  height: 340px;
+}
+.portes--larges > :only-child .porte__photo {
+  object-position: 50% 60%;
+}
+
+/* Five needs: two large, then three. */
+@media (min-width: 56rem) {
+  .portes--deux-grandes {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .portes--deux-grandes > .porte {
+    grid-column: span 2;
+  }
+  .portes--deux-grandes > .porte:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .portes--deux-grandes > .porte:nth-child(-n + 2) .porte__image {
+    height: 340px;
   }
 }
 
@@ -786,27 +1067,43 @@ h2.bel-titre {
   .chapeau {
     font-size: var(--texte-17);
   }
-  .accueil {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+  h2.bel-titre,
+  .texte h2 {
+    font-size: var(--texte-26);
   }
-  .accueil__texte {
-    padding-block: var(--espace-24) 0;
+  .texte h2,
+  .texte > :first-child:is(h2, h3) {
+    margin-top: var(--espace-48);
   }
-  .accueil__scene {
-    --vivant: 200px;
+  .partie {
+    margin-top: var(--espace-48);
   }
-  .tete-de-page__personnage {
+  .haut__cote {
     display: none;
+  }
+  .haut:not(:has(.haut__scene)) .haut__texte {
+    padding-bottom: var(--espace-48);
+  }
+  .fichiers__image {
+    margin: calc(-1 * var(--espace-16)) calc(-1 * var(--espace-16)) var(--espace-12);
+  }
+  .haut .haut__scene {
+    flex-basis: 100%;
+    max-height: 220px;
+  }
+  .feuille {
+    margin-inline: calc(-1 * var(--espace-16));
+    padding: var(--espace-24) var(--espace-16);
+    border-radius: 0;
+  }
+  /* The stage goes from edge to edge: what it shows keeps the width of the text. */
+  .feuille :is(.exemple--seul, .modele__cadres) {
+    margin-inline: calc(-1 * var(--espace-16));
+    padding: var(--espace-16);
+    border-radius: 0;
   }
   .bel-bloc {
     padding: var(--espace-16);
-  }
-  :is(.rangees, .mesures, .inventaire).bel-bloc {
-    padding-block: 0;
-  }
-  .bel-bloc.couleur {
-    padding: 0 0 var(--espace-16);
   }
   .mesures li {
     grid-template-columns: 88px minmax(0, 1fr);

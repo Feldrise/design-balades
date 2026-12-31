@@ -9,51 +9,42 @@ export function Character({ pose, flipped = false, height }: { pose: string; fli
   return <img className={flipped ? 'bel-retourne' : undefined} src={at(`/assets/personnages/${pose}.svg`)} alt="" style={{ height, width: 'auto' }} />
 }
 
-export interface Row {
-  title: string
-  summary: string
-  /** Nothing leads to what is still to come. */
-  address?: string
+/** The living, large, and the Personnage who looks at it: names in assets/photos and assets/personnages. */
+export interface Scene {
+  living: string
+  pose: string
+  /** In px, on a large screen. */
+  height: number
+  /** A bird cut at the belly: it comes from behind the Colline instead of standing on it. */
+  behind?: boolean
 }
 
-/** A list of pages, one row each, as the programme of the app lists its balades. */
-export function Rows({ rows }: { rows: Row[] }) {
+/** The top of every page: a flat of menthe, closed by a Colline. `aside` or `scene` stands on it, on the right. */
+export function PageTop({ title, summary, before, after, scene, aside }: { title: string; summary?: string; before?: ReactNode; after?: ReactNode; scene?: Scene; aside?: ReactNode }) {
   return (
-    <ul className="rangees bel-bloc">
-      {rows.map((row) => (
-        <li key={row.title}>
-          {row.address ? (
-            <a href={at(row.address)}>
-              <span>
-                <b>{row.title}</b>
-                <span className="rangees__resume">{row.summary}</span>
-              </span>
-              <Icon name="chevron-right" />
-            </a>
-          ) : (
-            <span className="rangees__avenir">
-              <b>{row.title}</b>
-              <span className="rangees__resume">{row.summary}</span>
-            </span>
-          )}
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-export function PageHead({ title, summary, children }: { title: string; summary: string; children?: ReactNode }) {
-  return (
-    <div className="tete-de-page">
-      <div>
-        <h1 className="bel-titre">{title}</h1>
-        <p className="chapeau">{summary}</p>
-      </div>
-      {children && (
-        <div className="tete-de-page__personnage" aria-hidden="true">
-          {children}
+    <div className="bel-haut haut">
+      <div className="largeur bel-ouverture">
+        <div className="bel-ouverture__texte haut__texte">
+          {before}
+          <h1 className="bel-titre" data-pagefind-weight="10">
+            {title}
+          </h1>
+          {summary && <p className="chapeau">{summary}</p>}
+          {after}
         </div>
-      )}
+        {scene && (
+          <div className={`bel-scene haut__scene${scene.behind ? ' haut__scene--derriere' : ''}`} style={{ '--vivant': `${scene.height}px` } as React.CSSProperties}>
+            <img className="bel-scene__personnage" src={at(`/assets/personnages/${scene.pose}.svg`)} alt="" />
+            <img className="bel-scene__vivant" src={at(`/assets/photos/${scene.living}.webp`)} alt="" />
+          </div>
+        )}
+        {aside && (
+          <div className="haut__cote" aria-hidden="true">
+            {aside}
+          </div>
+        )}
+      </div>
+      <div className="bel-colline" />
     </div>
   )
 }
